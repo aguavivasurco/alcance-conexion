@@ -3264,7 +3264,7 @@ document.addEventListener('click',function(e){if(!document.body.classList.contai
 pi.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();tryIn()}});
 })();
 </script>
-<div id="iedbg"></div><div id="ied" hidden><div class="eh"><b>Editar ingreso</b><button class="g" id="iedm">▾</button><button class="g" id="iedr">Reiniciar</button><button class="g" id="ieda">▶ Animación</button><button id="iedc">Copiar</button><button class="g" id="iedx">✕</button></div><div class="eb" id="iedbd"></div></div><button id="iedb" hidden aria-label="Editar">⚙</button>
+<div id="iedbg"></div><div id="ied" hidden><div class="eh"><b>Editar ingreso · v5</b><button class="g" id="iedm">▾</button><button class="g" id="iedr">Reiniciar</button><button class="g" id="ieda">▶ Animación</button><button id="iedc">Copiar</button><button class="g" id="iedx">✕</button></div><div class="eb" id="iedbd"></div></div><button id="iedb" hidden aria-label="Editar">⚙</button>
 <script>
 (function(){
 var Q=/[?&]editar/.test(location.search);
@@ -3288,12 +3288,12 @@ var C=[
 ];
 var D={},V={};
 C.forEach(function(g){g[1].forEach(function(f){D[f[0]]=f[3]})});
+var BK={lw:102,hs:17.5,tb:73,hl:2.5,lm:24,fondo:'#f0f0f0',ar:265,tm:39,tw:560,tr:29,tt:27,th:25,tg:22,sh:0.15,lp:0,rr:36,bm:0,br:40,bh:54,ch:36,tmb:11,ts:28,lc:'#000000',ls:15,cf:14.5};for(var q in BK)D[q]=BK[q];
 try{V=JSON.parse(localStorage.getItem('igcfg')||'{}')}catch(e){V={}}
 function g(k){return V[k]!==undefined?V[k]:D[k]}
 var st=document.createElement('style');st.id='igcss';document.body.appendChild(st);
 function ap(){
 var c='';
-if(!Object.keys(V).length){st.textContent='';return}
 c+='#ing{background:'+g('fondo')+'!important;--hh:calc(100% - '+g('ar')+'px)!important}';
 c+='#ing .rdp{background:'+g('rojo')+'!important}';
 c+='#ing.open .rdp{border-radius:0 0 '+g('rr')+'px '+g('rr')+'px!important}';
@@ -3311,7 +3311,7 @@ c+='#ing .igs{height:'+g('bh')+'px!important;border-radius:'+g('br')+'px!importa
 st.textContent=c}
 ap();
 var started=false;function boot(){if(started)return;started=true;
-var P=document.getElementById('ied'),B=document.getElementById('iedb'),bd=document.getElementById('iedbd');
+var ov=document.getElementById('ing');var P=document.getElementById('ied'),B=document.getElementById('iedb'),bd=document.getElementById('iedbd');
 function build(){
 bd.innerHTML='';
 C.forEach(function(gr,i){
@@ -3327,13 +3327,15 @@ var o=document.createElement('output');o.textContent=g(k);
 inp.oninput=function(){V[k]=parseFloat(inp.value);o.textContent=V[k];sv()};r.appendChild(inp);r.appendChild(o)}
 d.appendChild(r)});
 bd.appendChild(d)})}
-function sv(){try{localStorage.setItem('igcfg',JSON.stringify(V))}catch(e){}ap()}
+function rs(){var sg=ov&&ov.querySelector('.slg'),hl=ov&&ov.querySelector('.hlg');if(!sg||!hl||!ov.classList.contains('open'))return;
+var tr=sg.style.transition;sg.style.transition='none';sg.style.transform='none';var a=sg.getBoundingClientRect(),b=hl.getBoundingClientRect(),sc=ov.getBoundingClientRect().width/ov.offsetWidth||1,k=b.width/a.width,dx=((b.left+b.width/2)-(a.left+a.width/2))/sc,dy=((b.top+b.height/2)-(a.top+a.height/2))/sc;
+sg.style.transform='translate('+dx+'px,'+dy+'px) scale('+k+')';void sg.getBoundingClientRect();sg.style.transition=tr}
+function sv(){try{localStorage.setItem('igcfg',JSON.stringify(V))}catch(e){}ap();rs()}
 build();
-var ov=document.getElementById('ing');
-function vis(){var on=ov&&!ov.hidden&&getComputedStyle(ov).display!='none'&&ov.classList.contains('open');if(!on){P.hidden=true;B.hidden=true}else if(P.classList.contains('off')){P.hidden=true;B.hidden=false}else{P.hidden=false;B.hidden=true}document.body.classList.toggle('ied',!P.hidden)}
+function vis(){var on=ov&&!ov.hidden&&getComputedStyle(ov).display!='none'&&ov.classList.contains('open');if(!on){P.hidden=true;B.hidden=true}else if(P.classList.contains('off')){P.hidden=true;B.hidden=false}else{P.hidden=false;B.hidden=true}var w=document.body.classList.contains('ied');document.body.classList.toggle('ied',!P.hidden);if(w!==!P.hidden)rs()}
 var iv=setInterval(vis,500);vis();
 document.getElementById('iedm').onclick=function(){P.classList.toggle('min');document.body.classList.toggle('iedm',P.classList.contains('min'))};
-document.getElementById('iedr').onclick=function(){V={};try{localStorage.removeItem('igcfg')}catch(e){}ap();build()};
+document.getElementById('iedr').onclick=function(){V={};try{localStorage.removeItem('igcfg')}catch(e){}ap();build();rs()};
 document.getElementById('ieda').onclick=function(){location.reload()};
 document.getElementById('iedc').onclick=function(){
 var t=JSON.stringify(V),b=document.getElementById('iedc');
