@@ -2172,8 +2172,12 @@ body.lock #fnav button:not([aria-label="Conexión"]),body.lock #hb{opacity:.35}
 #ing{--hh:calc(100% - 232px)!important}
 #ing .fm{bottom:56px!important}
 
-#ied{position:fixed;left:0;right:0;bottom:0;z-index:2300;background:#fff;color:#111;font:500 13px Montserrat,sans-serif;border-radius:18px 18px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.25);max-height:42vh;display:flex;flex-direction:column}
-#ied.top{bottom:auto;top:0;border-radius:0 0 18px 18px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+#ied{position:fixed;left:0;right:0;bottom:0;z-index:2300;background:#fff;color:#111;font:500 13px Montserrat,sans-serif;border-radius:18px 18px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.25);height:50vh;display:flex;flex-direction:column}
+#ied.min{height:auto}
+#iedbg{position:fixed;inset:0;z-index:2200;background:#2b2b2b;display:none}
+body.ied #iedbg{display:block}
+body.ied:not(.iedm) #ing{inset:auto!important;left:50%!important;top:10px!important;width:100vw!important;height:100vh!important;transform:translateX(-50%) scale(.46)!important;transform-origin:50% 0!important;border-radius:36px;z-index:2250!important}
+body.ied.iedm #iedbg{display:none}
 #ied[hidden]{display:none}
 #ied .eh{display:flex;gap:6px;align-items:center;padding:8px 10px;border-bottom:1px solid #eee;flex-wrap:wrap}
 #ied .eh b{font-weight:800;margin-right:auto}
@@ -3260,7 +3264,7 @@ document.addEventListener('click',function(e){if(!document.body.classList.contai
 pi.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();tryIn()}});
 })();
 </script>
-<div id="ied" hidden><div class="eh"><b>Editar ingreso</b><button class="g" id="iedm">▾</button><button class="g" id="iedp">↕</button><button class="g" id="iedr">Reiniciar</button><button class="g" id="ieda">▶ Animación</button><button id="iedc">Copiar</button><button class="g" id="iedx">✕</button></div><div class="eb" id="iedbd"></div></div><button id="iedb" hidden aria-label="Editar">⚙</button>
+<div id="iedbg"></div><div id="ied" hidden><div class="eh"><b>Editar ingreso</b><button class="g" id="iedm">▾</button><button class="g" id="iedr">Reiniciar</button><button class="g" id="ieda">▶ Animación</button><button id="iedc">Copiar</button><button class="g" id="iedx">✕</button></div><div class="eb" id="iedbd"></div></div><button id="iedb" hidden aria-label="Editar">⚙</button>
 <script>
 (function(){
 var Q=/[?&]editar/.test(location.search);
@@ -3326,10 +3330,9 @@ bd.appendChild(d)})}
 function sv(){try{localStorage.setItem('igcfg',JSON.stringify(V))}catch(e){}ap()}
 build();
 var ov=document.getElementById('ing');
-function vis(){var on=ov&&!ov.hidden&&getComputedStyle(ov).display!='none';if(!on){P.hidden=true;B.hidden=true}else if(P.classList.contains('off')){P.hidden=true;B.hidden=false}else{P.hidden=false;B.hidden=true}}
+function vis(){var on=ov&&!ov.hidden&&getComputedStyle(ov).display!='none'&&ov.classList.contains('open');if(!on){P.hidden=true;B.hidden=true}else if(P.classList.contains('off')){P.hidden=true;B.hidden=false}else{P.hidden=false;B.hidden=true}document.body.classList.toggle('ied',!P.hidden)}
 var iv=setInterval(vis,500);vis();
-document.getElementById('iedm').onclick=function(){P.classList.toggle('min')};
-document.getElementById('iedp').onclick=function(){P.classList.toggle('top')};
+document.getElementById('iedm').onclick=function(){P.classList.toggle('min');document.body.classList.toggle('iedm',P.classList.contains('min'))};
 document.getElementById('iedr').onclick=function(){V={};try{localStorage.removeItem('igcfg')}catch(e){}ap();build()};
 document.getElementById('ieda').onclick=function(){location.reload()};
 document.getElementById('iedc').onclick=function(){
@@ -3337,7 +3340,7 @@ var t=JSON.stringify(V),b=document.getElementById('iedc');
 function ok(){b.textContent='¡Copiado!';setTimeout(function(){b.textContent='Copiar'},1500)}
 try{navigator.clipboard.writeText(t).then(ok,function(){fb()})}catch(e){fb()}
 function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){prompt('Copia esto:',t)}a.remove()}};
-document.getElementById('iedx').onclick=function(){try{localStorage.removeItem('iged')}catch(e){}P.hidden=true;B.hidden=true;started=false;clearInterval(iv)};
+document.getElementById('iedx').onclick=function(){try{localStorage.removeItem('iged')}catch(e){}P.hidden=true;B.hidden=true;started=false;clearInterval(iv);document.body.classList.remove('ied','iedm')};
 }
 try{if(localStorage.getItem('iged')==='1')Q=true}catch(e){}
 if(Q)boot();else{var n=0,tm=0;document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('#ing .hz'))return;n++;clearTimeout(tm);tm=setTimeout(function(){n=0},3000);if(n>=5){n=0;try{localStorage.setItem('iged','1')}catch(x){}boot()}})}
