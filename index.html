@@ -3306,7 +3306,7 @@ function setPerf(p){window.PERF=p;try{localStorage.setItem('igperf',p)}catch(e){
 </script>
 <div id="isb"><i></i></div><script>(function(){var e=document.getElementById('isb'),t=e.firstChild;function u(){var h=document.documentElement,sh=h.scrollHeight,ch=innerHeight,on=document.body.classList.contains('hm')&&sh>ch+20;e.classList.toggle('on',on);if(!on)return;var tr=e.clientHeight||1,th=Math.max(28,tr*ch/sh),y=(pageYOffset/(sh-ch))*(tr-th);t.style.height=th+'px';t.style.top=y+'px'}addEventListener('scroll',u,{passive:true});addEventListener('resize',u);setInterval(u,500)})()</script><script>
 (function(){var G=document.getElementById('ing');if(!G)return;
-var HASH=8468558353565378,USERS={'RESPONSABLE':{h:1571768857700375,p:'1',n:'Responsable'}},pend='',
+var HASH=8468558353565378,USERS={'RESPONSABLE':{h:1571768857700375,p:'1',n:'Responsable'},'COORD-8AM':{h:875116210260075,p:'2',n:'Coord 8am',t:'coord-8am'},'COORD-10AM':{h:6956462226921226,p:'2',n:'Coord 10am',t:'coord-10am'},'COORD-12PM':{h:8202846865476304,p:'2',n:'Coord 12pm',t:'coord-12pm'},'COORD-6PM':{h:3720928557339680,p:'2',n:'Coord 6pm',t:'coord-6pm'},'NEXT':{h:7327914749706797,p:'2',n:'Next',t:'next'}},pend='',
 h=function(str){var h1=0xdeadbeef,h2=0x41c6ce57;for(var i=0;i<str.length;i++){var c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)};
 var f=document.getElementById('igf'),ci=document.getElementById('igc'),er=document.getElementById('ige'),M=document.getElementById('igm'),pi=document.getElementById('igp'),pe=document.getElementById('igpe'),sl=document.getElementById('igsl'),busy=false;
 var opened=false;function openSh(){if(opened)return;opened=true;
@@ -3341,9 +3341,9 @@ function leader(code){var t0=Date.now();er.textContent='Verificando…';busy=tru
 f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;var c=ci.value.trim().toUpperCase();er.textContent='';
  if(!c){bad(ci,er,'Escribe tu código');return}
  if(USERS[c]){var p0=document.getElementById('igp0'),pw0=p0?p0.value.trim():'';
-  if(pw0&&h(c.toLowerCase()+'|'+pw0)===USERS[c].h){ci.value=USERS[c].n;pend=c;var pp0=USERS[c].p;if(pp0==='1'){try{localStorage.setItem('igpw',pw0)}catch(e){}}p0.value='';fin(function(){setPerf(pp0)});return}
+  if(pw0&&h(c.toLowerCase()+'|'+pw0)===USERS[c].h){ci.value=USERS[c].t||USERS[c].n;pend=c;var pp0=USERS[c].p;if(pp0==='1'){try{localStorage.setItem('igpw',pw0)}catch(e){}}p0.value='';fin(function(){setPerf(pp0)});return}
   if(p0)p0.value='';
-  pend=c;M.querySelector('.igw b').textContent=USERS[c].n;pi.value='';pe.textContent='';sl.classList.remove('go');pi.type='password';var iu=document.getElementById('igu');if(iu)iu.value=USERS[c].n;M.hidden=false;setTimeout(function(){pi.focus()},60);return}
+  pend=c;M.querySelector('.igw b').textContent=USERS[c].n;pi.value='';pe.textContent='';sl.classList.remove('go');pi.type='password';var iu=document.getElementById('igu');if(iu)iu.value=USERS[c].t||USERS[c].n;M.hidden=false;setTimeout(function(){pi.focus()},60);return}
  if(!/^C(18|28)/.test(c)){bad(ci,er,'El código no pertenece a la red');return}
  fin(function(){setPerf('3')})});
 document.getElementById('igx').addEventListener('click',function(){M.hidden=true});
