@@ -2281,17 +2281,31 @@ html.igo #ing{display:none!important}
 /* Vista Efectividad */
 #iefx{display:none;font-family:'Plus Jakarta Sans','Inter',sans-serif;padding:14px 2px 24px}
 #vin[data-v="4"] #iefx{display:block}
-#iefx h2{margin:0;font-size:32px;line-height:1.1;font-weight:700;letter-spacing:-.025em;color:#090909;text-align:left}
-#iefx p{margin:8px 0 0;font-size:14px;line-height:1.4;font-weight:500;color:#797880;text-align:left}
+#iefx h2{margin:0;font-size:32px;line-height:1.1;font-weight:700;letter-spacing:-.025em;color:#000;text-align:left}
+#iefx p{margin:8px 0 0;font-size:14px;line-height:1.4;font-weight:500;color:#727176;text-align:left}
 #iefx .ex3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}
 #iefx .ex{background:#f1f2f6;border-radius:20px;padding:14px 10px 14px 12px;min-width:0}
-#iefx .ex small{display:block;font-size:12px;font-weight:600;color:#6d707f;white-space:nowrap}
-#iefx .ex b{display:block;margin-top:6px;font-size:30px;line-height:1.1;font-weight:700;letter-spacing:-.03em;color:#06070b}
-#iefx .ex .pl{display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;margin-top:10px;padding:6px 10px 6px 9px;border-radius:14px;font-size:11.5px;font-weight:700;line-height:1.2;background:#dce2fa;color:#29389f;white-space:nowrap}
-#iefx .ex .pl.ng{background:#f6e9d8;color:#90490b}
+#iefx .ex small{display:block;font-size:12px;font-weight:600;color:#6b6f7b;white-space:nowrap}
+#iefx .ex b{display:block;margin-top:6px;font-size:30px;line-height:1.1;font-weight:700;letter-spacing:-.03em;color:#020307}
+#iefx .ex .pl{display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;margin-top:10px;padding:6px 10px 6px 9px;border-radius:14px;font-size:11.5px;font-weight:700;line-height:1.2;background:#dde2ff;color:#333eaa;white-space:nowrap}
+#iefx .ex .pl.ng{background:#f6e9d8;color:#8a4a10}
 #iefx .ex .pl.na{background:#e6e7ec;color:#6d707f}
 #iefx .ex .pl s{text-decoration:none;font-weight:700}
 #iefx .ex .pl i{font-style:normal;font-size:10.5px;font-weight:600;opacity:.85}
+#iefx .gx{margin-top:12px;background:#f1f2f6;border-radius:20px;padding:14px 12px 12px}
+#iefx .gx .gh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#iefx .gx .ixt{font-size:15px;font-weight:700;color:#000;letter-spacing:-.01em}
+#iefx .gx .gp{font-size:11px;font-weight:700;color:#000;background:#fff;border-radius:8px;padding:5px 9px;white-space:nowrap}
+#iefx .gx svg{display:block;width:100%;height:auto;margin-top:6px;overflow:visible}
+#iefx .gx .ixl{display:flex;justify-content:center;gap:18px;margin-top:8px;font-size:11.5px;font-weight:700;color:#000}
+#iefx .gx .ixl span{display:inline-flex;align-items:center;gap:6px}
+#iefx .gx .ixl i{display:inline-block;width:18px;height:0;border-top:3px solid #3b4ece;border-radius:2px}
+#iefx .gx .ixl i.o{border-top:3px dashed #dd9259}
+#iefx .gx .em{padding:30px 0;text-align:center;font-size:13px;font-weight:600;color:#6b6f7b}
+#iefx .gx .ixt,#iefx .gx .gp{color:#000!important}
+#iefx .ex .pl,#iefx .ex .pl s,#iefx .ex .pl i{color:#333eaa!important}
+#iefx .ex .pl.ng,#iefx .ex .pl.ng s,#iefx .ex .pl.ng i{color:#8a4a10!important}
+#iefx .ex .pl.na,#iefx .ex .pl.na s,#iefx .ex .pl.na i{color:#6b6f7b!important}
 </style></head><body class="gate">
 <div id="gate"><img id="gimg" alt="Logo"><h1>Alcance y Conexión</h1><p class="gs">Red García Montoya</p>
 <div class="gq">Ingresar como</div>
@@ -3373,8 +3387,21 @@ function dv(a,b){return b?(a-b)/b*100:(a?100:0)}
 function draw(){var x=window.__efx;if(!x){X.innerHTML='';return}
 var c=x.c,p=x.p,u=x.yr?'año':(x.ml>1?'periodo':'mes');
 function card(t,n,d){return '<div class="ex"><small>'+t+'</small><b>'+n+'</b>'+pl(d,u)+'</div>'}
-X.innerHTML='<h2>Efectividad</h2><p>% del total de alcanzados que asisten a un grupo de conexión (conectados)</p><div class="ex3">'+card('Alcanzados',c.g,dv(c.g,p.g))+card('Conectados',c.c,dv(c.c,p.c))+card('Efectividad',Math.round(c.e)+'%',c.e-p.e)+'</div>'}
+X.innerHTML='<h2>Efectividad</h2><p>% del total de alcanzados que asisten a un grupo de conexión (conectados)</p><div class="ex3">'+card('Alcanzados',c.g,dv(c.g,p.g))+card('Conectados',c.c,dv(c.c,p.c))+card('Efectividad',Math.round(c.e)+'%',c.e-p.e)+'</div><div class="gx"><div class="gh"><span class="ixt">Alcanzados y efectividad</span><span class="gp">'+(x.lab.charAt(0).toUpperCase()+x.lab.slice(1))+'</span></div>'+chart(x)+'</div>'}
+function series(){var sv=document.querySelector('#ch9 svg');if(!sv)return[];var m={};[].forEach.call(sv.querySelectorAll('text'),function(t){var x=Math.round(+t.getAttribute('x')),f=t.getAttribute('font-size'),o=m[x]||(m[x]={x:x,n:0,e:null,l:''});if(f=='11')o.n=+t.textContent||0;else if(f=='10.5')o.e=parseFloat(t.textContent);else if(f=='12')o.l=t.textContent});return Object.keys(m).map(Number).sort(function(a,b){return a-b}).map(function(k){return m[k]}).filter(function(o){return o.l})}
+function chart(x){var d=series();if(!d.length)return '<div class="em">Sin datos para este periodo</div>';
+var W=340,H=200,T=28,B=H-24,n=d.length,mx=Math.max.apply(null,d.map(function(o){return o.n}).concat([1])),bw=Math.min(46,W/n*.5),pts=[],o='';
+o+='<line x1="0" x2="'+W+'" y1="'+B+'" y2="'+B+'" stroke="#c9cbd6" stroke-width="1.2"/>';
+d.forEach(function(q,i){var cx=W/n*(i+.5),bh=Math.max(q.n?4:0,q.n/mx*(B-T-50-30)),y=B-bh;
+o+='<path d="M'+(cx-bw/2)+','+B+'V'+(y+7)+'Q'+(cx-bw/2)+','+y+' '+(cx-bw/2+7)+','+y+'H'+(cx+bw/2-7)+'Q'+(cx+bw/2)+','+y+' '+(cx+bw/2)+','+(y+7)+'V'+B+'Z" fill="#3b4ece"/>';
+if(q.n)o+='<text x="'+cx+'" y="'+(y+(bh>22?bh/2+4:-5))+'" text-anchor="middle" font-size="11.5" font-weight="700" fill="'+(bh>22?'#fff':'#3b4ece')+'">'+q.n+'</text>';
+var ey=T+(1-(q.e||0)/100)*50;pts.push([cx,ey,q.e||0]);
+o+='<text x="'+cx+'" y="'+(H-6)+'" text-anchor="middle" font-size="12" font-weight="600" fill="#6b6f7b">'+q.l+'</text>'});
+o+='<polyline points="'+pts.map(function(p){return p[0]+','+p[1]}).join(' ')+'" fill="none" stroke="#dd9259" stroke-width="2.6" stroke-dasharray="6 5" stroke-linecap="round" stroke-linejoin="round"/>';
+pts.forEach(function(p){o+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="#ca753c" stroke="#fff" stroke-width="1.5"/><rect x="'+(p[0]-21)+'" y="'+(p[1]-25)+'" width="42" height="17" rx="6" fill="#fff"/><text x="'+p[0]+'" y="'+(p[1]-12.5)+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8a4a10">'+Math.round(p[2])+'%</text>'});
+return '<svg viewBox="0 0 '+W+' '+H+'">'+o+'</svg><div class="ixl"><span><i></i>Alcanzados</span><span><i class="o"></i>Efectividad</span></div>'}
 var bx=document.getElementById('bx8');if(bx)new MutationObserver(function(){draw()}).observe(bx,{childList:true,subtree:true});
+var c9=document.getElementById('ch9');if(c9)new MutationObserver(function(){draw()}).observe(c9,{childList:true,subtree:true});
 draw();setTimeout(draw,1500);setTimeout(draw,4000)})();
 </script>
 <div id="isb"><i></i></div><script>(function(){var e=document.getElementById('isb'),t=e.firstChild;function u(){var h=document.documentElement,sh=h.scrollHeight,ch=innerHeight,on=document.body.classList.contains('hm')&&sh>ch+20;e.classList.toggle('on',on);if(!on)return;var tr=e.clientHeight||1,th=Math.max(28,tr*ch/sh),y=(pageYOffset/(sh-ch))*(tr-th);t.style.height=th+'px';t.style.top=y+'px'}addEventListener('scroll',u,{passive:true});addEventListener('resize',u);setInterval(u,500)})()</script><script>
