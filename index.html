@@ -2350,6 +2350,14 @@ html.igo #ing{display:none!important}
 #iefx .ixrow{position:relative;z-index:20}
 #iefx .ixp{z-index:30!important}
 #iefx .gx svg{position:relative;z-index:0}
+#iefx .ixbx{position:relative;padding:0 0 6px}
+#iefx .ixin{width:100%;box-sizing:border-box;border:1px solid #dcdcdc;background:#f4f4f4;color:#111;border-radius:9px;padding:6px 10px;font:500 11.5px 'Montserrat',sans-serif;outline:0}
+#iefx .ixin:focus{border-color:#000;background:#fff}
+#iefx .ixdl{display:none;margin-top:4px;max-height:128px;overflow:auto;border:1px solid #dcdcdc;border-radius:9px;background:#fff}
+#iefx .ixbx:focus-within .ixdl{display:block}
+#iefx .ixdl button{display:block;width:100%;text-align:left;background:#fff!important;border:0!important;border-bottom:1px solid #eee!important;border-radius:0!important;padding:7px 10px!important;font:500 11.5px 'Montserrat',sans-serif!important;color:#111!important}
+#iefx .ixdl button.on{background:#000!important;color:#fff!important}
+#iefx .ixdl em{display:block;padding:8px 10px;font:500 11px 'Montserrat',sans-serif;color:#8e8e8e;font-style:normal}
 </style></head><body class="gate">
 <div id="gate"><img id="gimg" alt="Logo"><h1>Alcance y Conexión</h1><p class="gs">Red García Montoya</p>
 <div class="gq">Ingresar como</div>
@@ -3434,6 +3442,8 @@ function st(rs){var g=rs.length,c=rs.filter(function(r){return r.est==EST[0]}).l
 function dv(a,b){return b?(a-b)/b*100:(a?100:0)}
 function pl(d,u){var t='<i>vs. '+u+' ant.</i>';var up=d>=0;return '<span class="pl'+(up?'':' ng')+'"><s>'+(up?'▲':'▼')+Math.abs(d).toFixed(1)+'%</s>'+t+'</span>'}
 function card(t,n,d,u){return '<div class="ex"><small>'+t+'</small><b>'+n+'</b>'+pl(d,u)+'</div>'}
+function nz(x){return String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function ldl(l,q){q=nz(q.trim());var a=l.filter(function(n){return nz(n).indexOf(q)>=0});return(q?'':'<button data-fl="">Todos</button>')+(a.length?a.map(function(n){return '<button data-fl="'+encodeURIComponent(n)+'"'+(G.lid==n?' class="on"':'')+'>'+n+'</button>'}).join(''):'<em>Sin resultados</em>')}
 function draw(){var R=rows(),RB=rowsB();if(!RB.length){X.innerHTML='';return}
 function mi(r){return MES.indexOf(r.mes)}
 var ys=uq(RB.map(function(r){return r.anio})).sort();
@@ -3479,7 +3489,8 @@ if(F.open=='f'){function sf(k,t,ch){var o=F.fs==k;return '<div class="ixa"><butt
 function bt(att,v,on,t){return '<button '+att+'="'+encodeURIComponent(v)+'" class="'+(on?'on':'')+'">'+t+'</button>'}
 fp='<div class="ixp">'+sf('r','Red','<div class="ixg">'+bt('data-fr','',!G.red,'Todos')+bt('data-fr','C18',G.red=='C18','C18')+bt('data-fr','C28',G.red=='C28','C28')+'</div>')
 +sf('t','Turno','<div class="ixg">'+bt('data-ft','',!G.tur,'Todos')+bt('data-ft','*',G.tur=='*','Comparativo')+tl.map(function(l){return bt('data-ft',l,G.tur==l,l)}).join('')+'</div>')
-+sf('l','Líder','<div class="ixg ixsc">'+bt('data-fl','',!G.lid,'Todos')+lds.map(function(l){return bt('data-fl',l,G.lid==l,l)}).join('')+'</div>')+'</div>'}
++sf('l','Líder','<div class="ixbx"><input class="ixin" data-q="1" type="text" autocomplete="off" placeholder="Escribe el nombre" value="'+(G.lid||'').replace(/"/g,'&quot;')+'"><div class="ixdl">'+ldl(lds,'')+'</div></div>')+'</div>'}
+X.__lds=lds;
 var chips='<div class="ixrow"><div class="ixr ixfq"><button class="ixc" data-o="f">'+fl+'<i></i></button>'+fp+'</div><div class="ixr"><button class="ixc" data-o="d">'+lab+'<i></i></button>'+pop+'</div></div>';
 X.classList.toggle('opn',!!F.open);
 X.innerHTML='<h2>Conectados</h2><p>Alcanzados que asisten a un grupo de conexión.</p><div class="ex3">'+card('Alcanzados',c.g,dv(c.g,p.g),u)+card('Conectados',c.c,dv(c.c,p.c),u)+'</div><div class="gx">'+chips+chart(bk)+'</div>'}
@@ -3509,6 +3520,8 @@ else if(b.dataset.m!=null){F.sm=new Set();F.ws=new Set();if(b.dataset.m=='*')F.m
 else if(b.dataset.sm!=null){F.ms=new Set();if(b.dataset.sm=='*'){F.sm=new Set();F.ws=new Set()}else{var q=+b.dataset.sm;F.sm.has(q)?F.sm.delete(q):F.sm.add(q);F.ws=new Set()}}
 else if(b.dataset.w){var k=+b.dataset.w;F.ws.has(k)?F.ws.delete(k):F.ws.add(k)}
 else return;draw()});
+X.addEventListener('input',function(e){var i=e.target;if(!i.dataset||!i.dataset.q)return;var d=i.parentNode.querySelector('.ixdl');d.innerHTML=ldl(X.__lds||[],i.value)});
+X.addEventListener('focusin',function(e){var i=e.target;if(i.dataset&&i.dataset.q)try{i.select()}catch(x){}});
 document.addEventListener('click',function(e){if(F.open&&document.body.contains(e.target)&&!e.target.closest('#iefx .ixr')){F.open=false;draw()}});
 var bx=document.getElementById('bx8');if(bx)new MutationObserver(function(){if(!X.innerHTML)draw()}).observe(bx,{childList:true,subtree:true});
 draw();setTimeout(draw,1500);setTimeout(draw,4000)})();
