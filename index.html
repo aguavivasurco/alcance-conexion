@@ -2339,6 +2339,11 @@ html.igo #ing{display:none!important}
 #iefx .ixg button.off{opacity:.4;cursor:default}
 #iefx .ixp .ixs{margin:8px 2px 8px;font:600 12px 'Montserrat',sans-serif;color:#8e8e8e}
 #iefx.opn{padding-bottom:440px}
+#iefx .ixp{min-width:0!important;width:232px;max-width:80vw!important;padding:2px 12px 8px!important;border-radius:16px!important}
+#iefx .ixh{padding:10px 2px 8px!important;font-size:13px!important}
+#iefx .ixg{gap:5px!important;padding:0 0 4px!important}
+#iefx .ixg button{padding:5px 9px!important;font-size:11.5px!important;border-radius:9px!important}
+#iefx.opn{padding-bottom:300px!important}
 </style></head><body class="gate">
 <div id="gate"><img id="gimg" alt="Logo"><h1>Alcance y Conexión</h1><p class="gs">Red García Montoya</p>
 <div class="gq">Ingresar como</div>
@@ -3452,9 +3457,8 @@ function cb(att,v,on,t,off){return '<button '+att+'="'+v+'" class="'+(on?'on':''
 var M12=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
 pop='<div class="ixp">'+sh('y','Año','<div class="ixg">'+cb('data-y','*',yr,'Todos')+ys.map(function(y){return cb('data-y',y,F.y==y,y)}).join('')+'</div>');
 if(!yr){
-pop+=sh('m','Mes','<div class="ixg">'+cb('data-m','*',F.ms.size==0&&F.sm.size==0,'Todos')+M12.map(function(t,k){return cb('data-m',k,F.ms.has(k),t,av.indexOf(k)<0)}).join('')+'</div>');
-var wch='<div class="ixg">'+cb('data-sm','*',F.sm.size==0,'Todos')+M12.map(function(t,k){return cb('data-sm',k,F.sm.has(k),t,av.indexOf(k)<0)}).join('')+'</div>';
-Array.from(F.sm).sort(function(a,b){return a-b}).forEach(function(k){var wl=uq(ry.filter(function(r){return mi(r)==k}).map(function(r){return r.dk})).sort();wch+='<div class="ixs">Semanas de '+M12[k]+'</div><div class="ixg">'+wl.map(function(d){return cb('data-w',d,F.ws.has(d),dl(d)+' '+M12[k])}).join('')+'</div>'});
+pop+=sh('m','Mes','<div class="ixg">'+M12.map(function(t,k){return cb('data-m',k,F.ms.has(k),t,av.indexOf(k)<0)}).join('')+'</div>');
+var wch='<div class="ixg">'+M12.map(function(t,k){return cb('data-sm',k,F.sm.has(k),t,av.indexOf(k)<0)}).join('')+'</div>';
 pop+=sh('w','Sem',wch)}
 pop+='</div>'}
 var chips='<div class="ixr"><button class="ixc" data-o="1">'+lab+'<i></i></button>'+pop+'</div>';
