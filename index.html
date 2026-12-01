@@ -2237,22 +2237,38 @@ html.igo #ing{display:none!important}
 #ing .fm input::placeholder{font-size:13px!important}
 #ing .fm input{padding-right:10px!important;text-overflow:clip}
 
-/* variante: tarjetas grandes en Inicio */
+/* Inicio: Red ancha arriba, C18 y C28 al costado, tarjetas grandes */
 #vin>.ttO,#vin>.bx:not(#bx8){display:none!important}
 #vin .tgw{padding-right:0!important}
-#vin .tgr{grid-template-columns:1fr!important;gap:14px!important}
-#vin .tcd,#vin .tcd.one{grid-column:1/-1!important;padding-bottom:10px!important;border-radius:20px!important}
-#vin .tcd-h{margin:14px auto 4px!important;padding:6px 26px!important;font-size:19px!important;width:max-content!important;min-width:110px;background:#ed0102!important;color:#fff!important;border-radius:999px!important;height:auto!important}
-#vin .tcd-h span{font-size:19px!important;font-weight:800!important}
-#vin .tcd-b .tcd-g{padding:10px 22px 14px!important;column-gap:16px!important;grid-template-columns:1fr 1fr!important}
-#vin .tcd-g small{font-size:15px!important;height:auto!important;letter-spacing:0!important}
-#vin .tcd-g small em{font-size:13px!important}
-#vin .tcd-g b{font-size:50px!important;line-height:1.1!important}
-#vin .tcd-g .dlt{font-size:16px!important}
-#vin .tcd-g .dlt svg{width:20px!important;height:20px!important}
-#vin .tcd-g>*{display:flex!important;flex-direction:column!important;align-items:center!important;justify-self:center!important;text-align:center!important}
-#vin .tcd-g small{justify-content:center!important}
-#vin .tcd-g .dlt{justify-content:center!important;flex-direction:row!important}
+#vin .tgr{grid-template-columns:1fr 1fr!important;gap:12px!important}
+#vin .tcd,#vin .tcd.one{padding-bottom:8px!important;border-radius:20px!important}
+#vin .tcd.one{grid-column:1/-1!important}
+#vin .tcd-h{margin:14px auto 4px!important;padding:6px 24px!important;width:max-content!important;min-width:90px;background:#ed0102!important;color:#fff!important;border-radius:999px!important;height:auto!important}
+#vin .tcd-h span{font-size:18px!important;font-weight:800!important}
+#vin .tcd-b .tcd-g{padding:8px 8px 12px!important;column-gap:4px!important;grid-template-columns:1fr 1fr!important}
+#vin .tcd-g>*{display:flex!important;flex-direction:column!important;align-items:center!important;justify-self:center!important;text-align:center!important;min-width:0}
+#vin .tcd-g small{font-size:12px!important;height:auto!important;letter-spacing:0!important;justify-content:center!important;display:flex!important;flex-wrap:wrap;white-space:normal!important;line-height:1.15!important}
+#vin .tcd-g small em{font-size:11px!important}
+#vin .tcd-g b{font-size:34px!important;line-height:1.15!important}
+#vin .tcd-g .dlt{font-size:12.5px!important;justify-content:center!important;flex-direction:row!important}
+#vin .tcd-g .dlt svg{width:15px!important;height:15px!important}
+#vin .tcd:not(.one) .tcd-g{grid-template-columns:1fr!important;row-gap:14px!important;padding:10px 8px 16px!important}
+#vin .tcd:not(.one) .tcd-g small{font-size:15px!important}
+#vin .tcd:not(.one) .tcd-g small em{font-size:13px!important}
+#vin .tcd:not(.one) .tcd-g b{font-size:46px!important}
+#vin .tcd:not(.one) .tcd-g .dlt{font-size:15px!important}
+#vin .tcd:not(.one) .tcd-g .dlt svg{width:18px!important;height:18px!important}
+#vin .tcd.one .tcd-b .tcd-g{padding:12px 22px 16px!important;column-gap:16px!important}
+#vin .tcd.one .tcd-g small{font-size:15px!important}
+#vin .tcd.one .tcd-g small em{font-size:13px!important}
+#vin .tcd.one .tcd-g b{font-size:54px!important}
+#vin .tcd.one .tcd-g .dlt{font-size:16px!important}
+#vin .tcd.one .tcd-g .dlt svg{width:20px!important;height:20px!important}
+/* Encabezado y menú inferior un poco más bajos */
+#hd{padding:6px 14px 6px!important}
+#hd .brand img{width:44px!important;height:44px!important}
+#hd .hbg{height:38px!important}
+#fnav,body.dk #fnav{height:calc(52px + env(safe-area-inset-bottom,0px))!important}
 </style></head><body class="gate">
 <div id="gate"><img id="gimg" alt="Logo"><h1>Alcance y Conexión</h1><p class="gs">Red García Montoya</p>
 <div class="gq">Ingresar como</div>
