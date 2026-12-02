@@ -2635,6 +2635,15 @@ html[data-th=dark] #iefx .ixft .ixap,html[data-th=dark] #iest .ixft .ixap{backgr
 #iefx .ixbk button,#iest .ixbk button{background:none!important;padding:0!important;font:700 13px 'Plus Jakarta Sans','Inter',sans-serif!important;color:inherit!important;border-radius:0!important}
 #iefx .ixdl,#iest .ixdl{display:block!important;max-height:150px}
 [data-bsel]{-webkit-tap-highlight-color:transparent}
+#iest .ex .pl{white-space:nowrap!important;display:inline-flex!important;flex-wrap:nowrap!important;align-items:center;gap:4px;padding:4px 7px!important}
+#iest .ex .pl i,#iest .ex .pl s{white-space:nowrap!important;font-size:11px!important}
+#iest .gx .ixl.ixl4{flex-wrap:nowrap!important;justify-content:space-between!important;gap:4px!important;padding:0 2px}
+#iest .gx .ixl.ixl4 span{font-size:10.5px!important;white-space:nowrap;gap:4px!important}
+#iest .ex .pl{display:flex!important;flex-direction:row!important;width:max-content;max-width:100%}
+#iest .ex .pl s,#iest .ex .pl i{display:inline!important;font-size:10.5px!important}
+@media(max-width:380px){#iest .gx .ixl.ixl4 span{font-size:9.3px!important;gap:3px!important}#iest .ixl4 i{width:8px!important}#iest .ex .pl{padding:4px 6px!important}}
+#iest .ex .pl{display:inline-flex!important;width:auto!important;max-width:none!important;gap:3px!important}
+@media(max-width:380px){#iest .ex .pl s,#iest .ex .pl i{font-size:9.6px!important}#iest .ex .pl{padding:4px 5px!important;gap:2px!important}#iest .ex{padding-left:10px!important;padding-right:6px!important}}
 </style></head><body class="gate">
 <div id="gate"><img id="gimg" alt="Logo"><h1>Alcance y Conexión</h1><p class="gs">Red García Montoya</p>
 <div class="gq">Ingresar como</div>
@@ -3717,7 +3726,7 @@ function rowsB(){return(typeof D!='undefined'?D:[]).filter(function(r){return SV
 function rows(){return rowsB().filter(function(r){return(!G.red||String(r.cod).toUpperCase().indexOf(G.red)==0)&&(!G.tur||G.tur=='*'||r.tl==G.tur)&&(!G.lid||r.l12==G.lid)})}
 function st(rs){var g=rs.length,c=rs.filter(function(r){return r.est==EST[0]}).length;return{g:g,c:c,e:g?c/g*100:0}}
 var HV=true;function dv(a,b){if(!HV)return null;return b?(a-b)/b*100:(a?100:0)}
-function pl(d,u){if(d==null)return '<span class="pl nv" style="visibility:hidden"><s>▲0.0%</s><i>vs. mes ant.</i></span>';var t='<i>vs. '+u+' ant.</i>';var up=d>=0;return '<span class="pl'+(up?'':' ng')+'"><s>'+(up?'▲':'▼')+Math.abs(d).toFixed(1)+'%</s>'+t+'</span>'}
+function pl(d,u){if(d==null)return '<span class="pl nv" style="visibility:hidden"><s>▲0.0%</s><i>vs m.a</i></span>';var t='<i>vs '+({'mes':'m.a','año':'a.a','sem.':'s.a','periodo':'p.a'}[u]||'a')+'</i>';var up=d>=0;return '<span class="pl'+(up?'':' ng')+'"><s>'+(up?'▲':'▼')+Math.abs(d).toFixed(1)+'%</s>'+t+'</span>'}
 function card(t,n,d,u){return '<div class="ex"><small>'+t+'</small><b>'+n+'</b>'+pl(d,u)+'</div>'}
 function nz(x){return String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
 function ldl(l,q){q=nz(q.trim());var a=l.filter(function(n){return nz(n).indexOf(q)>=0});return(q?'':'<button data-fl=""'+(G.lid?'':' class="on"')+'>Todos</button>')+(a.length?a.map(function(n){return '<button data-fl="'+encodeURIComponent(n)+'"'+(G.lid==n?' class="on"':'')+'>'+n+'</button>'}).join(''):'<em>Sin resultados</em>')}
@@ -3851,7 +3860,7 @@ function rowsB(){return(typeof D!='undefined'?D:[]).filter(function(r){return SV
 function rows(){return rowsB().filter(function(r){return(!G.red||String(r.cod).toUpperCase().indexOf(G.red)==0)&&(!G.tur||G.tur=='*'||r.tl==G.tur)&&(!G.lid||r.l12==G.lid)})}
 function st(rs){var g=rs.length,k=function(e){return rs.filter(function(r){return r.est==e}).length},c=k(EST[0]),n=k(EST[1]),t=k(EST[2]),sr=g-c-n-t;return{g:g,c:c,n:n,t:t,sr:sr,rp:g-sr,e:g?c/g*100:0}}
 var HV=true;function dv(a,b){if(!HV)return null;return b?(a-b)/b*100:(a?100:0)}
-function pl(d,u){if(d==null)return '<span class="pl nv" style="visibility:hidden"><s>▲0.0%</s><i>vs. mes ant.</i></span>';var t='<i>vs. '+u+' ant.</i>';var up=d>=0;return '<span class="pl'+(up?'':' ng')+'"><s>'+(up?'▲':'▼')+Math.abs(d).toFixed(1)+'%</s>'+t+'</span>'}
+function pl(d,u){if(d==null)return '<span class="pl nv" style="visibility:hidden"><s>▲0.0%</s><i>vs m.a</i></span>';var t='<i>vs '+({'mes':'m.a','año':'a.a','sem.':'s.a','periodo':'p.a'}[u]||'a')+'</i>';var up=d>=0;return '<span class="pl'+(up?'':' ng')+'"><s>'+(up?'▲':'▼')+Math.abs(d).toFixed(1)+'%</s>'+t+'</span>'}
 function card(t,n,d,u){return '<div class="ex"><small>'+t+'</small><b>'+n+'</b>'+pl(d,u)+'</div>'}
 function nz(x){return String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
 function ldl(l,q){q=nz(q.trim());var a=l.filter(function(n){return nz(n).indexOf(q)>=0});return(q?'':'<button data-fl=""'+(G.lid?'':' class="on"')+'>Todos</button>')+(a.length?a.map(function(n){return '<button data-fl="'+encodeURIComponent(n)+'"'+(G.lid==n?' class="on"':'')+'>'+n+'</button>'}).join(''):'<em>Sin resultados</em>')}
@@ -3927,9 +3936,9 @@ mp='<div class="ixp ixpm">'+sm2('d','Ordenar de mayor a menor',mc('d'))+sm2('a',
 X.__lab=lab+(fl&&fl!='Red'?' · '+fl:'');X.__bk=bk;
 var chips='<div class="ixrow"><div class="ixr ixfq"><button class="ixc" data-o="f">'+fl+'<i></i></button>'+fp+'</div><div class="ixrg"><div class="ixr"><button class="ixc" data-o="d">'+lab+'<i></i></button>'+pop+'</div><div class="ixr"><button class="ixdt" data-o="m" aria-label="Más opciones"><b></b><b></b><b></b></button>'+mp+'</div></div></div>';
 X.classList.toggle('opn',!!F.open);
-X.innerHTML='<h2>Estado</h2><p>Estado de reporte de los alcanzados.</p><div class="ex3">'+card('Conectado',c.c,dv(c.c,p.c),u)+card('No conectado',c.n,dv(c.n,p.n),u)+card('No contesta',c.t,dv(c.t,p.t),u)+'</div><div class="gx">'+chips+chart(bk)+'</div>'}
+X.innerHTML='<h2>Estado</h2><p>Situación de los invitados en el proceso de conexión.</p><div class="ex3">'+card('Conectado',c.c,dv(c.c,p.c),u)+card('No conectado',c.n,dv(c.n,p.n),u)+card('No contesta',c.t,dv(c.t,p.t),u)+'</div><div class="gx">'+chips+chart(bk)+'</div>'}
 function chart(d){X.__ih=window.innerHeight;if(!d.length)return '<div class="em">Sin datos para este periodo</div>';
-var n=d.length,W=340,H=Math.max(150,Math.min(380,window.innerHeight-429)),T=20,B=H-24,mx=Math.max.apply(null,d.map(function(o){return o.s.g}).concat([1])),bw=Math.min(150,W/n*.74),ah=B-T-8,o='<defs>',CL=[['c','#ed0102','#fff'],['n','#ff7a1f','#fff'],['t','#ffc72c','#000'],['sr','#dcdee4','#000']],bd='';
+var n=d.length,W=340,H=Math.max(150,Math.min(380,window.innerHeight-417)),T=20,B=H-24,mx=Math.max.apply(null,d.map(function(o){return o.s.g}).concat([1])),bw=Math.min(150,W/n*.74),ah=B-T-8,o='<defs>',CL=[['c','#ed0102','#fff'],['n','#ff7a1f','#fff'],['t','#ffc72c','#000'],['sr','#dcdee4','#000']],bd='';
 o+='<line x1="0" x2="'+W+'" y1="'+B+'" y2="'+B+'" stroke="#d3d5dc" stroke-width="1.2"/>';
 d.forEach(function(q,i){var o0=bd.length,cx=W/n*(i+.5),g=q.s.g,th=g?(F.pct?ah:Math.max(6,g/mx*ah)):0,th=g?Math.max(th,[q.s.c,q.s.n,q.s.t,q.s.sr].filter(Boolean).length*22):0,y=B-th,x0=cx-bw/2,x1=cx+bw/2,r=Math.min(7,bw/2);
 if(g){o+='<clipPath id="ec'+i+'"><path d="M'+x0+','+B+'V'+(y+r)+'Q'+x0+','+y+' '+(x0+r)+','+y+'H'+(x1-r)+'Q'+x1+','+y+' '+x1+','+(y+r)+'V'+B+'Z"/></clipPath>';
