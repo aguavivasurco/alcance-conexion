@@ -2596,6 +2596,20 @@ html:has(#vin.on),html:has(#vin.on) body{scrollbar-width:none!important}
 html:has(#vin.on)::-webkit-scrollbar,body:has(#vin.on)::-webkit-scrollbar{display:none!important}
 body:has(#vin.on) main{padding-bottom:10px!important}
 body:has(#vin.on){min-height:0!important}
+html{--hf:#000}
+html[data-th=dark]{--hf:#fff}
+body:has(#vin.on) #ichips{padding-top:18px!important;padding-bottom:12px!important}
+#iefx>p,#iest>p{margin-top:4px!important}
+#iefx .ex3,#iest .ex3{margin-top:14px!important}
+#fnav button::after{display:none!important}
+#fnav button svg:not(.nv){display:none!important}
+#fnav button svg.nv{display:block!important;width:25px;height:25px;flex:none;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+body:has(#vin.on) #fnav button{color:var(--hf)!important;opacity:1!important;font-weight:500!important}
+body:has(#vin.on) #fnav button svg.nv{stroke:var(--hf)!important;stroke-width:1.3!important;fill:none!important}
+body:has(#vin.on) #fnav button.on{font-weight:800!important}
+body:has(#vin.on) #fnav button.on svg.nv{stroke-width:1.6!important}
+body:has(#vin.on) #fnav button.on svg.nv .h{fill:var(--hf)!important}
+body:has(#vin.on) #fnav button.on svg.nv .d{fill:var(--hc)!important;stroke:var(--hc)!important}
 </style></head><body class="gate">
 <div id="gate"><img id="gimg" alt="Logo"><h1>Alcance y Conexión</h1><p class="gs">Red García Montoya</p>
 <div class="gq">Ingresar como</div>
@@ -3739,7 +3753,7 @@ var chips='<div class="ixrow"><div class="ixr ixfq"><button class="ixc" data-o="
 X.classList.toggle('opn',!!F.open);
 X.innerHTML='<h2>Conectados</h2><p>Alcanzados que asisten a un grupo de conexión.</p><div class="ex3">'+card('Alcanzados',c.g,dv(c.g,p.g),u)+card('Conectados',c.c,dv(c.c,p.c),u)+'</div><div class="gx">'+chips+chart(bk)+'</div>'}
 function chart(d){X.__ih=window.innerHeight;if(!d.length)return '<div class="em">Sin datos para este periodo</div>';
-var n=d.length,W=340,H=Math.max(175,Math.min(330,window.innerHeight-453)),lz=H<230?34:50,T=28,B=H-24,mx=Math.max.apply(null,d.map(function(o){return o.s.g}).concat([1])),bw=Math.min(100,W/n*.58),pts=[],o='',ah=B-T-lz-(H<230?26:34);
+var n=d.length,W=340,H=Math.max(150,Math.min(330,window.innerHeight-500)),lz=H<230?34:50,T=28,B=H-24,mx=Math.max.apply(null,d.map(function(o){return o.s.g}).concat([1])),bw=Math.min(100,W/n*.58),pts=[],o='',ah=B-T-lz-(H<230?26:34);
 o+='<line x1="0" x2="'+W+'" y1="'+B+'" y2="'+B+'" stroke="#d3d5dc" stroke-width="1.2"/>';
 d.forEach(function(q,i){var cx=W/n*(i+.5),g=q.s.g,c=q.s.c,th=g?Math.max(6,g/mx*ah):0,ch=g?c/g*th:0,y=B-th,x0=cx-bw/2,x1=cx+bw/2,r=Math.min(7,bw/2);
 if(g){var top=th-ch;
@@ -3853,7 +3867,7 @@ var chips='<div class="ixrow"><div class="ixr ixfq"><button class="ixc" data-o="
 X.classList.toggle('opn',!!F.open);
 X.innerHTML='<h2>Estado</h2><p>Estado de reporte de los alcanzados.</p><div class="ex3">'+card('Conectado',c.c,dv(c.c,p.c),u)+card('No conectado',c.n,dv(c.n,p.n),u)+card('No contesta',c.t,dv(c.t,p.t),u)+'</div><div class="gx">'+chips+chart(bk)+'</div>'}
 function chart(d){X.__ih=window.innerHeight;if(!d.length)return '<div class="em">Sin datos para este periodo</div>';
-var n=d.length,W=340,H=Math.max(175,Math.min(330,window.innerHeight-448)),T=26,B=H-24,mx=Math.max.apply(null,d.map(function(o){return o.s.g}).concat([1])),bw=Math.min(100,W/n*.58),ah=B-T-8,o='<defs>',CL=[['c','#ed0102','#fff'],['n','#ff7a1f','#fff'],['t','#ffc72c','#000'],['sr','#dcdee4','#000']],bd='';
+var n=d.length,W=340,H=Math.max(150,Math.min(330,window.innerHeight-495)),T=26,B=H-24,mx=Math.max.apply(null,d.map(function(o){return o.s.g}).concat([1])),bw=Math.min(100,W/n*.58),ah=B-T-8,o='<defs>',CL=[['c','#ed0102','#fff'],['n','#ff7a1f','#fff'],['t','#ffc72c','#000'],['sr','#dcdee4','#000']],bd='';
 o+='<line x1="0" x2="'+W+'" y1="'+B+'" y2="'+B+'" stroke="#d3d5dc" stroke-width="1.2"/>';
 d.forEach(function(q,i){var cx=W/n*(i+.5),g=q.s.g,th=g?(F.pct?ah:Math.max(6,g/mx*ah)):0,y=B-th,x0=cx-bw/2,x1=cx+bw/2,r=Math.min(7,bw/2);
 if(g){o+='<clipPath id="ec'+i+'"><path d="M'+x0+','+B+'V'+(y+r)+'Q'+x0+','+y+' '+(x0+r)+','+y+'H'+(x1-r)+'Q'+x1+','+y+' '+x1+','+(y+r)+'V'+B+'Z"/></clipPath>';
@@ -3907,6 +3921,15 @@ function ap(x){t=x;if(x=='d')r.setAttribute('data-th','dark');else r.removeAttri
 b.addEventListener('click',function(){ap(t=='d'?'l':'d')});
 try{new MutationObserver(tc).observe(v,{attributes:true,attributeFilter:['class']})}catch(e){}
 var sv='l';try{sv=localStorage.getItem('ith')=='d'?'d':'l'}catch(e){}ap(sv)})();
+</script>
+<script>
+(function(){var N=document.getElementById('fnav');if(!N)return;
+var IC={'Inicio':'<path class="h" d="M3 10.5 12 3l9 7.5V21H3z"/><path class="d" d="M9.5 21v-6h5v6"/>',
+'Alcance':'<path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 15 6 6"/><path d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z"/>',
+'Conexión':'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"/><path d="m18 15-2-2"/><path d="m15 18-2-2"/>',
+'Ranking':'<path d="M3 21v-8h5v8M8 21V8h8v13M16 21v-10h5v10M2 21h20"/><path d="M12 2.5v3M10.5 4h3"/>'};
+function inj(){[].forEach.call(N.querySelectorAll('button'),function(b){var k=b.getAttribute('aria-label');if(!IC[k]||b.querySelector('svg.nv'))return;var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','nv');s.innerHTML=IC[k];b.insertBefore(s,b.firstChild)})}
+inj();try{new MutationObserver(inj).observe(N,{childList:true,subtree:true})}catch(e){}})();
 </script>
 <div id="isb"><i></i></div><script>(function(){var e=document.getElementById('isb'),t=e.firstChild;function u(){var h=document.documentElement,sh=h.scrollHeight,ch=innerHeight,on=document.body.classList.contains('hm')&&sh>ch+20;e.classList.toggle('on',on);if(!on)return;var tr=e.clientHeight||1,th=Math.max(28,tr*ch/sh),y=(pageYOffset/(sh-ch))*(tr-th);t.style.height=th+'px';t.style.top=y+'px'}addEventListener('scroll',u,{passive:true});addEventListener('resize',u);setInterval(u,500)})()</script><script>
 (function(){var G=document.getElementById('ing');if(!G)return;
