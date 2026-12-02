@@ -2610,6 +2610,17 @@ body:has(#vin.on) #fnav button.on{font-weight:800!important}
 body:has(#vin.on) #fnav button.on svg.nv{stroke-width:1.6!important}
 body:has(#vin.on) #fnav button.on svg.nv .h{fill:var(--hf)!important}
 body:has(#vin.on) #fnav button.on svg.nv .d{fill:var(--hc)!important;stroke:var(--hc)!important}
+#iefx .ex,#iest .ex{border-radius:14px!important;padding:10px 10px 10px 12px!important}
+#iefx .ex b,#iest .ex b{font-size:32px!important;margin-top:2px!important}
+#iefx .ex .pl,#iest .ex .pl{margin-top:6px!important;padding:4px 8px!important;border-radius:10px!important}
+#iefx .gx,#iest .gx{border-radius:14px!important;margin-top:10px!important}
+#iefx .ixc,#iest .ixc,#iefx .ixdt,#iest .ixdt{border-radius:8px!important}
+#iefx .ixp,#iest .ixp{border-radius:12px!important}
+#ichips button{border-radius:6px!important}
+body:has(#vin.on) #ichips{padding-top:16px!important;padding-bottom:8px!important}
+#iefx>p,#iest>p{margin-top:0!important}
+#iefx .ex3,#iest .ex3{margin-top:8px!important;gap:8px!important}
+#iefx .ixl,#iest .ixl{font-size:12px!important}
 </style></head><body class="gate">
 <div id="gate"><img id="gimg" alt="Logo"><h1>Alcance y Conexión</h1><p class="gs">Red García Montoya</p>
 <div class="gq">Ingresar como</div>
@@ -3753,18 +3764,18 @@ var chips='<div class="ixrow"><div class="ixr ixfq"><button class="ixc" data-o="
 X.classList.toggle('opn',!!F.open);
 X.innerHTML='<h2>Conectados</h2><p>Alcanzados que asisten a un grupo de conexión.</p><div class="ex3">'+card('Alcanzados',c.g,dv(c.g,p.g),u)+card('Conectados',c.c,dv(c.c,p.c),u)+'</div><div class="gx">'+chips+chart(bk)+'</div>'}
 function chart(d){X.__ih=window.innerHeight;if(!d.length)return '<div class="em">Sin datos para este periodo</div>';
-var n=d.length,W=340,H=Math.max(150,Math.min(330,window.innerHeight-500)),lz=H<230?34:50,T=28,B=H-24,mx=Math.max.apply(null,d.map(function(o){return o.s.g}).concat([1])),bw=Math.min(100,W/n*.58),pts=[],o='',ah=B-T-lz-(H<230?26:34);
+var n=d.length,W=340,H=Math.max(150,Math.min(380,window.innerHeight-460)),lz=H<230?34:50,T=28,B=H-24,mx=Math.max.apply(null,d.map(function(o){return o.s.g}).concat([1])),bw=Math.min(100,W/n*.58),pts=[],o='',ah=B-T-lz-(H<230?26:34);
 o+='<line x1="0" x2="'+W+'" y1="'+B+'" y2="'+B+'" stroke="#d3d5dc" stroke-width="1.2"/>';
 d.forEach(function(q,i){var cx=W/n*(i+.5),g=q.s.g,c=q.s.c,th=g?Math.max(6,g/mx*ah):0,ch=g?c/g*th:0,y=B-th,x0=cx-bw/2,x1=cx+bw/2,r=Math.min(7,bw/2);
 if(g){var top=th-ch;
 o+='<path d="M'+x0+','+B+'V'+(y+r)+'Q'+x0+','+y+' '+(x0+r)+','+y+'H'+(x1-r)+'Q'+x1+','+y+' '+x1+','+(y+r)+'V'+B+'Z" fill="#dcdee4"/>';
 if(ch>0){var ins=0,ix0=x0+ins,ix1=x1-ins,ir=ch>=th-0.5?Math.min(7,bw/2):0;o+='<path d="M'+ix0+','+B+'V'+(B-ch+ir)+'Q'+ix0+','+(B-ch)+' '+(ix0+ir)+','+(B-ch)+'H'+(ix1-ir)+'Q'+ix1+','+(B-ch)+' '+ix1+','+(B-ch+ir)+'V'+B+'Z" fill="#ed0102"/>'}
-if(ch>=16)o+='<text x="'+cx+'" y="'+(B-ch/2+4)+'" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">'+c+'</text>';
-o+='<text x="'+cx+'" y="'+(y-5)+'" text-anchor="middle" font-size="11.5" font-weight="700" fill="#020307">'+g+'</text>'}
+if(ch>=16)o+='<text x="'+cx+'" y="'+(B-ch/2+4)+'" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">'+c+'</text>';
+o+='<text x="'+cx+'" y="'+(y-5)+'" text-anchor="middle" font-size="14" font-weight="700" fill="#020307">'+g+'</text>'}
 var ey=T+(1-q.s.e/100)*lz;pts.push([cx,ey,q.s.e]);
-o+='<text x="'+cx+'" y="'+(H-6)+'" text-anchor="middle" font-size="'+(n>6?10:12)+'" font-weight="600" fill="#6b6f7b">'+q.l+'</text>'});
+o+='<text x="'+cx+'" y="'+(H-6)+'" text-anchor="middle" font-size="'+(n>6?11:13)+'" font-weight="600" fill="#6b6f7b">'+q.l+'</text>'});
 o+='<polyline points="'+pts.map(function(p){return p[0]+','+p[1]}).join(' ')+'" fill="none" stroke="#000" stroke-width="2.4" stroke-dasharray="6 5" stroke-linecap="round" stroke-linejoin="round"/>';
-pts.forEach(function(p){o+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="#000" stroke="#fff" stroke-width="1.5"/><rect x="'+(p[0]-21)+'" y="'+(p[1]-25)+'" width="42" height="17" rx="6" fill="#fff"/><text x="'+p[0]+'" y="'+(p[1]-12.5)+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="#000">'+Math.round(p[2])+'%</text>'});
+pts.forEach(function(p){o+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="#000" stroke="#fff" stroke-width="1.5"/><rect x="'+(p[0]-26)+'" y="'+(p[1]-29)+'" width="52" height="21" rx="6" fill="#fff"/><text x="'+p[0]+'" y="'+(p[1]-14)+'" text-anchor="middle" font-size="12.5" font-weight="700" fill="#000">'+Math.round(p[2])+'%</text>'});
 return '<svg viewBox="0 0 '+W+' '+H+'">'+o+'</svg><div class="ixl"><span><i style="border-color:#dcdee4"></i>Alcanzados</span><span><i style="border-color:#ed0102"></i>Conectados</span><span><i class="o"></i>Efectividad</span></div>'}
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function txt(bk){return bk.map(function(q){return q.l+': '+q.s.g+' alcanzados, '+q.s.c+' conectados ('+Math.round(q.s.e)+'%)'}).join('\n')}
@@ -3867,13 +3878,13 @@ var chips='<div class="ixrow"><div class="ixr ixfq"><button class="ixc" data-o="
 X.classList.toggle('opn',!!F.open);
 X.innerHTML='<h2>Estado</h2><p>Estado de reporte de los alcanzados.</p><div class="ex3">'+card('Conectado',c.c,dv(c.c,p.c),u)+card('No conectado',c.n,dv(c.n,p.n),u)+card('No contesta',c.t,dv(c.t,p.t),u)+'</div><div class="gx">'+chips+chart(bk)+'</div>'}
 function chart(d){X.__ih=window.innerHeight;if(!d.length)return '<div class="em">Sin datos para este periodo</div>';
-var n=d.length,W=340,H=Math.max(150,Math.min(330,window.innerHeight-495)),T=26,B=H-24,mx=Math.max.apply(null,d.map(function(o){return o.s.g}).concat([1])),bw=Math.min(100,W/n*.58),ah=B-T-8,o='<defs>',CL=[['c','#ed0102','#fff'],['n','#ff7a1f','#fff'],['t','#ffc72c','#000'],['sr','#dcdee4','#000']],bd='';
+var n=d.length,W=340,H=Math.max(150,Math.min(380,window.innerHeight-455)),T=26,B=H-24,mx=Math.max.apply(null,d.map(function(o){return o.s.g}).concat([1])),bw=Math.min(100,W/n*.58),ah=B-T-8,o='<defs>',CL=[['c','#ed0102','#fff'],['n','#ff7a1f','#fff'],['t','#ffc72c','#000'],['sr','#dcdee4','#000']],bd='';
 o+='<line x1="0" x2="'+W+'" y1="'+B+'" y2="'+B+'" stroke="#d3d5dc" stroke-width="1.2"/>';
 d.forEach(function(q,i){var cx=W/n*(i+.5),g=q.s.g,th=g?(F.pct?ah:Math.max(6,g/mx*ah)):0,y=B-th,x0=cx-bw/2,x1=cx+bw/2,r=Math.min(7,bw/2);
 if(g){o+='<clipPath id="ec'+i+'"><path d="M'+x0+','+B+'V'+(y+r)+'Q'+x0+','+y+' '+(x0+r)+','+y+'H'+(x1-r)+'Q'+x1+','+y+' '+x1+','+(y+r)+'V'+B+'Z"/></clipPath>';
-var cum=0,sg='';CL.forEach(function(k){var v=q.s[k[0]];if(!v)return;var h=v/g*th,yy=B-cum-h;sg+='<rect x="'+x0+'" y="'+yy+'" width="'+bw+'" height="'+h+'" fill="'+k[1]+'"/>';if(h>=16)sg+='<text x="'+cx+'" y="'+(yy+h/2+4)+'" text-anchor="middle" font-size="11.5" font-weight="700" fill="'+k[2]+'">'+(F.pct?Math.round(v/g*100)+'%':v)+'</text>';cum+=h});
-bd+='<g clip-path="url(#ec'+i+')">'+sg+'</g><text x="'+cx+'" y="'+(y-5)+'" text-anchor="middle" font-size="11.5" font-weight="700" fill="#020307">'+g+'</text>'}
-bd+='<text x="'+cx+'" y="'+(H-6)+'" text-anchor="middle" font-size="'+(n>6?10:12)+'" font-weight="600" fill="#6b6f7b">'+q.l+'</text>'});
+var cum=0,sg='';CL.forEach(function(k){var v=q.s[k[0]];if(!v)return;var h=v/g*th,yy=B-cum-h;sg+='<rect x="'+x0+'" y="'+yy+'" width="'+bw+'" height="'+h+'" fill="'+k[1]+'"/>';if(h>=16)sg+='<text x="'+cx+'" y="'+(yy+h/2+4)+'" text-anchor="middle" font-size="14" font-weight="700" fill="'+k[2]+'">'+(F.pct?Math.round(v/g*100)+'%':v)+'</text>';cum+=h});
+bd+='<g clip-path="url(#ec'+i+')">'+sg+'</g><text x="'+cx+'" y="'+(y-5)+'" text-anchor="middle" font-size="14" font-weight="700" fill="#020307">'+g+'</text>'}
+bd+='<text x="'+cx+'" y="'+(H-6)+'" text-anchor="middle" font-size="'+(n>6?11:13)+'" font-weight="600" fill="#6b6f7b">'+q.l+'</text>'});
 o+='</defs>'+bd;
 return '<svg viewBox="0 0 '+W+' '+H+'">'+o+'</svg><div class="ixl ixl4"><span><i style="border-color:#ed0102"></i>Conectado</span><span><i style="border-color:#ff7a1f"></i>No conectado</span><span><i style="border-color:#ffc72c"></i>No contesta</span><span><i style="border-color:#dcdee4"></i>Sin reportar</span></div>'}
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
