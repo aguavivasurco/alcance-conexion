@@ -3764,9 +3764,9 @@ var chips='<div class="ixrow"><div class="ixr ixfq"><button class="ixc" data-o="
 X.classList.toggle('opn',!!F.open);
 X.innerHTML='<h2>Conectados</h2><p>Alcanzados que asisten a un grupo de conexión.</p><div class="ex3">'+card('Alcanzados',c.g,dv(c.g,p.g),u)+card('Conectados',c.c,dv(c.c,p.c),u)+'</div><div class="gx">'+chips+chart(bk)+'</div>'}
 function chart(d){X.__ih=window.innerHeight;if(!d.length)return '<div class="em">Sin datos para este periodo</div>';
-var n=d.length,W=340,H=Math.max(150,Math.min(380,window.innerHeight-460)),lz=H<230?34:50,T=28,B=H-24,mx=Math.max.apply(null,d.map(function(o){return o.s.g}).concat([1])),bw=Math.min(100,W/n*.58),pts=[],o='',ah=B-T-lz-(H<230?26:34);
+var n=d.length,W=340,H=Math.max(150,Math.min(380,window.innerHeight-460)),lz=H<230?34:44,T=30,B=H-24,mx=Math.max.apply(null,d.map(function(o){return o.s.g}).concat([1])),bw=Math.min(100,W/n*.58),pts=[],o='',ah=B-T-lz-(H<230?20:22);
 o+='<line x1="0" x2="'+W+'" y1="'+B+'" y2="'+B+'" stroke="#d3d5dc" stroke-width="1.2"/>';
-d.forEach(function(q,i){var cx=W/n*(i+.5),g=q.s.g,c=q.s.c,th=g?Math.max(6,g/mx*ah):0,ch=g?c/g*th:0,y=B-th,x0=cx-bw/2,x1=cx+bw/2,r=Math.min(7,bw/2);
+d.forEach(function(q,i){var cx=W/n*(i+.5),g=q.s.g,c=q.s.c,th=g?Math.max(c>0&&c<g?44:(c>0?24:6),g/mx*ah):0,ch=g?(c>=g?th:(c>0?Math.max(c/g*th,22):0)):0,y=B-th,x0=cx-bw/2,x1=cx+bw/2,r=Math.min(7,bw/2);
 if(g){var top=th-ch;
 o+='<path d="M'+x0+','+B+'V'+(y+r)+'Q'+x0+','+y+' '+(x0+r)+','+y+'H'+(x1-r)+'Q'+x1+','+y+' '+x1+','+(y+r)+'V'+B+'Z" fill="#dcdee4"/>';
 if(ch>0){var ins=0,ix0=x0+ins,ix1=x1-ins,ir=ch>=th-0.5?Math.min(7,bw/2):0;o+='<path d="M'+ix0+','+B+'V'+(B-ch+ir)+'Q'+ix0+','+(B-ch)+' '+(ix0+ir)+','+(B-ch)+'H'+(ix1-ir)+'Q'+ix1+','+(B-ch)+' '+ix1+','+(B-ch+ir)+'V'+B+'Z" fill="#ed0102"/>'}
@@ -3880,9 +3880,10 @@ X.innerHTML='<h2>Estado</h2><p>Estado de reporte de los alcanzados.</p><div clas
 function chart(d){X.__ih=window.innerHeight;if(!d.length)return '<div class="em">Sin datos para este periodo</div>';
 var n=d.length,W=340,H=Math.max(150,Math.min(380,window.innerHeight-455)),T=26,B=H-24,mx=Math.max.apply(null,d.map(function(o){return o.s.g}).concat([1])),bw=Math.min(100,W/n*.58),ah=B-T-8,o='<defs>',CL=[['c','#ed0102','#fff'],['n','#ff7a1f','#fff'],['t','#ffc72c','#000'],['sr','#dcdee4','#000']],bd='';
 o+='<line x1="0" x2="'+W+'" y1="'+B+'" y2="'+B+'" stroke="#d3d5dc" stroke-width="1.2"/>';
-d.forEach(function(q,i){var cx=W/n*(i+.5),g=q.s.g,th=g?(F.pct?ah:Math.max(6,g/mx*ah)):0,y=B-th,x0=cx-bw/2,x1=cx+bw/2,r=Math.min(7,bw/2);
+d.forEach(function(q,i){var cx=W/n*(i+.5),g=q.s.g,th=g?(F.pct?ah:Math.max(6,g/mx*ah)):0,th=g?Math.max(th,[q.s.c,q.s.n,q.s.t,q.s.sr].filter(Boolean).length*22):0,y=B-th,x0=cx-bw/2,x1=cx+bw/2,r=Math.min(7,bw/2);
 if(g){o+='<clipPath id="ec'+i+'"><path d="M'+x0+','+B+'V'+(y+r)+'Q'+x0+','+y+' '+(x0+r)+','+y+'H'+(x1-r)+'Q'+x1+','+y+' '+x1+','+(y+r)+'V'+B+'Z"/></clipPath>';
-var cum=0,sg='';CL.forEach(function(k){var v=q.s[k[0]];if(!v)return;var h=v/g*th,yy=B-cum-h;sg+='<rect x="'+x0+'" y="'+yy+'" width="'+bw+'" height="'+h+'" fill="'+k[1]+'"/>';if(h>=16)sg+='<text x="'+cx+'" y="'+(yy+h/2+4)+'" text-anchor="middle" font-size="14" font-weight="700" fill="'+k[2]+'">'+(F.pct?Math.round(v/g*100)+'%':v)+'</text>';cum+=h});
+var hs={},ks=CL.filter(function(k){return q.s[k[0]]>0}),sm=0,bg=0;ks.forEach(function(k){var h=q.s[k[0]]/g*th;hs[k[0]]=h;if(h<22)sm+=22;else bg+=h});var ff=bg?(th-sm)/bg:1;ks.forEach(function(k){hs[k[0]]=hs[k[0]]<22?22:hs[k[0]]*ff});
+var cum=0,sg='';CL.forEach(function(k){var v=q.s[k[0]];if(!v)return;var h=hs[k[0]],yy=B-cum-h;sg+='<rect x="'+x0+'" y="'+yy+'" width="'+bw+'" height="'+h+'" fill="'+k[1]+'"/>';if(h>=18)sg+='<text x="'+cx+'" y="'+(yy+h/2+4)+'" text-anchor="middle" font-size="14" font-weight="700" fill="'+k[2]+'">'+(F.pct?Math.round(v/g*100)+'%':v)+'</text>';cum+=h});
 bd+='<g clip-path="url(#ec'+i+')">'+sg+'</g><text x="'+cx+'" y="'+(y-5)+'" text-anchor="middle" font-size="14" font-weight="700" fill="#020307">'+g+'</text>'}
 bd+='<text x="'+cx+'" y="'+(H-6)+'" text-anchor="middle" font-size="'+(n>6?11:13)+'" font-weight="600" fill="#6b6f7b">'+q.l+'</text>'});
 o+='</defs>'+bd;
