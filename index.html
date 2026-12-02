@@ -2688,6 +2688,10 @@ html[data-th=dark] #ppn{background:#1d1e22}html[data-th=dark] #ppn .ppc button,h
 html[data-th=dark] #ppn .pps button.on{box-shadow:0 0 0 2px #1d1e22,0 0 0 4px #fff}
 #ppn .ppc button{font-size:10px!important}
 #ppn .ppl span{white-space:nowrap}
+#iefx .ppb,#iest .ppb{display:none!important}
+body.ppadm #iefx .ppb,body.ppadm #iest .ppb{display:flex!important}
+#ppn .ppr button.pgs{background:#000;color:#fff}
+html[data-th=dark] #ppn .ppr button.pgs{background:#fff;color:#000}
 </style></head><body class="gate">
 <div id="gate"><img id="gimg" alt="Logo"><h1>Alcance y Conexión</h1><p class="gs">Red García Montoya</p>
 <div class="gq">Ingresar como</div>
@@ -4038,7 +4042,7 @@ draw();setTimeout(draw,1500);setTimeout(draw,4000)})();
 <script>
 (function(){
 var DEF={bu:'#e3e8ff',cu:'#2336d1',bd:'#fff2c2',cd:'#d45f00',fs:13,fw:800},PV=JSON.parse(JSON.stringify(DEF));
-try{var j=JSON.parse(localStorage.getItem('ipv'));if(j&&j.bu)PV=Object.assign(PV,j)}catch(e){}
+var HASD=false;try{var j=JSON.parse(localStorage.getItem('ipv'));if(j&&j.bu){PV=Object.assign(PV,j);HASD=true}else{var j2=JSON.parse(localStorage.getItem('ipv_srv'));if(j2&&j2.bu)PV=Object.assign(PV,j2)}}catch(e){}
 window.__PV=PV;
 var T=[['cbg','Tarjeta fondo'],['ctx','Tarjeta texto'],['cnum','Números'],['bu','Var. ▲ fondo'],['cu','Var. ▲ letra'],['bd','Var. ▼ fondo'],['cd','Var. ▼ letra']];
 var P={open:false,k:'bu'},ST=document.createElement('style');ST.id='pvst';document.head.appendChild(ST);
@@ -4053,12 +4057,12 @@ function h2x(h,s,v){var f=function(n){var k=(n+h/60)%6;return v-v*s*Math.max(0,M
 var COL=[];for(var g=0;g<10;g++){var v=1-g/9;COL.push(h2x(0,0,v))}
 [0,20,40,55,80,120,160,180,200,220,245,270,295,320,345].forEach(function(h){[[.12,1],[.32,1],[.62,1],[1,1],[1,.75],[1,.5]].forEach(function(sv){COL.push(h2x(h,sv[0],sv[1]))})});
 var PN=document.createElement('div');PN.id='ppn';
-PN.innerHTML='<div class="ppt">Estilo de tarjetas y variación</div><div class="ppc"></div><div class="pps"></div><div class="ppl"><span>Var. tamaño <b class="pfv"></b></span><input class="pfs" type="range" min="9" max="20" step="0.5"></div><div class="ppl"><span>Var. peso <b class="pwv"></b></span><input class="pfw" type="range" min="400" max="900" step="100"></div><div class="ppl"><span>Número peso <b class="pnv"></b></span><input class="pnw" type="range" min="400" max="900" step="100"></div><div class="ppx"></div><div class="ppr"><button data-pr="1">Original</button><button data-px="1">Cerrar</button></div>';
+PN.innerHTML='<div class="ppt">Estilo de tarjetas y variación</div><div class="ppc"></div><div class="pps"></div><div class="ppl"><span>Var. tamaño <b class="pfv"></b></span><input class="pfs" type="range" min="9" max="20" step="0.5"></div><div class="ppl"><span>Var. peso <b class="pwv"></b></span><input class="pfw" type="range" min="400" max="900" step="100"></div><div class="ppl"><span>Número peso <b class="pnv"></b></span><input class="pnw" type="range" min="400" max="900" step="100"></div><div class="ppx"></div><div class="ppr"><button data-pr="1">Original</button><button data-pg="1" class="pgs">Guardar</button><button data-px="1">Cerrar</button></div>';
 document.body.appendChild(PN);
 PN.querySelector('.pps').innerHTML=COL.map(function(c){return'<button data-pc="'+c+'" style="background:'+c+'"></button>'}).join('');
 function btn(){var l=document.querySelectorAll('.ppb');for(var i=0;i<l.length;i++)if(l[i].offsetParent)return l[i];return null}
 function ui(){var b=btn(),vis=P.open&&b;PN.style.display=vis?'block':'none';document.body.classList.toggle('ppo',!!vis);if(!vis)return;
-var r=b.getBoundingClientRect();PN.style.top=Math.max(8,Math.min(r.bottom+6,innerHeight-PN.offsetHeight-8))+'px';
+var cx=null,ex=document.querySelectorAll('.ex3');for(var i=0;i<ex.length;i++)if(ex[i].offsetParent)cx=ex[i];var tp=cx?cx.getBoundingClientRect().bottom+8:b.getBoundingClientRect().bottom+6;tp=Math.min(tp,innerHeight-160);PN.style.top=tp+'px';PN.style.maxHeight=(innerHeight-tp-8)+'px';
 PN.querySelector('.ppc').innerHTML=T.map(function(t){return'<button data-pk="'+t[0]+'" class="'+(P.k==t[0]?'on':'')+'"><i style="background:'+cur(t[0])+'"></i>'+t[1]+'</button>'}).join('');
 PN.querySelector('.pfs').value=PV.fs;PN.querySelector('.pfw').value=PV.fw;PN.querySelector('.pnw').value=PV.cnw||800;PN.querySelector('.pfv').textContent=PV.fs;PN.querySelector('.pwv').textContent=PV.fw;PN.querySelector('.pnv').textContent=PV.cnw||'auto';
 var sw=PN.querySelectorAll('.pps button'),cc=cur(P.k).toLowerCase();for(var i=0;i<sw.length;i++)sw[i].className=sw[i].dataset.pc==cc?'on':'';
@@ -4068,9 +4072,18 @@ PN.querySelector('.pfw').addEventListener('input',function(){PV.fw=+this.value;a
 PN.querySelector('.pnw').addEventListener('input',function(){PV.cnw=+this.value;ap(true);ui()});
 PN.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.stopPropagation();
 if(b.dataset.pk){P.k=b.dataset.pk;ui()}else if(b.dataset.pc){PV[P.k]=b.dataset.pc;ap(true);ui()}
-else if(b.dataset.pr){PV=JSON.parse(JSON.stringify(DEF));window.__PV=PV;try{localStorage.removeItem('ipv')}catch(x){}ap(false);ui()}else if(b.dataset.px){P.open=false;ui()}});
+else if(b.dataset.pr){var o=JSON.parse(JSON.stringify(DEF));Object.keys(PV).forEach(function(k){delete PV[k]});Object.assign(PV,o);ap(true);ui()}
+else if(b.dataset.pg){sv()}else if(b.dataset.px){P.open=false;ui()}});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ppb');if(!b)return;P.open=!P.open;ui()});
-addEventListener('resize',ui);setInterval(function(){if(P.open)ui()},600);
+function toast(m){if(typeof accToast==='function')accToast(m)}
+function srv(j){if(!j||!j.bu)return;try{localStorage.setItem('ipv_srv',JSON.stringify(j))}catch(e){}if(!HASD){Object.keys(PV).forEach(function(k){delete PV[k]});Object.assign(PV,DEF,j);ap(false);ui()}}
+function sv(){var pw='';try{pw=localStorage.getItem('igpw')||''}catch(e){}if(!pw){toast('Cierra sesión y vuelve a entrar para guardar');return}
+fetch(DATA_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({accion:'guardarestilo',clave:pw,estilo:PV})}).then(function(r){return r.json()}).then(function(j){
+if(j&&j.ok){try{localStorage.setItem('ipv_srv',JSON.stringify(PV));localStorage.removeItem('ipv')}catch(e){}HASD=false;toast('Estilo guardado para todos los dispositivos')}
+else toast(j&&j.error==='clave'?'Clave incorrecta en el script':'No se pudo guardar')}).catch(function(){toast('No se pudo guardar (falta actualizar el script)')})}
+try{if(typeof DATA_URL!=='undefined')fetch(DATA_URL+'?hoja=estilo&t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(srv).catch(function(){})}catch(e){}
+function adm(){var p=window.PERF;if(!p){try{p=localStorage.getItem('igperf')}catch(e){}}document.body.classList.toggle('ppadm',p==='1')}
+addEventListener('resize',ui);setInterval(function(){adm();if(P.open)ui()},600);adm();
 })();
 </script>
 
