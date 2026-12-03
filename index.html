@@ -2755,6 +2755,8 @@ html[data-th=dark] #icmp{--ck:#fff;--cm:#9a9ca5;--cb:#17181b;--cw:#26272c;--cx:#
 #icmp .tx{font:600 10px 'Plus Jakarta Sans',sans-serif;fill:var(--cm)}
 #icmp .nm{font:800 10.5px 'Plus Jakarta Sans',sans-serif;fill:var(--ck)}
 #icmp .ln{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#icmp .lbu{fill:#e3e8ff}#icmp .ltu{fill:#2336d1}#icmp .lbd{fill:#fff2c2}#icmp .ltd{fill:#d45f00}
+html[data-th=dark] #icmp .lbu{fill:#1d2250}html[data-th=dark] #icmp .ltu{fill:#aab4ff}html[data-th=dark] #icmp .lbd{fill:#3a2d08}html[data-th=dark] #icmp .ltd{fill:#ffb84d}
 #icmp .vl{font:800 9.5px 'Plus Jakarta Sans',sans-serif}
 #icmp .em0{padding:30px 0;text-align:center;font-size:13px;font-weight:600;color:var(--cm)}
 #cmm{position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center}
@@ -4229,9 +4231,9 @@ function build(W,H){var d=DAT,k=d.info.length,n=d.ks.length,o='',axH=38,hB=(H-ax
   o+='<line class="g1" x1="'+(L-8)+'" x2="'+(W-R)+'" y1="'+pb+'" y2="'+pb+'"/>'+nameSvg(d.info[j].g,2,pb);
   o+='<polyline class="ln" style="stroke:'+col+'" points="'+vals.map(function(x,i){return pxl(i)+','+yy(x)}).join(' ')+'"/>';
   vals.forEach(function(x,i){o+='<circle cx="'+pxl(i)+'" cy="'+yy(x)+'" r="3.4" style="fill:'+col+'"/>';
-   var t;if(M.lab=='q')t=fm(x);else{if(i==0)return;var p=vals[i-1],df=M.met=='e'?x-p:(p?(x-p)/p*100:(x?100:0));t=(df>0?'+':'')+Math.round(df)+(M.met=='e'?' pts':'%')}
+   var t,vc='';if(M.lab=='q')t=fm(x);else{if(i==0)return;var p=vals[i-1],df=M.met=='e'?x-p:(p?(x-p)/p*100:(x?100:0));t=(df>0?'+':'')+Math.round(df)+(M.met=='e'?' pts':'%');vc=df>=0?'u':'d'}
    var w=t.length*5.6+10,cx=Math.max(L+w/2-6,Math.min(pxl(i),W-R-w/2+4));
-   o+='<rect x="'+(cx-w/2)+'" y="'+(yy(x)-23)+'" width="'+w+'" height="15" rx="7.5" style="fill:'+col+'" fill-opacity="'+op+'"/><text class="vl" x="'+cx+'" y="'+(yy(x)-12.2)+'" text-anchor="middle" style="fill:'+tc+'">'+esc(t)+'</text>'})});
+   o+='<rect class="lb'+vc+'" x="'+(cx-w/2)+'" y="'+(yy(x)-23)+'" width="'+w+'" height="15" rx="7.5"'+(vc?'':' style="fill:'+col+'" fill-opacity="'+op+'"')+'/><text class="vl lt'+vc+'" x="'+cx+'" y="'+(yy(x)-12.2)+'" text-anchor="middle"'+(vc?'':' style="fill:'+tc+'"')+'>'+esc(t)+'</text>'})});
  var ay=H-axH+14;
  if(d.yrM){d.ks.forEach(function(kk,i){o+='<text class="tx" x="'+pxl(i)+'" y="'+(ay+4)+'" text-anchor="middle">'+MES[kk].slice(0,3)+'</text>'})}
  else{d.ks.forEach(function(kk,i){o+='<text class="tx" x="'+pxl(i)+'" y="'+ay+'" text-anchor="middle">'+('0'+kk%100).slice(-2)+'</text>'});
