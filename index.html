@@ -4089,7 +4089,7 @@ var chips='<div class="ixrow"><div class="ixr ixfq"><button class="ixc" data-o="
 X.classList.toggle('opn',!!F.open);
 X.innerHTML='<h2>Conectados</h2>'+vsl()+'<div class="ex3">'+card('Alcanzados',c.g,dv(c.g,p.g),u)+card('Conectados',c.c,dv(c.c,p.c),u)+card('Efectividad',Math.round(c.e)+'%',dv(c.e,p.e),u)+'</div><div class="gx">'+chips+''+chart(bk)+'</div>'}
 function chart(d){X.__ih=window.innerHeight;if(!d.length)return '<div class="em">Sin datos para este periodo</div>';
-var n=d.length,W=340,H=Math.max(150,Math.min(480,window.innerHeight-414)),lz=0,T=20,B=H-24,mx=Math.max.apply(null,d.map(function(o){return o.s.g}).concat([1])),bw=Math.min(150,W/n*.74),pts=[],o='',ah=B-T-4;
+var n=d.length,W=340,H=Math.max(150,Math.min(480,window.innerHeight-414)),lz=0,T=F.ef?88:20,B=H-24,mx=Math.max.apply(null,d.map(function(o){return o.s.g}).concat([1])),bw=Math.min(150,W/n*.74),pts=[],o='',ah=B-T-4;
 o+='<line x1="0" x2="'+W+'" y1="'+B+'" y2="'+B+'" stroke="#d3d5dc" stroke-width="1.2"/>';
 d.forEach(function(q,i){var o0=o.length,cx=W/n*(i+.5),g=q.s.g,c=q.s.c,th=g?Math.max(c>0&&c<g?44:(c>0?24:6),g/mx*ah):0,ch=g?(c>=g?th:(c>0?Math.max(c/g*th,22):0)):0,y=B-th,x0=cx-bw/2,x1=cx+bw/2,r=Math.min(7,bw/2);
 if(g){var top=th-ch;
@@ -4098,8 +4098,8 @@ if(ch>0){var ins=0,ix0=x0+ins,ix1=x1-ins,ir=ch>=th-0.5?Math.min(7,bw/2):0;o+='<p
 if(ch>=16)o+='<text x="'+cx+'" y="'+(B-ch/2+4)+'" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">'+c+'</text>';
 o+='<text x="'+cx+'" y="'+(y-5)+'" text-anchor="middle" font-size="14" font-weight="700" fill="#020307">'+g+'</text>'}
 o=o.slice(0,o0)+'<g opacity="'+(F.sel!=null&&String(F.sel)!=String(q.k)?.3:1)+'">'+o.slice(o0)+'</g><rect data-bsel="'+q.k+'" x="'+(W/n*i)+'" y="0" width="'+(W/n)+'" height="'+H+'" fill="transparent" style="cursor:pointer"/>';o+='<text x="'+cx+'" y="'+(H-6)+'" text-anchor="middle" font-size="'+(n>6?11:13)+'" font-weight="600" fill="#6b6f7b">'+q.l+'</text>'});
-if(F.ef&&n){var EP=d.map(function(q,i){return[W/n*(i+.5),B-(q.s.e/100)*ah]});o+='<path d="M'+EP.map(function(t){return t[0]+','+t[1]}).join('L')+'" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
-EP.forEach(function(t,i){var tx=Math.round(d[i].s.e)+'%',tw=tx.length*7+10;o+='<circle cx="'+t[0]+'" cy="'+t[1]+'" r="3.8" fill="#000" stroke="#fff" stroke-width="1.5"/><rect x="'+(t[0]-tw/2)+'" y="'+(t[1]-25)+'" width="'+tw+'" height="16" rx="5" fill="#fff"/><text x="'+t[0]+'" y="'+(t[1]-13.2)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#000">'+tx+'</text>'})}
+if(F.ef&&n){var EP=d.map(function(q,i){return[W/n*(i+.5),62-(q.s.e/100)*32]});o+='<path d="M'+EP.map(function(t){return t[0]+','+t[1]}).join('L')+'" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+EP.forEach(function(t,i){var tx=Math.round(d[i].s.e)+'%',tw=tx.length*7+10;o+='<circle cx="'+t[0]+'" cy="'+t[1]+'" r="4.2" fill="#fff" stroke="#000" stroke-width="2.2"/><rect x="'+(t[0]-tw/2)+'" y="'+(t[1]-25)+'" width="'+tw+'" height="16" rx="5" fill="#fff"/><text x="'+t[0]+'" y="'+(t[1]-13.2)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#000">'+tx+'</text>'})}
 return '<svg viewBox="0 0 '+W+' '+H+'">'+o+'</svg><div class="ixl"><span><i style="border-color:#dcdee4"></i>Alcanzados</span><span><i style="border-color:#ff0000"></i>Conectados</span>'+(F.ef?'<span><i style="border-color:#000"></i>Efectividad</span>':'')+'</div>'}
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function txt(bk){return bk.map(function(q){return q.l+': '+q.s.g+' alcanzados, '+q.s.c+' conectados ('+Math.round(q.s.e)+'%)'}).join('\n')}
