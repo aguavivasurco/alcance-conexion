@@ -2810,7 +2810,7 @@ html[data-th=dark] #ilid .mp .ft .ap{background:#fff;color:#111!important}
 #ilid .xr{display:flex;align-items:center;gap:8px;height:calc(var(--rh) + 2px);padding-right:6px}
 #ilid .xp{display:block;flex:none;box-sizing:border-box;height:var(--rh);line-height:var(--rh);padding:0 10px;border-radius:8px;background:var(--p18);color:var(--pcl);font-size:var(--pfs);font-weight:var(--pfw);text-align:center;overflow:hidden;text-overflow:ellipsis}
 #ilid .xp.k28{background:var(--p28)}
-#ilid .xn{flex:none;font-size:var(--pfs);font-weight:500;color:var(--ck);white-space:normal;line-height:1.1;overflow:hidden}
+#ilid .xn{flex:none;font-size:var(--pfs);font-weight:500;color:var(--ck);white-space:normal;line-height:1.08;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-box-orient:vertical;word-break:break-word}
 #ilid .xh{height:26px;display:flex;align-items:center;font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--ck);padding-left:2px}
 #ilid tr.tg td{height:26px}
 #ilid td.c{height:calc(var(--rh) + 2px)}
@@ -4838,7 +4838,7 @@ function draw(){var RB=(typeof D!='undefined'?D:[]).filter(function(r){return SV
  var left='<div class="zh0"></div>',rows='',sw=dk.map(function(){return 0}),st=0;
  items.forEach(function(it){if(it.h){left+='<div class="xh">'+esc(it.h)+'</div>';rows+='<tr class="tg"><td colspan="'+(n+1)+'"></td></tr>';return}
   var l=it.l,c=String(l[1]).toUpperCase().trim(),q=lbl(c,l[2]),t=0;
-  left+='<div class="xr"><span class="xp'+(c.slice(0,3)=='C28'?' k28':'')+'" style="width:'+pw+'px">'+esc(q.p)+'</span><span class="xn" style="width:'+nw+'px">'+esc(q.n)+'</span></div>';
+  left+='<div class="xr"><span class="xp'+(c.slice(0,3)=='C28'?' k28':'')+'" style="width:'+pw+'px">'+esc(q.p)+'</span><span class="xn" style="width:'+nw+'px;-webkit-line-clamp:'+Math.max(1,Math.floor(rh/(fs*1.12)))+'">'+esc(q.n)+'</span></div>';
   rows+='<tr>'+dk.map(function(k,i){var x=(cnt[c]||{})[k]||0;t+=x;sw[i]+=x;return '<td class="c"><b'+(x?'':' class="z"')+'>'+x+'</b></td>'}).join('')+'<td class="t">'+t+'</td></tr>';st+=t});
  if(items.length){left+='<div class="xr xt">Total</div>';rows+='<tr class="tf">'+sw.map(function(x){return '<td>'+x+'</td>'}).join('')+'<td>'+st+'</td></tr>'}
  else rows='<tr><td colspan="'+(n+1)+'" class="em">Sin líderes</td></tr>';
