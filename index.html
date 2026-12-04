@@ -2950,6 +2950,14 @@ body:has(#vin.on) #ichips{padding-top:6px!important;padding-bottom:3px!important
 #icmp .lgv{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:6px;font:700 11px 'Plus Jakarta Sans',sans-serif;color:var(--ck)}
 #icmp .lgv span{display:inline-flex;align-items:center;gap:6px}
 #icmp .lgv i{width:14px;height:3px;border-radius:2px;display:inline-block}
+/* ===== control segmentado ===== */
+html body #ichips,html body:has(#vin.on) #ichips{display:flex!important;gap:2px!important;padding:3px!important;margin:6px 2px 4px!important;background:#eceef1;border-radius:12px;overflow-x:auto!important;scrollbar-width:none}
+html body #ichips button{flex:1 1 0!important;min-width:max-content;border-radius:9px!important;background:transparent!important;color:#6b6f7b!important;padding:6px 12px!important;font:700 12.5px Montserrat,sans-serif!important;box-shadow:none;transition:background .2s,color .2s,box-shadow .2s}
+html body #ichips button.on{background:#fff!important;color:#111!important;box-shadow:0 1px 3px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.04)}
+html[data-th=dark] body #ichips,html[data-th=dark] body:has(#vin.on) #ichips{background:#1c1d21}
+html[data-th=dark] body #ichips button:not(.on){background:transparent!important;color:#9a9ca5!important}
+html[data-th=dark] body #ichips button.on{background:#3a3c42!important;color:#fff!important;box-shadow:none}
+@media(min-width:700px){html body #ichips{width:max-content;max-width:100%;margin-left:auto!important;margin-right:auto!important;flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto!important}}
 </style></head><body class="gate">
 <div id="gate"><img id="gimg" alt="Logo"><h1>Alcance y Conexión</h1><p class="gs">Red García Montoya</p>
 <div class="gq">Ingresar como</div>
