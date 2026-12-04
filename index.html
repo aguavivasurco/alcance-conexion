@@ -2944,6 +2944,9 @@ html[data-th=dark] #icmp .ixsw.on:after{background:#000!important}
 #vin #iest .ex .pl s{font-size:10.5px!important}
 #icmp .ixpm .ixh,#icmp .ixpm .ixh span{color:#111!important}
 html[data-th=dark] #icmp .ixpm .ixh,html[data-th=dark] #icmp .ixpm .ixh span{color:#fff!important}
+body:has(#vin.on) #ichips{padding-top:6px!important;padding-bottom:3px!important}
+#ichips button{padding:6px 14px!important;font-size:12.5px!important}
+#icmp .sl{margin:6px 0 6px!important}
 </style></head><body class="gate">
 <div id="gate"><img id="gimg" alt="Logo"><h1>Alcance y Conexión</h1><p class="gs">Red García Montoya</p>
 <div class="gq">Ingresar como</div>
@@ -4116,7 +4119,7 @@ var chips='<div class="ixrow"><div class="ixr ixfq"><button class="ixc" data-o="
 X.classList.toggle('opn',!!F.open);
 X.innerHTML='<h2>Resumen</h2>'+vsl()+'<div class="ex3">'+card('Alcanzados',c.g,dv(c.g,p.g),u)+card('Conectados',c.c,dv(c.c,p.c),u)+card('Efectividad',Math.round(c.e)+'%',dv(c.e,p.e),u)+'</div><div class="gx">'+chips+''+chart(bk)+'</div>'}
 function chart(d){X.__ih=window.innerHeight;if(!d.length)return '<div class="em">Sin datos para este periodo</div>';
-var n=d.length,W=340,H=Math.max(150,Math.min(480,window.innerHeight-414)),lz=0,T=F.ef?88:20,B=H-24,mx=Math.max.apply(null,d.map(function(o){return o.s.g}).concat([1])),bw=Math.min(150,W/n*.74),pts=[],o='',ah=B-T-4;
+var n=d.length,W=340,H=Math.max(150,Math.min(480,window.innerHeight-396)),lz=0,T=F.ef?88:20,B=H-24,mx=Math.max.apply(null,d.map(function(o){return o.s.g}).concat([1])),bw=Math.min(150,W/n*.74),pts=[],o='',ah=B-T-4;
 o+='<line x1="0" x2="'+W+'" y1="'+B+'" y2="'+B+'" stroke="#d3d5dc" stroke-width="1.2"/>';
 d.forEach(function(q,i){var o0=o.length,cx=W/n*(i+.5),g=q.s.g,c=q.s.c,th=g?Math.max(c>0&&c<g?44:(c>0?24:6),g/mx*ah):0,ch=g?(c>=g?th:(c>0?Math.max(c/g*th,22):0)):0,y=B-th,x0=cx-bw/2,x1=cx+bw/2,r=Math.min(7,bw/2);
 if(g){var top=th-ch;
@@ -4257,7 +4260,7 @@ var chips='<div class="ixrow"><div class="ixr ixfq"><button class="ixc" data-o="
 X.classList.toggle('opn',!!F.open);
 X.innerHTML='<h2>Estado</h2>'+vsl()+'<div class="ex3">'+card('Conectado',c.c,dv(c.c,p.c),u)+card('No conectado',c.n,dv(c.n,p.n),u)+card('No contesta',c.t,dv(c.t,p.t),u)+card('Sin reportar',c.sr,dv(c.sr,p.sr),u)+'</div><div class="gx">'+chips+''+chart(bk)+'</div>'}
 function chart(d){X.__ih=window.innerHeight;if(!d.length)return '<div class="em">Sin datos para este periodo</div>';
-var n=d.length,W=340,H=Math.max(150,Math.min(480,window.innerHeight-411)),T=20,B=H-24,mx=Math.max.apply(null,d.map(function(o){return o.s.g}).concat([1])),bw=Math.min(150,W/n*.74),ah=B-T-8,o='<defs>',CL=['c','n','t','sr'].map(function(k){return[k,CO[k],lum(CO[k])>.6?'#000':'#fff']}),bd='';
+var n=d.length,W=340,H=Math.max(150,Math.min(480,window.innerHeight-393)),T=20,B=H-24,mx=Math.max.apply(null,d.map(function(o){return o.s.g}).concat([1])),bw=Math.min(150,W/n*.74),ah=B-T-8,o='<defs>',CL=['c','n','t','sr'].map(function(k){return[k,CO[k],lum(CO[k])>.6?'#000':'#fff']}),bd='';
 o+='<line x1="0" x2="'+W+'" y1="'+B+'" y2="'+B+'" stroke="#d3d5dc" stroke-width="1.2"/>';
 d.forEach(function(q,i){var o0=bd.length,cx=W/n*(i+.5),g=q.s.g,th=g?(F.pct?ah:Math.max(6,g/mx*ah)):0,th=g?Math.max(th,[q.s.c,q.s.n,q.s.t,q.s.sr].filter(Boolean).length*22):0,y=B-th,x0=cx-bw/2,x1=cx+bw/2,r=Math.min(7,bw/2);
 if(g){o+='<clipPath id="ec'+i+'"><path d="M'+x0+','+B+'V'+(y+r)+'Q'+x0+','+y+' '+(x0+r)+','+y+'H'+(x1-r)+'Q'+x1+','+y+' '+x1+','+(y+r)+'V'+B+'Z"/></clipPath>';
@@ -4392,7 +4395,7 @@ var MT=[['c','Conectados'],['g','Alcanzados'],['e','Efectividad']],LB=[['q','Can
 function uq(a){return a.filter(function(x,i){return a.indexOf(x)===i})}
 function nz(x){return String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
 function rowsB(){return(typeof D!='undefined'?D:[]).filter(function(r){return SV.has(r.serv)||(SV.size==2&&r.serv=='Otro')})}
-function gk(r){return M.by=='t'?r.tl:M.by=='r'?String(r.cod).toUpperCase().slice(0,3):r.l12}
+function gk(r){return M.by=='t'?r.tl:M.by=='r'?(M.red.length?String(r.cod).toUpperCase().slice(0,3):'Red'):r.l12}
 function mv(rs,met){var g=rs.length,c=rs.filter(function(r){return r.est==EST[0]}).length;return met=='e'?(g?c/g*100:0):met=='c'?c:g}
 function fm(x,met){return met=='e'?Math.round(x)+'%':String(Math.round(x))}
 function mi(r){return MES.indexOf(r.mes)}
@@ -4447,7 +4450,7 @@ function draw(){var RB=rowsB();if(!RB.length){CV.innerHTML='';return}
  var ml=Array.from(mode=='w'?D2.sm:D2.ms).sort(function(a,b){return a-b}).map(function(m){return M12[m]}),plab=yr?'Todos':(!ml.length||ml.length>2?D2.y:ml.join(', ')+' '+D2.y);
  var gs;
  if(M.by=='t'){gs=turnos(RB);if(M.tur.length)gs=gs.filter(function(g){return M.tur.indexOf(g)>=0})}
- else if(M.by=='r'){gs=['C18','C28'];if(M.red.length)gs=gs.filter(function(g){return M.red.indexOf(g)>=0})}
+ else if(M.by=='r'){gs=M.red.length?['C18','C28'].filter(function(g){return M.red.indexOf(g)>=0}):['Red']}
  else gs=M.lid?[M.lid]:[];
  var ms=MS4[M.mi],dat=gs.map(function(g){return ms.map(function(met){return ks.map(function(kk){return mv(sc.filter(function(r){return gk(r)==g&&inb(r,kk)}),met)})})});
  DAT={info:gs.map(function(g){return{g:g}}),ks:ks,dat:dat,mode:mode,mets:ms};
@@ -4458,7 +4461,7 @@ function draw(){var RB=rowsB();if(!RB.length){CV.innerHTML='';return}
  if(!ks.length){sv.innerHTML='<div class="em0">Sin datos</div>';return}
  var gx=CV.querySelector('.gx'),W=Math.round(gx.clientWidth-24),k=gs.length;
  var Wt=Math.max(W,62+10+ks.length*28);sv.innerHTML=build(W,300,Wt);
- var top=sv.getBoundingClientRect().top,H=Math.max(k*Math.max(58,ms.length*50)+38,Math.round(innerHeight-top-86));if(k==1)H=Math.min(H,300);
+ var top=sv.getBoundingClientRect().top,H=Math.max(k*Math.max(58,ms.length*50)+38,Math.round(innerHeight-top-86));
  sv.innerHTML=build(W,H,Wt)}
 /* ---- ventana Ver por (igual al filtro de Conectados) ---- */
 function chip(at,v,on,t,off){return '<button '+at+'="'+esc(v)+'" class="'+(on?'on':'')+(off?' off':'')+'"'+(off?' disabled':'')+'>'+t+'</button>'}
