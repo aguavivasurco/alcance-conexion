@@ -2345,6 +2345,11 @@ html.igo #ing{display:none!important}
 #iefx .ixg button{padding:5px 9px!important;font-size:11.5px!important;border-radius:9px!important}
 #iefx.opn{padding-bottom:300px!important}
 #iefx .ixrow{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+#iefx .mnv2{display:inline-flex;align-items:center;background:#fff;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+#iefx .mnv2 .ixc{background:none!important;box-shadow:none!important;padding:7px 4px}
+#iefx .mnv2 .ma{border:0;background:none;color:#727176;font-size:18px;line-height:1;padding:5px 9px;cursor:pointer}
+html[data-th=dark] #iefx .mnv2{background:#26272c;box-shadow:none}
+html[data-th=dark] #iefx .mnv2 .ma{color:#bbb}
 #iefx .ixr.ixfq .ixp{left:0;right:auto}
 #iefx .ixsc{max-height:132px;overflow:auto}
 #iefx .ixrow{position:relative;z-index:20;margin-bottom:26px!important}
@@ -4054,7 +4059,7 @@ var ih=v.querySelector('.ih');v.insertBefore(c,ih?ih.nextSibling:v.firstChild);
 function go(i){v.setAttribute('data-v',i);[].forEach.call(c.children,function(b){b.classList.toggle('on',+b.dataset.i===i)});try{window.dispatchEvent(new Event('resize'))}catch(e){}}
 c.addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(+b.dataset.i)});go(4);
 var X=document.createElement('section');X.id='iefx';v.appendChild(X);
-var F={y:null,ms:null,ws:new Set(),sm:null,open:false,vr:'m',sel:null,sec:'w',fs:'r',mo:'',so:null,pct:false,ef:false,avg:{}},G={red:'',tur:'',lid:''};
+var F={y:null,ms:null,ws:new Set(),sm:null,open:false,vr:'m',sel:null,sec:'w',fs:'r',mo:'',so:null,pct:false,ef:false,avg:{},nav:false},G={red:'',tur:'',lid:''};
 function uq(a){return a.filter(function(x,i){return a.indexOf(x)===i})}
 function rowsB(){return(typeof D!='undefined'?D:[]).filter(function(r){return SV.has(r.serv)||(SV.size==2&&r.serv=='Otro')})}
 function rows(){return rowsB().filter(function(r){return(!G.red||String(r.cod).toUpperCase().indexOf(G.red)==0)&&(!G.tur||G.tur=='*'||r.tl==G.tur)&&(!G.lid||r.l12==G.lid)})}
@@ -4127,14 +4132,14 @@ if(F.open=='f'){function sf(k,t,ch){var o=F.fs==k;return '<div class="ixa"><butt
 function bt(att,v,on,t){return '<button '+att+'="'+encodeURIComponent(v)+'" class="'+(on?'on':'')+'">'+t+'</button>'}
 fp='<div class="ixp"><div class="ixbk"><button data-bk="1">‹ Atrás</button></div>'+sf('r','Red','<div class="ixg">'+bt('data-fr','',!G.red,'Todos')+bt('data-fr','C18',G.red=='C18','C18')+bt('data-fr','C28',G.red=='C28','C28')+'</div>')
 +sf('t','Turno','<div class="ixg">'+bt('data-ft','*',G.tur=='*','Todos')+tl.map(function(l){return bt('data-ft',l,G.tur==l,l)}).join('')+'</div>')
-+sf('l','Líder','<div class="ixbx"><input class="ixin" data-q="1" type="text" autocomplete="off" placeholder="Escribe el nombre" value="'+(G.lid||'').replace(/"/g,'&quot;')+'"><div class="ixdl">'+ldl(lds,'')+'</div></div>')+'<div class="ixft"><button class="ixlp" data-lp="1">Limpiar</button><button class="ixap" data-ap="1">Aplicar</button></div></div>'}
++sf('l','Líder','<div class="ixbx"><input class="ixin" data-q="1" type="text" autocomplete="off" placeholder="Escribe el nombre" value="'+(G.lid||'').replace(/"/g,'&quot;')+'"><div class="ixdl">'+ldl(lds,'')+'</div></div>')+'<div class="ixa"><button class="ixh" data-fnav="1"><span>Ver uno por uno</span><i class="ixsw'+(F.nav?' on':'')+'"></i></button></div><div class="ixft"><button class="ixlp" data-lp="1">Limpiar</button><button class="ixap" data-ap="1">Aplicar</button></div></div>'}
 X.__lds=lds;
 var MET=[['g','Alcanzados'],['c','Conectados'],['e','Efectividad']],mp='';
 if(F.open=='m'){function sm2(k,t,ch){var o=F.mo==k;return '<div class="ixa"><button class="ixh" data-ms="'+k+'"><span>'+t+'</span><i class="'+(o?'ixu':'')+'"></i></button>'+(o?ch:'')+'</div>'}
 function mc(d){return '<div class="ixg">'+MET.map(function(m){var on=F.so&&F.so.d==d&&F.so.k==m[0];return '<button data-so="'+d+':'+m[0]+'" class="'+(on?'on':'')+'">'+m[1]+'</button>'}).join('')+'</div>'}
 mp='<div class="ixp ixpm">'+sm2('d','Ordenar de mayor a menor',mc('d'))+sm2('a','Ordenar de menor a mayor',mc('a'))+'<div class="ixa"><button class="ixh" data-ef="1"><span>Ver línea de efectividad</span><i class="ixsw'+(F.ef?' on':'')+'"></i></button></div>'+sm2('p','Ver línea de promedio','<div class="ixg"><button data-avp="g" class="'+(F.avg.g?'on':'')+'">Alcanzados</button><button data-avp="c" class="'+(F.avg.c?'on':'')+'">Conectados</button></div>')+''+sm2('v','Variación','<div class="ixg"><button data-vr="m" class="'+(F.vr=='m'?'on':'')+'">Mes anterior</button><button data-vr="y" class="'+(F.vr=='y'?'on':'')+'">Año anterior</button></div>')+'<div class="ixa"><button class="ixh" data-sh="wa"><span>Compartir por WhatsApp</span></button></div>'+'</div>'}
 X.__lab=lab+(fl&&fl!='Red'?' · '+fl:'');X.__bk=bk;
-var chips='<div class="ixrow"><div class="ixr ixfq"><button class="ixc" data-o="f">'+fl+'<i></i></button>'+fp+'</div><div class="ixrg"><div class="ixr"><button class="ixc" data-o="d">'+lab+'<i></i></button>'+pop+'</div><div class="ixr"><button class="ixdt" data-o="m" aria-label="Más opciones"><b></b><b></b><b></b></button>'+mp+'</div></div></div>';
+var chips='<div class="ixrow"><div class="ixr ixfq">'+(F.nav?'<div class="mnv2"><button class="ma" data-nv="-1" aria-label="Anterior">‹</button><button class="ixc" data-o="f">'+fl+'<i></i></button><button class="ma" data-nv="1" aria-label="Siguiente">›</button></div>':'<button class="ixc" data-o="f">'+fl+'<i></i></button>')+fp+'</div><div class="ixrg"><div class="ixr"><button class="ixc" data-o="d">'+lab+'<i></i></button>'+pop+'</div><div class="ixr"><button class="ixdt" data-o="m" aria-label="Más opciones"><b></b><b></b><b></b></button>'+mp+'</div></div></div>';
 X.classList.toggle('opn',!!F.open);
 X.innerHTML='<h2>Resumen</h2>'+vsl()+'<div class="ex3">'+card('Alcanzados',c.g,dv(c.g,p.g),u)+card('Conectados',c.c,dv(c.c,p.c),u)+card('Efectividad',Math.round(c.e)+'%',dv(c.e,p.e),u)+'</div><div class="gx">'+chips+''+chart(bk)+'</div>'}
 function chart(d){X.__ih=window.innerHeight;if(!d.length)return '<div class="em">Sin datos para este periodo</div>';
@@ -4178,6 +4183,8 @@ else if(b.dataset.vr){F.vr=b.dataset.vr}
 else if(b.dataset.pct){F.pct=!F.pct}
 else if(b.dataset.ef){F.ef=!F.ef}
 else if(b.dataset.avp){F.avg[b.dataset.avp]=!F.avg[b.dataset.avp]}
+else if(b.dataset.fnav){F.nav=!F.nav}
+else if(b.dataset.nv){var sq=[{r:'',t:'',l:''},{r:'C28',t:'',l:''},{r:'C18',t:'',l:''},{r:'',t:'*',l:''}],RB2=rowsB(),mp2={},tl2=uq(RB2.map(function(q){return q.tl})).sort(function(x,y){return RB2.filter(function(q){return q.tl==x})[0].to-RB2.filter(function(q){return q.tl==y})[0].to});tl2.forEach(function(t){sq.push({r:'',t:t,l:''})});RB2.forEach(function(q){var l=q.l12;if(!l||l=='—')return;var c=String(q.c12||'').toUpperCase(),k=(c.slice(0,3)=='C28'?'0':'1')+c;if(!(l in mp2)||k<mp2[l])mp2[l]=k});Object.keys(mp2).sort(function(a,b){return mp2[a]<mp2[b]?-1:mp2[a]>mp2[b]?1:0}).forEach(function(l){sq.push({r:'',t:'',l:l})});var ci=-1;sq.forEach(function(q,k){if(q.r==G.red&&q.t==G.tur&&q.l==G.lid)ci=k});var dd=+b.dataset.nv;if(ci<0&&dd<0)ci=0;ci=(ci+dd+sq.length)%sq.length;G.red=sq[ci].r;G.tur=sq[ci].t;G.lid=sq[ci].l;C=null;F.open=false;F.sel=null}
 else if(b.dataset.sh){share();return}
 else if(b.dataset.fs){F.fs=F.fs==b.dataset.fs?'':b.dataset.fs}
 else if(b.dataset.fr!=null){G.red=decodeURIComponent(b.dataset.fr)}
@@ -4419,7 +4426,7 @@ inj();try{new MutationObserver(inj).observe(N,{childList:true,subtree:true})}cat
 var X=document.createElement('section');X.id='icmp';X.innerHTML='<div class="cv"></div><div class="mp"></div>';v.appendChild(X);
 var CV=X.querySelector('.cv'),MP=X.querySelector('.mp');
 var MD=document.createElement('div');MD.id='cmm';document.body.appendChild(MD);
-var M={by:'r',tur:[],red:[],lid:'',mets:['g'],lay:'s',lab:'q',mnu:false,mo:'',nav:false,avg:false},D2=null,P1=null,P2=null,P3=null,ST={};
+var M={by:'r',tur:[],red:[],lid:'',mets:['g'],lay:'s',lab:'q',mnu:false,mo:'',nav:false,avg:{}},D2=null,P1=null,P2=null,P3=null,ST={};
 try{var sv0=JSON.parse(localStorage.getItem('itd_st')||'null');if(sv0&&typeof sv0.nbx=='boolean')ST.nbx=sv0.nbx}catch(e){}
 function svST(){try{localStorage.setItem('itd_st',JSON.stringify(ST))}catch(e){}}
 var MT=[['c','Conectados'],['g','Alcanzados'],['e','Efectividad']],LB=[['q','Cantidades'],['v','Variación %'],['a','Cantidad y variación']],M12=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
@@ -4443,7 +4450,7 @@ function curve(Q){var n=Q.length,i;if(n==1)return 'M'+Q[0][0]+','+Q[0][1];if(n==
 function dflt(RB){var lr=RB.slice().sort(function(a,b){return b.dk-a.dk})[0];return{y:String(lr.anio),ms:new Set(),sm:new Set([mi(lr)])}}
 function applySt(){}
 var DAT=null;
-function build(W,H,Wt){var d=DAT,k=d.info.length,n=d.ks.length,o='<defs>',axH=38,hB=(H-axH)/k,L=62,R=M.avg?46:10,W0=W;W=Wt||W;var pxl=function(i){return L+(W-L-R)*(i+.5)/n},mets=d.mets,multi=mets.length>1,nb=ST.nbx!==false,gr=1.5;
+function build(W,H,Wt){var d=DAT,k=d.info.length,n=d.ks.length,o='<defs>',axH=38,hB=(H-axH)/k,L=62,R=d.mets.some(function(m){return M.avg[m]})?46:10,W0=W;W=Wt||W;var pxl=function(i){return L+(W-L-R)*(i+.5)/n},mets=d.mets,multi=mets.length>1,nb=ST.nbx!==false,gr=1.5;
  var jn=!!d.join,SY={c:{l:'var(--gp)',t:'var(--gp)'},g:{l:'var(--ge)',t:'var(--ck)'},e:{l:multi?'var(--ck)':'var(--ge)',t:'var(--ck)'}};
  for(var j=0;j<k;j++)mets.forEach(function(m){o+='<linearGradient id="tg'+j+m+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:'+SY[m].l+';stop-opacity:.28"/><stop offset="1" style="stop-color:'+SY[m].l+';stop-opacity:.03"/></linearGradient>'});
  o+='</defs>';if(d.mode=='w'&&n>1)for(var vi=0;vi<n-1;vi++){if(Math.floor(d.ks[vi]/100)==Math.floor(d.ks[vi+1]/100))continue;var vx=(pxl(vi)+pxl(vi+1))/2;o+='<line class="gv" x1="'+vx+'" x2="'+vx+'" y1="4" y2="'+(H-axH)+'"/>'}
@@ -4451,7 +4458,7 @@ function build(W,H,Wt){var d=DAT,k=d.info.length,n=d.ks.length,o='<defs>',axH=38
   o+=nameSvg(d.info[j].g,2,y0+hB/2);
   mets.forEach(function(met,mx){var ys=y0+(jn?0:mx)*sh,pb=ys+sh-(multi&&!jn?9:12),pt=ys+(jn?30:multi?22:24);o+='<line class="g1" x1="'+(L-8)+'" x2="'+(W-R)+'" y1="'+pb+'" y2="'+pb+'"/>';var vals=sets[mx],S=SY[met],bm=jn&&met!='e'?gm:Math.max.apply(null,[1].concat(vals)),yy=function(x){return pb-(pb-pt)*x/bm},Q=vals.map(function(x,i){return[pxl(i),yy(x)]}),cd=curve(Q);
   o+='<path d="'+cd+'L'+Q[n-1][0]+','+pb+'L'+Q[0][0]+','+pb+'Z" style="fill:url(#tg'+j+met+')"/>';
-  if(M.avg&&n){var av=vals.reduce(function(a,b){return a+b},0)/n,ya=yy(av),at=met=='e'?Math.round(av)+'%':String(Math.round(av*10)/10);o+='<line x1="'+L+'" x2="'+(W-R+2)+'" y1="'+ya+'" y2="'+ya+'" stroke="#9a9da7" stroke-width=".8" stroke-dasharray="3 3"/><rect x="'+(W-R+4)+'" y="'+(ya-8)+'" width="'+(R-6)+'" height="16" rx="5" style="fill:'+S.l+'"/><text x="'+(W-R+4+(R-6)/2)+'" y="'+(ya+3.8)+'" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" style="fill:#fff">'+at+'</text>'}
+  if(M.avg[met]&&n){var av=vals.reduce(function(a,b){return a+b},0)/n,ya=yy(av),at=met=='e'?Math.round(av)+'%':String(Math.round(av*10)/10);o+='<line x1="'+L+'" x2="'+(W-R+2)+'" y1="'+ya+'" y2="'+ya+'" stroke="#9a9da7" stroke-width=".8" stroke-dasharray="3 3"/><rect x="'+(W-R+4)+'" y="'+(ya-8)+'" width="'+(R-6)+'" height="16" rx="5" style="fill:'+S.l+'"/><text x="'+(W-R+4+(R-6)/2)+'" y="'+(ya+3.8)+'" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" style="fill:#fff">'+at+'</text>'}
   o+='<path class="ln" style="stroke:'+S.l+';stroke-width:'+gr+'" d="'+cd+'"/>';
   vals.forEach(function(x,i){o+='<circle cx="'+pxl(i)+'" cy="'+yy(x)+'" r="'+(gr*1.42).toFixed(2)+'" style="fill:'+S.l+'"/>';
    var t,vc='',ln=M.lab,ab=null;if(ln=='q')t=fm(x,met);else{var p=i?vals[i-1]:null,df=p==null?null:(met=='e'?x-p:(p?(x-p)/p*100:(x?100:0))),vt=df==null?'':(df>0?'+':'')+Math.round(df)+(met=='e'?' pts':'%');
@@ -4471,7 +4478,7 @@ function build(W,H,Wt){var d=DAT,k=d.info.length,n=d.ks.length,o='<defs>',axH=38
   var my=uq(gr.map(function(g){return g.y})).length>1;
   gr.forEach(function(g){o+='<text class="tx" style="font-weight:800" x="'+((pxl(g.a)+pxl(g.b))/2)+'" y="'+(ay+15)+'" text-anchor="middle">'+MES[g.m].slice(0,3)+(my?" '"+String(g.y).slice(-2):'')+'</text>'})}
  return '<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'+o+'</svg>'}
-function byLabel(){if(M.by=='t')return M.tur.length==1?M.tur[0]:'Turno'+(M.tur.length?' · '+M.tur.length:'');if(M.by=='r')return M.red.length==1?M.red[0]:'Red';return M.lid?(M.lid.length>8?M.lid.slice(0,7)+'…':M.lid):'Líder'}
+function byLabel(){if(M.by=='t')return M.tur.length==1?M.tur[0]:M.tur.length?'Turno · '+M.tur.length:'Todos turnos';if(M.by=='r')return M.red.length==1?M.red[0]:'Red';return M.lid?(M.lid.length>8?M.lid.slice(0,7)+'…':M.lid):'Líder'}
 function draw(){var RB=rowsB();if(!RB.length){CV.innerHTML='';return}
  applySt();X.__RB=RB;
  var ys=uq(RB.map(function(r){return String(r.anio)})).sort();
@@ -4491,7 +4498,7 @@ function draw(){var RB=rowsB();if(!RB.length){CV.innerHTML='';return}
  DAT={info:gs.map(function(g){return{g:g}}),ks:ks,dat:dat,mode:mode,mets:ms,join:M.lay=='j'&&ms.length>1};
  var nm=function(a,t){return a.filter(function(b){return b[0]==t})[0][1]};
  CV.innerHTML='<div class="sl">'+(M.nav?'<div class="mnv"><button class="ma" data-nv="-1" aria-label="Anterior">‹</button><button class="mc" data-p="by">Ver por: <b>'+esc(byLabel())+'</b></button><button class="ma" data-nv="1" aria-label="Siguiente">›</button></div>':'<button class="sb" data-p="by">Ver por: <b>'+esc(byLabel())+'</b><i></i></button>')+'<button class="sb" data-p="met"><b>'+(ms.length==1?nm(MT,ms[0]):ms.length+' variables')+'</b><i></i></button></div>'
-  +'<div class="gx"><div class="gh"><button class="sb" data-p="per">'+plab+'<i></i></button><div class="ixr"><button class="ixdt" data-p="mn" aria-label="Más opciones"><b></b><b></b><b></b></button>'+(M.mnu?'<div class="ixp ixpm"><div class="ixa"><button class="ixh" data-mo="lab"><span>Etiquetas</span><i class="'+(M.mo=='lab'?'ixu':'')+'"></i></button>'+(M.mo=='lab'?'<div class="ixg">'+LB.map(function(o){return '<button data-lb="'+o[0]+'" class="'+(o[0]==M.lab?'on':'')+'">'+o[1]+'</button>'}).join('')+'</div>':'')+'</div><div class="ixa"><button class="ixh" data-av="1"><span>Ver línea de promedio</span><i class="ixsw'+(M.avg?' on':'')+'"></i></button></div><div class="ixa"><button class="ixh" data-nb="1"><span>Sin fondo en etiquetas</span><i class="ixsw'+(ST.nbx!==false?' on':'')+'"></i></button></div></div>':'')+'</div></div><div class="sv"></div><div class="lgv"></div></div>';
+  +'<div class="gx"><div class="gh"><button class="sb" data-p="per">'+plab+'<i></i></button><div class="ixr"><button class="ixdt" data-p="mn" aria-label="Más opciones"><b></b><b></b><b></b></button>'+(M.mnu?'<div class="ixp ixpm"><div class="ixa"><button class="ixh" data-mo="lab"><span>Etiquetas</span><i class="'+(M.mo=='lab'?'ixu':'')+'"></i></button>'+(M.mo=='lab'?'<div class="ixg">'+LB.map(function(o){return '<button data-lb="'+o[0]+'" class="'+(o[0]==M.lab?'on':'')+'">'+o[1]+'</button>'}).join('')+'</div>':'')+'</div><div class="ixa"><button class="ixh" data-mo="avg"><span>Ver línea de promedio</span><i class="'+(M.mo=='avg'?'ixu':'')+'"></i></button>'+(M.mo=='avg'?'<div class="ixg">'+MT.filter(function(o){return M.mets.indexOf(o[0])>=0}).map(function(o){return '<button data-avm="'+o[0]+'" class="'+(M.avg[o[0]]?'on':'')+'">'+o[1]+'</button>'}).join('')+'</div>':'')+'</div><div class="ixa"><button class="ixh" data-nb="1"><span>Sin fondo en etiquetas</span><i class="ixsw'+(ST.nbx!==false?' on':'')+'"></i></button></div></div>':'')+'</div></div><div class="sv"></div><div class="lgv"></div></div>';
  var sv=CV.querySelector('.sv');if(!gs.length){sv.innerHTML='<div class="em0">'+(M.by=='l'?'Busca y elige un líder':'Sin datos')+'</div>';return}
  if(!ks.length){sv.innerHTML='<div class="em0">Sin datos</div>';return}
  var gx=CV.querySelector('.gx'),W=Math.round(gx.clientWidth-24),k=gs.length;
@@ -4508,7 +4515,7 @@ function renderBy(){var RB=X.__RB||[],p=P1,h='<div class="ixp"><div class="ixbk"
  h+=sec('by','r','Red','<div class="ixg">'+chip('data-r','*',p.by=='r'&&!p.red.length,'Todos')+['C18','C28'].map(function(t){return chip('data-r',t,p.by=='r'&&p.red.indexOf(t)>=0,t)}).join('')+'</div>',p.s);
  h+=sec('by','t','Turno','<div class="ixg">'+chip('data-t','*',p.by=='t'&&!p.tur.length,'Todos')+turnos(RB).map(function(t){return chip('data-t',t,p.by=='t'&&p.tur.indexOf(t)>=0,esc(t))}).join('')+'</div>',p.s);
  h+=sec('by','l','Líder','<input class="fq" type="text" placeholder="Buscar líder" value="'+esc(p.q||'')+'" autocomplete="off"><div class="ixl">'+leaderList()+'</div>',p.s);
- h+='<div class="ixa"><button class="ixh" data-nav="1"><span>Ver con flechas</span><i class="ixsw'+(p.nav?' on':'')+'"></i></button></div><div class="ixft"><button class="ixlp" data-lp="1">Limpiar</button><button class="ixap" data-ap="1">Aplicar</button></div></div>';MP.innerHTML=h}
+ h+='<div class="ixa"><button class="ixh" data-nav="1"><span>Ver uno por uno</span><i class="ixsw'+(p.nav?' on':'')+'"></i></button></div><div class="ixft"><button class="ixlp" data-lp="1">Limpiar</button><button class="ixap" data-ap="1">Aplicar</button></div></div>';MP.innerHTML=h}
 function renderDate(){var RB=X.__RB||[],p=P2,ys=uq(RB.map(function(r){return String(r.anio)})).sort(),yr=p.y=='*',ry=yr?RB:RB.filter(function(r){return String(r.anio)==String(p.y)}),av=uq(ry.map(mi)),h='<div class="ixp"><div class="ixbk"><button data-bk="1">‹ Atrás</button></div>';
  h+=sec('dt','y','Año','<div class="ixg">'+chip('data-y','*',yr,'Todos')+ys.map(function(y){return chip('data-y',y,String(p.y)==y,y)}).join('')+'</div>',p.s);
  if(!yr){h+=sec('dt','m','Mes','<div class="ixg">'+M12.map(function(t,k){return chip('data-m',k,p.ms.has(k),t,av.indexOf(k)<0)}).join('')+'</div>',p.s);
@@ -4554,12 +4561,13 @@ MP.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)r
   if(b.dataset.lp){var d0=dflt(X.__RB||[]);P2={y:d0.y,ms:d0.ms,sm:d0.sm,s:'y'};renderDate();return}
   if(b.dataset.ap){D2={y:P2.y,ms:P2.ms,sm:P2.sm};MP.innerHTML='';draw();return}
  }});
-function seqL(){var RB=X.__RB||[],a=[{by:'r',v:'C18'},{by:'r',v:'C28'}];turnos(RB).forEach(function(t){a.push({by:'t',v:t})});uq(RB.map(function(r){return r.l12}).filter(function(x){return x&&x!='—'})).sort().forEach(function(l){a.push({by:'l',v:l})});return a}
-function stepNav(d){var a=seqL(),i=-1;a.forEach(function(e,k){if(e.by==M.by&&((e.by=='r'&&M.red.length==1&&M.red[0]==e.v)||(e.by=='t'&&M.tur.length==1&&M.tur[0]==e.v)||(e.by=='l'&&M.lid==e.v)))i=k});if(!a.length)return;if(i<0&&d<0)i=0;i=(i+d+a.length)%a.length;var e=a[i];M.by=e.by;M.red=e.by=='r'?[e.v]:[];M.tur=e.by=='t'?[e.v]:[];M.lid=e.by=='l'?e.v:'';draw()}
+function ldSeq(RB){var mp={};RB.forEach(function(r){var l=r.l12;if(!l||l=='—')return;var c=String(r.c12||'').toUpperCase(),k=(c.slice(0,3)=='C28'?'0':'1')+c;if(!(l in mp)||k<mp[l])mp[l]=k});return Object.keys(mp).sort(function(a,b){return mp[a]<mp[b]?-1:mp[a]>mp[b]?1:0})}
+function seqL(){var RB=X.__RB||[],a=[{by:'r',v:''},{by:'r',v:'C28'},{by:'r',v:'C18'},{by:'t',v:''}];turnos(RB).forEach(function(t){a.push({by:'t',v:t})});ldSeq(RB).forEach(function(l){a.push({by:'l',v:l})});return a}
+function stepNav(d){var a=seqL(),i=-1;a.forEach(function(e,k){if(e.by!=M.by)return;if((e.by=='r'&&(e.v?M.red.length==1&&M.red[0]==e.v:!M.red.length))||(e.by=='t'&&(e.v?M.tur.length==1&&M.tur[0]==e.v:!M.tur.length))||(e.by=='l'&&M.lid==e.v))i=k});if(!a.length)return;if(i<0&&d<0)i=0;i=(i+d+a.length)%a.length;var e=a[i];M.by=e.by;M.red=e.by=='r'&&e.v?[e.v]:[];M.tur=e.by=='t'&&e.v?[e.v]:[];M.lid=e.by=='l'?e.v:'';draw()}
 X.addEventListener('click',function(e){var nv=e.target.closest('[data-nv]');if(nv){M.mnu=false;stepNav(+nv.dataset.nv);return}
  var mo=e.target.closest('[data-mo]');if(mo){M.mo=M.mo==mo.dataset.mo?'':mo.dataset.mo;draw();return}
  var lb=e.target.closest('[data-lb]');if(lb){M.lab=lb.dataset.lb;draw();return}
- if(e.target.closest('[data-av]')){M.avg=!M.avg;draw();return}
+ var av1=e.target.closest('[data-avm]');if(av1){var k1=av1.dataset.avm;M.avg[k1]=!M.avg[k1];draw();return}
  if(e.target.closest('[data-nb]')){ST.nbx=ST.nbx===false;svST();draw();return}
  var p=e.target.closest('[data-p]');if(!p)return;var t=p.dataset.p;
  if(t=='mn'){M.mnu=!M.mnu;draw()}else if(t=='by'){M.mnu=false;openBy()}else if(t=='met'){M.mnu=false;P1=null;openMet()}else if(t=='per'){M.mnu=false;P1=null;openDate()}});
