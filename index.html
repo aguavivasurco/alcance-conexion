@@ -3072,6 +3072,7 @@ html #iest#iest .ex .pl.cp1{background:#fff3bf!important}html #iest#iest .ex .pl
 html #iest#iest .ex .pl.cp2{background:var(--pbu)!important}html #iest#iest .ex .pl.cp2 s{color:var(--pcu)!important}
 .ppb,#ppn{display:none!important}
 </style><style id="skinx">
+@media(min-width:700px){html body main>.v{max-width:524px!important;margin-left:auto!important;margin-right:auto!important;width:100%}}
 #vac,#vcx{--cb:#f5f6f8;--ck:#000;--cm:#6b6f7b;--cx:#dcdee4;--cw:#fff;--pr:#7c3aed;--pr2:#b79cf0;--pr3:#e4dbfb;--p18:#daebfb;--p28:#fbdaef;--pcl:#111}
 html[data-th=dark] #vac,html[data-th=dark] #vcx{--cb:#17181b;--ck:#fff;--cm:#9a9ca5;--cx:#3a3c44;--cw:#26272c;--p18:#000;--p28:#000;--pcl:#fff}
 html body #alc,html body #cnx,html body #alc *,html body #cnx *{font-family:'Plus Jakarta Sans','Inter',sans-serif!important}
@@ -4288,7 +4289,7 @@ var chips='<div class="ixrow"><div class="ixr ixfq">'+(F.nav?'<div class="mnv2">
 X.classList.toggle('opn',!!F.open);
 X.innerHTML='<h2>Resumen</h2>'+vsl()+'<div class="ex3">'+card('Alcanzados',c.g,dv(c.g,p.g),u)+card('Conectados',c.c,dv(c.c,p.c),u)+card('Efectividad',Math.round(c.e)+'%',dv(c.e,p.e),u)+'</div><div class="gx">'+chips+''+chart(bk)+'</div>'}
 function chart(d){X.__ih=window.innerHeight;if(!d.length)return '<div class="em">Sin datos para este periodo</div>';
-var n=d.length,W=340,AV=!!(F.avg&&(F.avg.g||F.avg.c)),Wb=AV?W-40:W,H=Math.max(150,Math.min(480,window.innerHeight-396)),lz=0,NM=(F.nav&&G.lid)?G.lid:'',T=(F.ef?88:20)+(NM?18:0),B=H-(d[0].m2?38:24),mx=Math.max.apply(null,d.map(function(o){return o.s.g}).concat([1])),bw=Math.min(150,Wb/n*.74),pts=[],o='',ah=B-T-4;
+var n=d.length,W=340,AV=!!(F.avg&&(F.avg.g||F.avg.c)),Wb=AV?W-40:W,H=Math.max(150,Math.min(480,(window.innerHeight-396-((X.clientWidth||v.clientWidth||354)>380?36:0))/Math.max(1,((X.clientWidth||v.clientWidth||354)-24)/340))),lz=0,NM=(F.nav&&G.lid)?G.lid:'',T=(F.ef?88:20)+(NM?18:0),B=H-(d[0].m2?38:24),mx=Math.max.apply(null,d.map(function(o){return o.s.g}).concat([1])),bw=Math.min(150,Wb/n*.74),pts=[],o='',ah=B-T-4;
 o+='<line x1="0" x2="'+W+'" y1="'+B+'" y2="'+B+'" stroke="#d3d5dc" stroke-width="1.2"/>'+(NM?'<text x="0" y="12" font-size="13" font-weight="700" fill="#020307">'+esc(NM)+'</text>':'');
 d.forEach(function(q,i){var o0=o.length,cx=Wb/n*(i+.5),g=q.s.g,c=q.s.c,th=g?Math.max(c>0&&c<g?44:(c>0?24:6),g/mx*ah):0,ch=g?(c>=g?th:(c>0?Math.max(c/g*th,22):0)):0,y=B-th,x0=cx-bw/2,x1=cx+bw/2,r=Math.min(7,bw/2);
 if(g){var top=th-ch;
@@ -4440,7 +4441,7 @@ var chips='<div class="ixrow"><div class="ixr ixfq">'+(F.nav?'<div class="mnv2">
 X.classList.toggle('opn',!!F.open);
 X.innerHTML='<h2>Estado</h2>'+vsr()+'<div class="ex3">'+card('Conectado',c.c,dv(c.c,p.c),u)+card('No conectado',c.n,dv(c.n,p.n),u)+card('No contesta',c.t,dv(c.t,p.t),u)+'<div class="ex"><small>Sin reportar</small><b>'+c.sr+'</b>'+plc(c)+'</div>'+'</div><div class="gx">'+chips+''+chart(bk)+'</div>'}
 function chart(d){X.__ih=window.innerHeight;if(!d.length)return '<div class="em">Sin datos para este periodo</div>';
-var n=d.length,W=340,H=Math.max(150,Math.min(480,window.innerHeight-393)),NM=(F.nav&&G.lid)?G.lid:'',T=20+(NM?18:0),B=H-(d[0].m2?38:24),mx=Math.max.apply(null,d.map(function(o){return o.s.g}).concat([1])),bw=Math.min(150,W/n*.74),ah=B-T-8,o='<defs>',CL=['c','n','t','sr'].map(function(k){return[k,CO[k],lum(CO[k])>.6?'#000':'#fff']}),bd='';
+var n=d.length,W=340,H=Math.max(150,Math.min(480,(window.innerHeight-393-((X.clientWidth||v.clientWidth||354)>380?36:0))/Math.max(1,((X.clientWidth||v.clientWidth||354)-24)/340))),NM=(F.nav&&G.lid)?G.lid:'',T=20+(NM?18:0),B=H-(d[0].m2?38:24),mx=Math.max.apply(null,d.map(function(o){return o.s.g}).concat([1])),bw=Math.min(150,W/n*.74),ah=B-T-8,o='<defs>',CL=['c','n','t','sr'].map(function(k){return[k,CO[k],lum(CO[k])>.6?'#000':'#fff']}),bd='';
 o+='<line x1="0" x2="'+W+'" y1="'+B+'" y2="'+B+'" stroke="#d3d5dc" stroke-width="1.2"/>'+(NM?'<text x="0" y="12" font-size="13" font-weight="700" fill="#020307">'+esc(NM)+'</text>':'');
 d.forEach(function(q,i){var o0=bd.length,cx=W/n*(i+.5),g=q.s.g,th=g?(F.pct?ah:Math.max(6,g/mx*ah)):0,th=g?Math.max(th,[q.s.c,q.s.n,q.s.t,q.s.sr].filter(Boolean).length*22):0,y=B-th,x0=cx-bw/2,x1=cx+bw/2,r=Math.min(7,bw/2);
 if(g){o+='<clipPath id="ec'+i+'"><path d="M'+x0+','+B+'V'+(y+r)+'Q'+x0+','+y+' '+(x0+r)+','+y+'H'+(x1-r)+'Q'+x1+','+y+' '+x1+','+(y+r)+'V'+B+'Z"/></clipPath>';
@@ -4907,7 +4908,7 @@ function draw(){var RB=(typeof D!='undefined'?D:[]).filter(function(r){return SV
  var fs=PAL&&PAL.fs?+PAL.fs:14,fw=PAL&&PAL.fw?+PAL.fw:600,mp_=0,mn_=0;
  items.forEach(function(it){if(!it.l)return;var q=lbl(String(it.l[1]).toUpperCase().trim(),it.l[2]);mp_=Math.max(mp_,tw(q.p,fs,fw));mn_=Math.max(mn_,tw(q.n,fs,500))});
  var pw=PAL&&PAL.w?+PAL.w:Math.ceil(mp_)+14,nw=Math.min(Math.ceil(mn_)+2,90),NW=pw+6+nw+4,TW=36,rh=PAL&&PAL.h?+PAL.h:32,nT=gr.length+(multi?1:0),HH=48;
- var W0=(X.clientWidth||354),cw=Math.max(26,Math.min(50,Math.floor((W0-NW-6-12-nT*TW)/Math.max(1,n)))),
+ var W0=(X.clientWidth||v.clientWidth||354),cw=Math.max(26,Math.min(50,Math.floor((W0-NW-6-12-nT*TW)/Math.max(1,n)))),
  cg='<colgroup>'+gr.map(function(g){return g.ks.map(function(){return '<col style="width:'+cw+'px">'}).join('')+'<col style="width:'+TW+'px">'}).join('')+(multi?'<col style="width:'+TW+'px">':'')+'</colgroup>';
  var P=PAL||{},pp='';
  if(Q.pal){var W6=[400,500,600,700,800,900],dv={b18:'#d6e4fb',b28:'#fbd5e0',cl:'#111111'},cur=(P[Q.pt]||dv[Q.pt]).toLowerCase();pp='<div class="pp"><div class="sg2">'+PT.map(function(o){return '<button data-pt="'+o[0]+'" class="'+(Q.pt==o[0]?'on':'')+'">'+o[1]+'</button>'}).join('')+'</div><div class="swr"><button class="sa" data-sa="-1" aria-label="Anterior">‹</button><div class="swg">'+SW.map(function(c){return '<button class="sw'+(c==cur?' on':'')+'" data-sw="'+c+'" style="background:'+c+'" aria-label="'+c+'"></button>'}).join('')+'</div><button class="sa" data-sa="1" aria-label="Siguiente">›</button></div><label>Color propio<input type="color" data-pk="'+Q.pt+'" value="'+(cur.length==7?cur:'#111111')+'"></label><label>Tamaño <span>'+fs+'px</span><input type="range" min="10" max="20" step="1" data-pk="fs" value="'+fs+'"></label><label>Peso<span class="wg">'+W6.map(function(w){return '<button data-pw="'+w+'" class="'+(fw==w?'on':'')+'">'+w+'</button>'}).join('')+'</span></label><label>Alto <span>'+(P.h?P.h+'px':'auto')+'</span><input type="range" min="18" max="48" step="1" data-pk="h" value="'+(P.h||28)+'"></label><label>Ancho <span>'+(P.w?P.w+'px':'auto')+'</span><input type="range" min="40" max="160" step="2" data-pk="w" value="'+(P.w||pw||60)+'"></label><label><button class="rs" data-ra="1">Alto y ancho auto</button><button class="rs" data-rs="1">Restablecer todo</button></label></div>'}
