@@ -4227,7 +4227,7 @@ C=null;draw0()}
 function draw0(){var R=rows(),RB=rowsB();if(!RB.length){X.innerHTML='';return}
 function mi(r){return MES.indexOf(r.mes)}
 var ys=uq(RB.map(function(r){return r.anio})).sort();
-if(F.y!='*'&&(!F.y||ys.indexOf(F.y)<0)){var lr=RB.slice().sort(function(a,b){return b.dk-a.dk})[0];F.y=lr.anio;F.ms=new Set();F.sm=new Set([mi(lr)]);F.ws=new Set()}
+if(F.y!='*'&&(!F.y||ys.indexOf(F.y)<0)){var lr=RB.slice().sort(function(a,b){return b.dk-a.dk})[0],tn=new Date(),sd0=new Date(tn.getFullYear(),tn.getMonth(),tn.getDate()-tn.getDay()),sk0=sd0.getFullYear()*10000+(sd0.getMonth()+1)*100+sd0.getDate(),bw=RB.filter(function(r){return r.dk<=sk0}).sort(function(a,b){return b.dk-a.dk})[0]||lr;F.y=bw.anio;F.ms=new Set();F.sm=new Set([mi(bw)]);F.ws=new Set([bw.dk]);G.tur='*'}
 if(!F.ms)F.ms=new Set();if(!F.sm||!F.sm.forEach)F.sm=new Set();
 var yr=F.y=='*',ry=yr?R:R.filter(function(r){return r.anio==F.y}),ryB=yr?RB:RB.filter(function(r){return r.anio==F.y}),av=uq(ryB.map(mi)).sort(function(a,b){return a-b});
 F.ms.forEach(function(m){if(av.indexOf(m)<0)F.ms.delete(m)});F.sm.forEach(function(m){if(av.indexOf(m)<0)F.sm.delete(m)});
