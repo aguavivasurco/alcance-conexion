@@ -3258,7 +3258,7 @@ html #iest#iest .ex .pl.cp1{background:#fff3bf!important}html #iest#iest .ex .pl
 html #iest#iest .ex .pl.cp2{background:var(--pbu)!important}html #iest#iest .ex .pl.cp2 s{color:var(--pcu)!important}
 .ppb,#ppn{display:none!important}
 </style><style id="skinx">html body #idmn .ex .vrw{display:flex;align-items:center;gap:4px;white-space:nowrap;margin-top:8px}
-html body #idmn .ex .vrw .pl{margin:0!important;padding:4px 5px!important;font-size:10px!important}html body #idmn .ex .vrw .pl *{font-size:10px!important}html body #idmn .ex{padding-right:6px!important}
+html body #idmn .ex .vrw .pl{margin:0!important;padding:4px 6px!important;font-size:10px!important;white-space:nowrap}html body #idmn .ex .vrw .pl{display:inline-flex!important;flex-direction:row!important;align-items:center!important;gap:4px!important;flex-wrap:nowrap!important}html body #idmn .ex .vrw .pl s{display:inline-flex!important;align-items:center;gap:4px;white-space:nowrap}html body #idmn .ex .vrw .pl .vsi{font-style:normal!important;margin:0!important;color:inherit!important;font-weight:700!important;font-size:10px!important;display:inline!important;white-space:nowrap;opacity:1!important}html body #idmn .ex .vrw .pl *{font-size:10px!important}html body #idmn .ex{padding-right:6px!important}
 #idmn .ex .vsx{font-style:normal;font-size:9px;font-weight:700;color:#6b6f7b}
 html[data-th=dark] #idmn .ex .vsx{color:#9a9ca5}
 #vin[data-v="8"] #idmn{display:block}
@@ -5227,7 +5227,7 @@ function rows(){return rowsB().filter(function(r){return(!G.red||String(r.cod).t
 function st(rs){var g=rs.length,c=rs.filter(function(r){return r.est==EST[0]}).length;return{g:g,c:c,e:g?c/g*100:0}}
 var VL=null;function vsl(){return VL?'<span class="vsl" style="white-space:nowrap">% vs. '+({'mes':'mes ant.','año':'año ant.','sem.':'sem. ant.'}[VL]||'per. ant.')+'</span>':''}var HV=true;function dv(a,b){if(!HV)return null;return b?(a-b)/b*100:(a?100:0)}
 function pl(d,u){if(d==null)return '<span class="pl nv" style="visibility:hidden"><s>▲0.0%</s></span>';var up=d>=0;return '<span class="pl'+(up?'':' ng')+'"><s>'+(up?'▲':'▼')+Math.abs(d).toFixed(1)+'%</s></span>'}
-function card(t,n,d,u){return '<div class="ex"><small>'+t+'</small>'+'<b>'+n+'</b><div class="vrw">'+pl(d,u)+'<em class="vsx">vs '+({'mes':'m.a','año':'a.a','sem.':'s.a'}[u]||'p.a')+'</em></div></div>'}
+function card(t,n,d,u){return '<div class="ex"><small>'+t+'</small>'+'<b>'+n+'</b><div class="vrw">'+pl(d,u).replace(/<\/s>/,'<em class="vsi">vs '+({'mes':'m.a','año':'a.a','sem.':'s.a'}[u]||'p.a')+'</em></s>')+'</div></div>'}
 function nz(x){return String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
 function ldl(l,q){q=nz(q.trim());var a=l.filter(function(n){return nz(n).indexOf(q)>=0});return(q?'':'<button data-fl=""'+(G.lid?'':' class="on"')+'>Todos</button>')+(a.length?a.map(function(n){return '<button data-fl="'+encodeURIComponent(n)+'"'+(G.lid==n?' class="on"':'')+'>'+n+'</button>'}).join(''):'<em>Sin resultados</em>')}
 var C=null;
