@@ -3137,8 +3137,8 @@ html[data-th=dark] body #alc .rgb,html[data-th=dark] body #cnx .rgb,html[data-th
 html[data-th=dark] body #alc .rgb *,html[data-th=dark] body #cnx .rgb *,html[data-th=dark] body #alc .ab *,html[data-th=dark] body #cnx .ab *{color:#fff!important;stroke:#fff!important}
 html[data-th=dark] body #alc .rgb i,html[data-th=dark] body #cnx .rgb i{border-top-color:#fff!important}
 html[data-th=dark] body #alc .lt,html[data-th=dark] body #cnx .lt{color:#fff!important}
-#iefx .ixrow{position:relative;justify-content:flex-end!important;min-height:34px;align-items:center!important}
-#iefx .ixtt{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;justify-content:center;align-items:center;gap:4px;pointer-events:none;text-align:center;font:700 15px 'Plus Jakarta Sans','Inter',sans-serif;color:#000;letter-spacing:-.01em}
+#iefx .ixrow{justify-content:flex-end!important}
+html body #iefx .ixtt{width:100%;box-sizing:border-box;justify-content:center!important;text-align:center!important;align-self:center;float:none!important;position:static!important;display:flex;align-items:center;gap:4px;text-align:center;margin:10px 0 4px;font:700 16px 'Plus Jakarta Sans','Inter',sans-serif;color:#000;letter-spacing:-.01em}
 #iefx .ixtt small{display:block;font-size:11px;font-weight:600;color:#6b6f7b;margin-top:1px}
 #iefx .ixtt .ma{pointer-events:auto;border:0;background:none;font-size:20px;color:#727176;padding:4px 10px;cursor:pointer}
 html[data-th=dark] #iefx .ixtt{color:#fff}html[data-th=dark] #iefx .ixtt small{color:#9a9ca5}
@@ -4291,16 +4291,18 @@ if(F.open=='m'){function sm2(k,t,ch){var o=F.mo==k;return '<div class="ixa"><but
 function mc(d){return '<div class="ixg">'+MET.map(function(m){var on=F.so&&F.so.d==d&&F.so.k==m[0];return '<button data-so="'+d+':'+m[0]+'" class="'+(on?'on':'')+'">'+m[1]+'</button>'}).join('')+'</div>'}
 mp='<div class="ixp ixpm"><div class="ixa"><button class="ixh" data-o="d"><span>Fecha</span><i style="transform:rotate(-90deg)"></i></button></div><div class="ixa"><button class="ixh" data-o="f"><span>Filtro</span><i style="transform:rotate(-90deg)"></i></button></div>'+sm2('d','Ordenar de mayor a menor',mc('d'))+sm2('a','Ordenar de menor a mayor',mc('a'))+'<div class="ixa"><button class="ixh" data-ef="1"><span>Ver línea de efectividad</span><i class="ixsw'+(F.ef?' on':'')+'"></i></button></div>'+sm2('p','Ver línea de promedio','<div class="ixg"><button data-avp="g" class="'+(F.avg.g?'on':'')+'">Alcanzados</button><button data-avp="c" class="'+(F.avg.c?'on':'')+'">Conectados</button></div>')+''+sm2('v','Variación','<div class="ixg"><button data-vr="m" class="'+(F.vr=='m'?'on':'')+'">Mes anterior</button><button data-vr="y" class="'+(F.vr=='y'?'on':'')+'">Año anterior</button></div>')+'<div class="ixa"><button class="ixh" data-sh="wa"><span>Compartir por WhatsApp</span></button></div>'+'</div>'}
 X.__lab=lab+(flN&&flN!='Red'?' · '+flN:'');X.__bk=bk;
-var wsA=Array.from(F.ws).sort(),msA=Array.from(mode=='w'?F.sm:F.ms).sort(function(a,b){return a-b}),ttl;
-if(yr)ttl='Todos';else if(mode=='w'&&wsA.length){var dm={};wsA.forEach(function(k){var m=mm(k);(dm[m]=dm[m]||[]).push(+String(k).slice(-2))});var ks2=Object.keys(dm).map(Number).sort(function(a,b){return a-b});
-ttl=(ks2.length==1?(dm[ks2[0]].length>1?dm[ks2[0]].slice(0,-1).join(', ')+' y '+dm[ks2[0]].slice(-1):dm[ks2[0]][0])+' de '+MES[ks2[0]].toLowerCase():ks2.map(function(m){return dm[m].join(', ')+' '+MES[m].slice(0,3).toLowerCase()}).join(', '))+' del '+F.y}
-else if(msA.length)ttl=(msA.length==1?MES[msA[0]]:msA.map(function(m){return MES[m].slice(0,3)}).join(', '))+' '+F.y;else ttl=String(F.y);
+var wsA=Array.from(F.ws).sort(),msA=Array.from(mode=='w'?F.sm:F.ms).sort(function(a,b){return a-b}),ttl,ab=function(m){return MES[m].slice(0,3).toLowerCase()},d2=function(n){return ('0'+n).slice(-2)},yy=String(F.y);
+if(yr)ttl='Todos';
+else if(mode=='w'&&wsA.length){var k0=wsA[0],k1=wsA[wsA.length-1];ttl=wsA.length==1?d2(k0%100)+' '+ab(mm(k0))+' '+yy.slice(-2):'Del '+d2(k0%100)+' '+ab(mm(k0))+' al '+d2(k1%100)+' '+ab(mm(k1))+' - '+yy}
+else if(msA.length==1)ttl=MES[msA[0]]+' '+yy;
+else if(msA.length>1){var m0=msA[0],m1=msA[msA.length-1];ttl='Del 01 '+ab(m0)+' al '+new Date(+yy,m1+1,0).getDate()+' '+ab(m1)+' - '+yy}
+else ttl=yy;
 var ttH=F.nav?'<div class="ixtt nv"><button class="ma" data-nv="-1" aria-label="Anterior">‹</button><span>'+ttl+'<small>'+fl+'</small></span><button class="ma" data-nv="1" aria-label="Siguiente">›</button></div>':'<div class="ixtt"><span>'+ttl+'</span></div>';
-var chips='<div class="ixrow">'+ttH+'<div class="ixrg"><div class="ixr"><button class="ixdt" data-o="m" aria-label="Más opciones"><b></b><b></b><b></b></button>'+mp+pop+fp+'</div></div></div>';
+var chips='<div class="ixrow"><div class="ixrg"><div class="ixr"><button class="ixdt" data-o="m" aria-label="Más opciones"><b></b><b></b><b></b></button>'+mp+pop+fp+'</div></div></div>';
 X.classList.toggle('opn',!!F.open);
-X.innerHTML='<h2>Resumen</h2>'+vsl()+'<div class="ex3">'+card('Alcanzados',c.g,dv(c.g,p.g),u)+card('Conectados',c.c,dv(c.c,p.c),u)+card('Efectividad',Math.round(c.e)+'%',dv(c.e,p.e),u)+'</div><div class="gx">'+chips+''+chart(bk)+'</div>'}
+X.innerHTML='<h2>Resumen</h2>'+ttH+vsl()+'<div class="ex3">'+card('Alcanzados',c.g,dv(c.g,p.g),u)+card('Conectados',c.c,dv(c.c,p.c),u)+card('Efectividad',Math.round(c.e)+'%',dv(c.e,p.e),u)+'</div><div class="gx">'+chips+''+chart(bk)+'</div>'}
 function chart(d){X.__ih=window.innerHeight;if(!d.length)return '<div class="em">Sin datos para este periodo</div>';
-var n=d.length,W=340,AV=!!(F.avg&&(F.avg.g||F.avg.c)),Wb=AV?W-40:W,H=Math.max(150,Math.min(480,(window.innerHeight-396-((X.clientWidth||v.clientWidth||354)>380?36:0))/Math.max(1,((X.clientWidth||v.clientWidth||354)-24)/340))),lz=0,NM=(F.nav&&G.lid)?G.lid:'',T=(F.ef?88:20)+(NM?18:0),B=H-(d[0].m2?38:24),mx=Math.max.apply(null,d.map(function(o){return o.s.g}).concat([1])),bw=Math.min(150,Wb/n*.74),pts=[],o='',ah=B-T-4;
+var n=d.length,W=340,AV=!!(F.avg&&(F.avg.g||F.avg.c)),Wb=AV?W-40:W,H=Math.max(150,Math.min(480,(window.innerHeight-432-((X.clientWidth||v.clientWidth||354)>380?36:0))/Math.max(1,((X.clientWidth||v.clientWidth||354)-24)/340))),lz=0,NM=(F.nav&&G.lid)?G.lid:'',T=(F.ef?88:20)+(NM?18:0),B=H-(d[0].m2?38:24),mx=Math.max.apply(null,d.map(function(o){return o.s.g}).concat([1])),bw=Math.min(150,Wb/n*.74),pts=[],o='',ah=B-T-4;
 o+='<line x1="0" x2="'+W+'" y1="'+B+'" y2="'+B+'" stroke="#d3d5dc" stroke-width="1.2"/>'+(NM?'<text x="0" y="12" font-size="13" font-weight="700" fill="#020307">'+esc(NM)+'</text>':'');
 d.forEach(function(q,i){var o0=o.length,cx=Wb/n*(i+.5),g=q.s.g,c=q.s.c,th=g?Math.max(c>0&&c<g?44:(c>0?24:6),g/mx*ah):0,ch=g?(c>=g?th:(c>0?Math.max(c/g*th,22):0)):0,y=B-th,x0=cx-bw/2,x1=cx+bw/2,r=Math.min(7,bw/2);
 if(g){var top=th-ch;
