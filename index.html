@@ -3257,10 +3257,7 @@ html #iest#iest .ex .pl.cp0{background:var(--pbd)!important}html #iest#iest .ex 
 html #iest#iest .ex .pl.cp1{background:#fff3bf!important}html #iest#iest .ex .pl.cp1 s{color:#8a5a00!important}
 html #iest#iest .ex .pl.cp2{background:var(--pbu)!important}html #iest#iest .ex .pl.cp2 s{color:var(--pcu)!important}
 .ppb,#ppn{display:none!important}
-</style><style id="skinx">html body #iefx .ixtp2 .ixtt small{display:inline!important;font-size:inherit!important;font-weight:600;margin:0!important}
-html body #iefx .ixtp2 .ixtt small::before{content:' – ';color:#6b6f7b}
-html[data-th=dark] #iefx .ixtp2 .ixtt small::before{color:#9a9ca5}
-html body #iefx .ixtp2>.ixtt.ixtt{padding-left:12px!important}
+</style><style id="skinx">html body #iefx .ixtp2>.ixtt.ixtt{padding-left:12px!important}
 html body #idmn .ex{text-align:center!important;align-items:center!important}
 html body #idmn .ex small,html body #idmn .ex b{display:block;text-align:center!important;width:100%}
 html body #idmn .ex .vrw{justify-content:center!important;width:100%}
@@ -4443,7 +4440,7 @@ function uq(a){return a.filter(function(x,i){return a.indexOf(x)===i})}
 function rowsB(){return(typeof D!='undefined'?D:[]).filter(function(r){return SV.has(r.serv)||(SV.size==2&&r.serv=='Otro')})}
 function rows(){return rowsB().filter(function(r){return(!G.red||String(r.cod).toUpperCase().indexOf(G.red)==0)&&(!G.tur||G.tur=='*'||r.tl==G.tur)&&(!G.lid||r.l12==G.lid)})}
 function st(rs){var g=rs.length,c=rs.filter(function(r){return r.est==EST[0]}).length;return{g:g,c:c,e:g?c/g*100:0}}
-var VL=null;function vsl(){return VL?'<span class="vsl">% vs. '+({'mes':'mes anterior','año':'año anterior','sem.':'semana anterior'}[VL]||'periodo anterior')+'</span>':''}var HV=true;function dv(a,b){if(!HV)return null;return b?(a-b)/b*100:(a?100:0)}
+var VL=null;function vsl(){return ''}var HV=true;function dv(a,b){if(!HV)return null;return b?(a-b)/b*100:(a?100:0)}
 function pl(d,u){if(d==null)return '<span class="pl nv" style="visibility:hidden"><s>▲0.0%</s></span>';var up=d>=0;return '<span class="pl'+(up?'':' ng')+'"><s>'+(up?'▲':'▼')+Math.abs(d).toFixed(1)+'%</s></span>'}
 function card(t,n,d,u){var L={'mes':['M','mes anterior'],'año':['A','año anterior'],'sem.':['S','semana anterior']}[u]||['P','periodo anterior'];return '<div class="ex"><small>'+t+'</small>'+'<b>'+n+'</b>'+pl(d,u)+'</div>'}
 function nz(x){return String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
