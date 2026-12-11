@@ -3071,13 +3071,15 @@ html #iest#iest .ex .pl.cp0{background:var(--pbd)!important}html #iest#iest .ex 
 html #iest#iest .ex .pl.cp1{background:#fff3bf!important}html #iest#iest .ex .pl.cp1 s{color:#8a5a00!important}
 html #iest#iest .ex .pl.cp2{background:var(--pbu)!important}html #iest#iest .ex .pl.cp2 s{color:var(--pcu)!important}
 .ppb,#ppn{display:none!important}
-</style><style id="skinx">html body #vcn .cn-tabs{padding:5px;gap:4px;border-radius:16px;margin-top:4px}
+</style><style id="skinx">html body #vcn button.cn-dh2,html[data-th=dark] body #vcn button.cn-dh2{background:#7c3aed!important;color:#fff!important;margin-top:14px}
+html body #vcn button.cn-dh2 i{color:#fff!important;font-size:24px!important;line-height:1}
+html body #vcn .cn-tabs{padding:5px;gap:4px;border-radius:16px;margin-top:4px}
 html body #vcn .cn-tabs button{flex:none;padding:13px 22px;font:700 16px Montserrat,'Plus Jakarta Sans',sans-serif;border-radius:12px}
 html body #vcn .cn-h2{font-size:24px;margin:14px 2px 10px}
 html body #vcn .cn-dh2{display:flex;align-items:center;gap:10px;width:100%;height:52px;border:0;border-radius:16px;background:#f1f2f5;padding:0 16px;font:700 16px 'Plus Jakarta Sans','Inter',sans-serif;color:#000;cursor:pointer;text-align:left}
 html body #vcn .cn-dh2 span{flex:1}html body #vcn .cn-dh2 b{background:#e3e4e9;border-radius:99px;padding:2px 10px;font-size:12px}
 html body #vcn .cn-dh2 i{font-style:normal;color:#8a8d98;font-size:14px;transition:transform .2s}html body #vcn .cn-dh2.shut i{transform:rotate(-90deg)}
-html body #vcn .cn-ls{max-height:21vh}html body #vcn .cn-hi h1{margin-top:2px}html body #vcn .cn-hi p{margin-bottom:10px}
+html body #vcn .cn-ls{max-height:21vh}
 html body #vcn #cn-mine{max-height:19vh;overflow:auto}html body #vcn .cn-dp{padding:8px}
 html body #vcn .cn-sr{margin-top:6px}
 html body #vcn .cn-st{margin:16px 2px 8px}
@@ -5144,8 +5146,7 @@ function skel(){
 function tab(){
  [].forEach.call(S.querySelectorAll('.cn-tabs button'),function(b){b.classList.toggle('on',b.dataset.tab==T)});
  var p=$c('#cn-p');
- if(T=='s')p.innerHTML='<h2 class="cn-h2">Seleccionar nuevo</h2>'
-  +'<button class="cn-dh2" data-act="tg"><span>Invitados</span><b id="cn-av"></b><i>▾</i></button>'
+ if(T=='s')p.innerHTML='<button class="cn-dh2" data-act="tg"><span>Nuevos</span><i>▾</i></button>'
   +'<div class="cn-sr" id="cn-sr"><div class="cn-dp"><div class="cn-ls" id="cn-ls"></div></div></div><button class="cn-go" id="cn-ok" data-act="ok"></button>'
   +'<div class="cn-st"><b>Los nuevos que recibí</b><span id="cn-n"></span></div><div id="cn-mine"></div>';
  else p.innerHTML='<h2 class="cn-h2">'+(T=='g'?'Seguimiento':'Resultados')+'</h2><div class="cn-em">'+(T=='g'?'Aquí verás a los nuevos que recibiste para darles seguimiento.':'Aquí verás los resultados de tu seguimiento.')+' Próximamente.</div>';
@@ -5156,7 +5157,7 @@ function upd(){
  var q=Q.trim().toLowerCase(),
  L=cand().filter(function(r){return !q||String(r.inv).toLowerCase().indexOf(q)>=0}).sort(function(a,b){return (isMine(a)-isMine(b))||(pd(b.f)-pd(a.f))||String(a.inv).localeCompare(String(b.inv))});
  var n=Object.keys(SEL).filter(function(k){return SEL[k]}).length;
- $c('#cn-sr').style.display=opn?'block':'none';$c('.cn-dh2').classList.toggle('shut',!opn);$c('#cn-av').textContent=cand().filter(function(r){return !isMine(r)}).length;
+ $c('#cn-sr').style.display=opn?'block':'none';$c('.cn-dh2').classList.toggle('shut',!opn);
  $c('#cn-ls').innerHTML=L.map(function(r){var m=isMine(r),k=key(r);return '<button class="cn-it'+(m?' dn':SEL[k]?' on':'')+'" data-k="'+esc(k)+'"'+(m?' disabled':'')+'><div class="bx"></div><span><b>'+esc(r.inv)+'</b><small>'+esc(fl(r.f))+(r.dist?' · '+esc(r.dist):'')+(r.edad?' · '+esc(r.edad)+' años':'')+'</small></span>'+(m?'<em>Recibido</em>':'')+'</button>'}).join('')||'<div class="cn-em">No hay invitados'+(q?' con ese nombre':'')+'.</div>';
  var ok=$c('#cn-ok');ok.style.display=n?'block':'none';ok.textContent='Recibí a '+n+' nuevo'+(n>1?'s':'');
  $c('#cn-n').textContent=mine.length;
