@@ -3071,7 +3071,18 @@ html #iest#iest .ex .pl.cp0{background:var(--pbd)!important}html #iest#iest .ex 
 html #iest#iest .ex .pl.cp1{background:#fff3bf!important}html #iest#iest .ex .pl.cp1 s{color:#8a5a00!important}
 html #iest#iest .ex .pl.cp2{background:var(--pbu)!important}html #iest#iest .ex .pl.cp2 s{color:var(--pcu)!important}
 .ppb,#ppn{display:none!important}
-</style><style id="skinx">html body #cn-m .sg-q{background:none!important;padding:6px 0 0!important}
+</style><style id="skinx">html body #cn-m .sg-q{padding:4px 0 0!important}
+#cn-m .sg-t{display:flex;align-items:center;gap:12px;margin:18px 0 10px}
+#cn-m .sg-t:first-child{margin-top:6px}
+#cn-m .sg-ic{flex:none;width:38px;height:38px;border-radius:12px;background:#f1f2f5;display:flex;align-items:center;justify-content:center;color:#111}
+#cn-m .sg-t b{display:block;font-size:16px;font-weight:800}
+#cn-m .sg-t small{display:block;font-size:13px;color:#6b6f7b;font-weight:600;margin-top:1px}
+#cn-m .sg-seg{display:flex;gap:6px}
+html body #cn-m .sg-seg .sg-o{flex:1;height:48px;font-size:14px;background:#f1f2f5;color:#000;border-radius:12px}
+html body #cn-m .sg-seg .sg-o.on{background:#111;color:#fff}
+html[data-th=dark] #cn-m .sg-ic{background:#26272c;color:#fff}html[data-th=dark] #cn-m .sg-t small{color:#9a9ca5}
+html[data-th=dark] body #cn-m .sg-seg .sg-o{background:#26272c;color:#fff}html[data-th=dark] body #cn-m .sg-seg .sg-o.on{background:#fff;color:#111}
+html body #cn-m .sg-q{background:none!important;padding:6px 0 0!important}
 html body #cn-m .sg-w{margin-bottom:30px!important}
 html body #cn-m .sg-w:last-child{margin-bottom:0!important}
 html body #cn-m .sg-oc .sg-o{background:#f1f2f5!important}
@@ -5335,6 +5346,8 @@ function render(){
  +(m.length?m.slice().reverse().map(function(x){var r=a[x.k]||{};return '<button class="sg-c" data-k="'+esc(x.k)+'"><b>'+esc(x.inv)+'</b><span class="sg-pb"><i class="'+(pct(r)==100?'ok':'')+'"><u style="width:'+pct(r)+'%"></u></i><em>'+pct(r)+'%</em></span></button>'}).join(''):'<div class="cn-em">Aún no has seleccionado a nadie. Ve a “Seleccionar” y elige a los nuevos que recibiste.</div>')+'</div>';
  last=JSON.stringify([m,a])}
 function opts(k,q,vals){var r=DR||ans()[k]||{};return '<div class="sg-ops">'+vals.map(function(v){return '<button class="sg-o'+(r[q]==v?' on':'')+'" data-q="'+q+'" data-v="'+v+'">'+LB[q][v]+'</button>'}).join('')+'</div>'}
+var IUS='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>',IWA='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.6-1.6l.8-1-1-2z"/></svg>';
+function tp(ic,t,q){return '<div class="sg-t"><span class="sg-ic">'+ic+'</span><span><b>'+t+'</b><small>'+q+'</small></span></div>'}
 var DR=null,DK=null;
 function bar(k){var p=pct(DR||ans()[k]);return '<span class="sg-pb"><i class="'+(p==100?'ok':'')+'"><u style="width:'+p+'%"></u></i><em>'+p+'%</em></span>'}
 var SHUT=false;
@@ -5345,8 +5358,8 @@ function sheet(k){
  m.dataset.k=k;
  m.innerHTML='<div class="cn-sh"><div class="cn-top"><button class="cn-bk" data-act="sg-x">‹ Atrás</button><b>'+esc(x.inv)+'</b><span></span></div>'
  +'<div class="sg-sec"><button class="sg-sh" data-tg="1"><b>Domingo</b>'+bar(k)+'<i>▾</i></button><div class="sg-bd"><div class="sg-q">'
- +'<div class="sg-w"><span class="sg-ql">¿Desea asistir a un grupo de conexión?</span>'+opts(k,'gc',['si','no','ns']).replace('sg-ops','sg-oc')+'</div>'
- +'<div class="sg-w"><span class="sg-ql">¿Recibió el mensaje de bienvenida por WhatsApp?</span>'+opts(k,'wa',['si','no']).replace('sg-ops','sg-oc')+'</div></div></div></div>'+'<button class="sg-save" data-act="sg-save">Guardar cambios</button></div>';
+ +tp(IUS,'Grupo de conexión','¿Desea asistir a uno?')+opts(k,'gc',['si','no','ns']).replace('sg-ops','sg-seg')
+ +tp(IWA,'Mensaje de bienvenida','¿Lo recibió por WhatsApp?')+opts(k,'wa',['si','no']).replace('sg-ops','sg-seg')+'</div></div></div>'+'<button class="sg-save" data-act="sg-save">Guardar cambios</button></div>';
  m.classList.toggle('sgx',SHUT);m.classList.add('on');document.body.classList.add('cn-lock')}
 function shut(){DR=null;DK=null;var m=document.getElementById('cn-m');if(m){m.classList.remove('on');delete m.dataset.k}document.body.classList.remove('cn-lock');render()}
 document.addEventListener('click',function(e){
