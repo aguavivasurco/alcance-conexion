@@ -3071,7 +3071,19 @@ html #iest#iest .ex .pl.cp0{background:var(--pbd)!important}html #iest#iest .ex 
 html #iest#iest .ex .pl.cp1{background:#fff3bf!important}html #iest#iest .ex .pl.cp1 s{color:#8a5a00!important}
 html #iest#iest .ex .pl.cp2{background:var(--pbu)!important}html #iest#iest .ex .pl.cp2 s{color:var(--pcu)!important}
 .ppb,#ppn{display:none!important}
-</style><style id="skinx">#vcn .cn-tabs{display:flex;gap:2px;padding:3px;margin:0 0 4px;background:#eceef1;border-radius:12px;overflow-x:auto;scrollbar-width:none}
+</style><style id="skinx">html body #vcn .cn-tabs{padding:5px;gap:4px;border-radius:16px;margin-top:4px}
+html body #vcn .cn-tabs button{flex:none;padding:13px 22px;font:700 16px Montserrat,'Plus Jakarta Sans',sans-serif;border-radius:12px}
+html body #vcn .cn-h2{font-size:24px;margin:14px 2px 10px}
+html body #vcn .cn-dh2{display:flex;align-items:center;gap:10px;width:100%;height:52px;border:0;border-radius:16px;background:#f1f2f5;padding:0 16px;font:700 16px 'Plus Jakarta Sans','Inter',sans-serif;color:#000;cursor:pointer;text-align:left}
+html body #vcn .cn-dh2 span{flex:1}html body #vcn .cn-dh2 b{background:#e3e4e9;border-radius:99px;padding:2px 10px;font-size:12px}
+html body #vcn .cn-dh2 i{font-style:normal;color:#8a8d98;font-size:14px;transition:transform .2s}html body #vcn .cn-dh2.shut i{transform:rotate(-90deg)}
+html body #vcn .cn-ls{max-height:21vh}html body #vcn .cn-hi h1{margin-top:2px}html body #vcn .cn-hi p{margin-bottom:10px}
+html body #vcn #cn-mine{max-height:19vh;overflow:auto}html body #vcn .cn-dp{padding:8px}
+html body #vcn .cn-sr{margin-top:6px}
+html body #vcn .cn-st{margin:16px 2px 8px}
+html body #vcn .cn-go{margin-top:8px;height:48px}
+html[data-th=dark] body #vcn .cn-dh2{background:#18191c;color:#fff}html[data-th=dark] body #vcn .cn-dh2 b{background:#2a2b30}
+#vcn .cn-tabs{display:flex;gap:2px;padding:3px;margin:0 0 4px;background:#eceef1;border-radius:12px;overflow-x:auto;scrollbar-width:none}
 #vcn .cn-tabs button{flex:1 1 0;min-width:max-content;border:0;border-radius:9px;background:transparent;color:#6b6f7b;padding:7px 8px;font:700 12px Montserrat,'Plus Jakarta Sans',sans-serif;cursor:pointer}
 #vcn .cn-tabs button.on{background:#000;color:#fff}
 #vcn .cn-h2{margin:18px 2px 12px;font-size:18px;font-weight:800;letter-spacing:-.01em}
@@ -5113,7 +5125,7 @@ var sig='';setInterval(function(){if(getComputedStyle(X).display=='none')return;
 (function(){
 var S=document.getElementById('vcn');if(!S)return;
 var U={n:'Richard Hancco',tur:'Domingo 06:00 PM'},KEY='igcon_'+U.n,MS=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
-var T='s',Q='',SEL={},mine=[],opn=false,last=-1;
+var T='s',Q='',SEL={},mine=[],opn=true,last=-1;
 try{mine=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
 function sv(){try{localStorage.setItem(KEY,JSON.stringify(mine))}catch(e){}}
 function esc(t){var d=document.createElement('div');d.textContent=t==null?'':String(t);return d.innerHTML}
@@ -5133,8 +5145,8 @@ function tab(){
  [].forEach.call(S.querySelectorAll('.cn-tabs button'),function(b){b.classList.toggle('on',b.dataset.tab==T)});
  var p=$c('#cn-p');
  if(T=='s')p.innerHTML='<h2 class="cn-h2">Seleccionar nuevo</h2>'
-  +'<div class="cn-sb"><input class="cn-q" type="search" placeholder="Escribe el nombre del invitado" autocomplete="off"><button class="cn-cl" data-act="shut" aria-label="Cerrar">×</button></div>'
-  +'<div class="cn-sr" id="cn-sr"><button class="cn-go" id="cn-ok" data-act="ok"></button><div class="cn-dp"><div class="cn-ls" id="cn-ls"></div></div></div>'
+  +'<button class="cn-dh2" data-act="tg"><span>Invitados</span><b id="cn-av"></b><i>▾</i></button>'
+  +'<div class="cn-sr" id="cn-sr"><div class="cn-dp"><div class="cn-ls" id="cn-ls"></div></div></div><button class="cn-go" id="cn-ok" data-act="ok"></button>'
   +'<div class="cn-st"><b>Los nuevos que recibí</b><span id="cn-n"></span></div><div id="cn-mine"></div>';
  else p.innerHTML='<h2 class="cn-h2">'+(T=='g'?'Seguimiento':'Resultados')+'</h2><div class="cn-em">'+(T=='g'?'Aquí verás a los nuevos que recibiste para darles seguimiento.':'Aquí verás los resultados de tu seguimiento.')+' Próximamente.</div>';
  upd()}
@@ -5144,30 +5156,27 @@ function upd(){
  var q=Q.trim().toLowerCase(),
  L=cand().filter(function(r){return !q||String(r.inv).toLowerCase().indexOf(q)>=0}).sort(function(a,b){return (isMine(a)-isMine(b))||(pd(b.f)-pd(a.f))||String(a.inv).localeCompare(String(b.inv))});
  var n=Object.keys(SEL).filter(function(k){return SEL[k]}).length;
- $c('#cn-sr').style.display=opn?'block':'none';
- $c('.cn-cl').style.display=opn||Q?'block':'none';
+ $c('#cn-sr').style.display=opn?'block':'none';$c('.cn-dh2').classList.toggle('shut',!opn);$c('#cn-av').textContent=cand().filter(function(r){return !isMine(r)}).length;
  $c('#cn-ls').innerHTML=L.map(function(r){var m=isMine(r),k=key(r);return '<button class="cn-it'+(m?' dn':SEL[k]?' on':'')+'" data-k="'+esc(k)+'"'+(m?' disabled':'')+'><div class="bx"></div><span><b>'+esc(r.inv)+'</b><small>'+esc(fl(r.f))+(r.dist?' · '+esc(r.dist):'')+(r.edad?' · '+esc(r.edad)+' años':'')+'</small></span>'+(m?'<em>Recibido</em>':'')+'</button>'}).join('')||'<div class="cn-em">No hay invitados'+(q?' con ese nombre':'')+'.</div>';
  var ok=$c('#cn-ok');ok.style.display=n?'block':'none';ok.textContent='Recibí a '+n+' nuevo'+(n>1?'s':'');
  $c('#cn-n').textContent=mine.length;
- $c('#cn-mine').innerHTML=!mine.length?'<div class="cn-em">Aún no has recibido a nadie. Busca arriba el nombre y selecciona a los invitados que recibiste.</div>':mine.slice().reverse().map(function(m){var r=look(m.k),est=r?r.est:'',ld=r&&r.l12&&r.l12!='—'?r.l12:'Sin líder asignado';
+ $c('#cn-mine').innerHTML=!mine.length?'<div class="cn-em">Aún no has seleccionado a nadie. Busca arriba el nombre del nuevo que recibiste y selecciónalo.</div>':mine.slice().reverse().map(function(m){var r=look(m.k),est=r?r.est:'',ld=r&&r.l12&&r.l12!='—'?r.l12:'Sin líder asignado';
   return '<div class="cn-card"><div class="cn-r1"><b>'+esc(m.inv)+'</b><button class="cn-x" data-rm="'+esc(m.k)+'" aria-label="Quitar">×</button></div><div class="cn-r2">'+esc(fl(m.f))+(m.dist?' · '+esc(m.dist):'')+(m.edad?' · '+esc(m.edad)+' años':'')+'</div><div class="cn-r3"><span>Líder: '+esc(ld)+'</span>'+(est?'<em>'+esc(est)+'</em>':'')+'</div></div>'}).join('')}
 function confirmBox(html,okTxt,cb){var c=document.createElement('div');c.className='cn-cf';c.innerHTML='<div class="cn-bx"><div class="cn-tx">'+html+'</div><button class="cn-ok">'+okTxt+'</button><button class="cn-no">Atrás</button></div>';document.body.appendChild(c);
  c.querySelector('.cn-no').onclick=function(){c.remove()};c.querySelector('.cn-ok').onclick=function(){c.remove();cb()};c.onclick=function(e){if(e.target==c)c.remove()}}
 document.addEventListener('click',function(e){
  var t=e.target,tb=t.closest&&t.closest('#vcn [data-tab]');if(tb){T=tb.dataset.tab;tab();return}var a=t.closest&&t.closest('#vcn [data-act]');
  if(a){var z=a.dataset.act;
-  if(z=='shut'){opn=false;Q='';SEL={};var i=$c('.cn-q');if(i){i.value='';i.blur()}upd()}
+  if(z=='tg'){opn=!opn;upd()}
   else if(z=='ok'){var ks=Object.keys(SEL).filter(function(k){return SEL[k]}),rs=ks.map(function(k){return cand().filter(function(x){return key(x)==k})[0]}).filter(Boolean);
    if(!rs.length)return;
-   confirmBox('¿Recibiste '+(rs.length>1?'a estos '+rs.length+' invitados':'a este invitado')+'?<ul>'+rs.map(function(r){return '<li>'+esc(r.inv)+'<small>'+esc(fl(r.f))+'</small></li>'}).join('')+'</ul>','Aceptar',function(){rs.forEach(function(r){if(!isMine(r))mine.push({k:key(r),inv:r.inv,f:r.f,dist:r.dist,edad:r.edad})});SEL={};Q='';var i=$c('.cn-q');if(i)i.value='';opn=false;sv();toast(rs.length>1?'Agregados':'Agregado');upd()})}
+   confirmBox('¿Recibiste '+(rs.length>1?'a estos '+rs.length+' invitados':'a este invitado')+'?<ul>'+rs.map(function(r){return '<li>'+esc(r.inv)+'<small>'+esc(fl(r.f))+'</small></li>'}).join('')+'</ul>','Aceptar',function(){rs.forEach(function(r){if(!isMine(r))mine.push({k:key(r),inv:r.inv,f:r.f,dist:r.dist,edad:r.edad})});SEL={};sv();toast(rs.length>1?'Agregados':'Agregado');upd()})}
   return}
  var it=t.closest&&t.closest('#vcn .cn-it');
  if(it&&!it.disabled){SEL[it.dataset.k]=!SEL[it.dataset.k];upd();return}
  var x=t.closest&&t.closest('#vcn [data-rm]');
  if(x){var m0=mine.filter(function(m){return m.k==x.dataset.rm})[0];if(!m0)return;confirmBox('¿Quitar a <b>'+esc(m0.inv)+'</b> de los que recibiste?','Quitar',function(){mine=mine.filter(function(m){return m.k!=m0.k});sv();upd()})}
 });
-document.addEventListener('input',function(e){if(e.target.classList&&e.target.classList.contains('cn-q')&&S.contains(e.target)){Q=e.target.value;opn=true;upd()}});
-document.addEventListener('focusin',function(e){if(e.target.classList&&e.target.classList.contains('cn-q')&&S.contains(e.target)&&!opn){opn=true;upd()}});
 skel();upd();
 setInterval(function(){var n=rows().length;if(n!=last){last=n;upd()}},1500);
 })();
