@@ -3500,6 +3500,20 @@ html[data-th=dark] body #cn-m .sx-tl{background:#0d0d10;color:#fff}
 html[data-th=dark] body #cn-m .sx-tl.on{background:#7c3aed}
 html[data-th=dark] body #cn-m .sx-bt{background:#26272c;color:#fff}
 html[data-th=dark] body #cn-m .sx-sv{background:#0d0d10;color:#fff;border-color:#2f3036}
+html body #cn-m .sx-d{padding:9px 12px;border-radius:12px;margin:0 0 6px;cursor:default}
+html body #cn-m .sx-d>b{font-size:15.5px}
+html body #cn-m .sx-p{margin-top:5px}
+html body #cn-m .sx-br{height:5px}
+html body #cn-m .sx-e{padding:6px 12px;border-radius:9px;font-size:12.5px;cursor:pointer}
+html body #cn-m .sx-w{position:absolute;left:0;right:0;top:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;padding:16px 10px 0;display:flex;flex-direction:column;box-sizing:border-box;transform:translateY(102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:2;box-shadow:0 -8px 30px rgba(0,0,0,.18)}
+html body #cn-m .sx-w.on{transform:translateY(0)}
+html body #cn-m .sx-wt{display:flex;flex-direction:column;align-items:center;gap:7px;margin:2px 0 14px}
+html body #cn-m .sx-wt b{font-size:20px;font-weight:800;line-height:1.1;text-align:center}
+html body #cn-m .sx-wt span{background:#111;color:#fff;border-radius:10px;padding:6px 16px;font-size:13px;font-weight:700}
+html body #cn-m .sx-pg{display:none}
+html body #cn-m .sx-pg.on{display:block}
+html[data-th=dark] body #cn-m .sx-w{background:#0d0d10}
+html[data-th=dark] body #cn-m .sx-wt span{background:#fff;color:#111}
 </style>
 </head>
 <body><script>try{localStorage.setItem("igok","1");localStorage.setItem("igperf","1");localStorage.removeItem("igwho")}catch(e){}window.PERF="1";</script>
@@ -5432,7 +5446,7 @@ function opts(k,q,vals){var r=DR||ans()[k]||{};return '<div class="sg-ops">'+val
 var IUS='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>',IWA='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.6-1.6l.8-1-1-2z"/></svg>';
 function tp(ic,t,q){return '<div class="sg-t"><span class="sg-ic">'+ic+'</span><span><b>'+t+'</b><small>'+q+'</small></span></div>'}
 function card(ic,t,q,its){var r=DR||{};return '<div class="sg-cd"><span class="sg-ci">'+ic+'</span><div class="sg-cx"><b>'+t+'</b>'+its.map(function(x){var on=r[q]==x[0];return '<div class="sg-op'+(on?' on':'')+'" data-q="'+q+'" data-v="'+x[0]+'"><span class="sg-cb">'+(on?'✓':'')+'</span><small>'+x[1]+'</small></div>'}).join('')+'</div></div>'}
-var DR=null,DK=null;
+var DR=null,DK=null,SXS='{}';
 function bar(k){var p=pct(DR||ans()[k]);return '<span class="sg-pb"><i class="'+(p==100?'ok':'')+'"><u style="width:'+p+'%"></u></i><em>'+p+'%</em></span>'}
 var SHUT=false;
 var IHE='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>',
@@ -5444,11 +5458,11 @@ CHV='<svg class="sx-chv" width="12" height="12" viewBox="0 0 16 16"><path d="M6 
 CKS='<svg width="12" height="12" viewBox="0 0 16 16"><path d="M3 8.5l3.5 3.5L13 5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function sxo(q,v,l){return '<div class="sx-op" data-q="'+q+'" data-v="'+v+'"><span class="sx-cb"></span><small>'+l+'</small></div>'}
 function sxc(ic,t,ops){return '<div class="sx-cd"><span class="sx-ci">'+ic+'</span><span class="sx-tx"><b>'+t+'</b>'+ops+'</span></div>'}
-function sxd(id,t){return '<div class="sx-d sh" data-sxd="'+id+'" data-s="w"><b>'+t+'</b><div class="sx-p"><span class="sx-lb">Reporte</span><div class="sx-br"><u></u></div><span class="sx-pc"></span><span class="sx-e">Ver '+CHV+'</span></div></div>'}
+function sxd(id,t){return '<div class="sx-d" data-sxd="'+id+'" data-s="w"><b>'+t+'</b><div class="sx-p"><span class="sx-lb">Reporte</span><div class="sx-br"><u></u></div><span class="sx-pc"></span><span class="sx-e" data-sxo="'+id+'"></span></div></div>'}
 function sxt(v,ic,l){return '<div class="sx-tl" data-q="ix" data-v="'+v+'">'+ic+'<span>'+l+'</span></div>'}
 function sxu(){var r=DR||{},m=document.getElementById('cn-m');if(!m)return;
  [].forEach.call(m.querySelectorAll('.sx-op,.sx-tl'),function(b){var on=r[b.dataset.q]!=null&&r[b.dataset.q]==b.dataset.v;b.classList.toggle('on',on);var c=b.querySelector('.sx-cb');if(c)c.innerHTML=on?CKS:''});
- [['d',pD(r)],['l',pL(r)]].forEach(function(z){var h=m.querySelector('[data-sxd="'+z[0]+'"]');if(!h)return;h.dataset.s=z[1]>=100?'p':'w';h.querySelector('u').style.width=z[1]+'%';h.querySelector('.sx-pc').textContent=z[1]+'%'})}
+ [['d',pD(r)],['l',pL(r)]].forEach(function(z){var h=m.querySelector('[data-sxd="'+z[0]+'"]');if(!h)return;h.dataset.s=z[1]>=100?'p':'w';h.querySelector('u').style.width=z[1]+'%';h.querySelector('.sx-pc').textContent=z[1]+'%';h.querySelector('.sx-e').textContent=z[1]>0?'Ver':'Reportar'})}
 function sheet(k){
  var x=mine().filter(function(m){return m.k==k})[0];if(!x)return;
  if(!DR||DK!=k){DR=JSON.parse(JSON.stringify(ans()[k]||{}));DK=k}
@@ -5462,22 +5476,30 @@ function sheet(k){
  +'<div class="sx-h" id="sx-h"><div class="sx-top"><span class="sx-av">'+esc(ini)+'</span><span class="sx-nm"><b>'+esc(x.inv)+'</b>'+(sub?'<span>'+esc(sub)+'</span>':'')+'</span></div>'
  +'<div class="sx-dt"><div class="sx-g">'+dts.map(function(d){return '<div><span>'+d[0]+'</span><strong>'+(d[1]&&d[1]!='—'?esc(d[1]):'—')+'</strong></div>'}).join('')+'</div></div>'
  +'<div class="sx-mt" data-sxm="1"><span>Mostrar datos</span><svg width="12" height="12" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>'
- +sxd('d','Domingo')+'<div class="sx-bd sh">'
+ +sxd('d','Domingo')+sxd('l','Lunes')
+ +'</div><div class="sx-ft"><button class="sx-bt" data-act="sg-x">‹ Atrás</button><button class="sx-sv" data-act="sg-save">Guardar cambios</button></div>'
+ +'<div class="sx-w" id="sx-w"><div class="sx-wt"><b>'+esc(x.inv)+'</b><span id="sx-wd"></span></div><div class="sx-sc">'
+ +'<div class="sx-pg" data-pg="d">'
  +sxc(IUS,'Grupo de conexión',sxo('gc','si','Desea asistir')+sxo('gc','pn','Lo pensará')+sxo('gc','no','Por ahora no'))
  +sxc(IWA,'Bienvenida por WhatsApp',sxo('wa','si','Guardé su número y le escribí'))+'</div>'
- +sxd('l','Lunes')+'<div class="sx-bd sh">'
+ +'<div class="sx-pg" data-pg="l">'
  +sxc(IHE,'Oración',sxo('or','1','Oré por su petición'))
  +sxc(IWA,'Mensaje por WhatsApp',sxo('m1','1','Le hice saber que estamos orando por su petición')+sxo('m2','1','Le conté quién será su líder de grupo de conexión')+sxo('m3','1','Le compartí un versículo asociado a su petición')+sxo('m4','1','Le dije que puede escribirme ante cualquier consulta'))
  +'<div class="sx-rx"><div class="sx-rt">'+IMS+'<b>Interacción del nuevo</b></div><p>¿Cómo reaccionó al mensaje?</p><div class="sx-tls">'+sxt('0',IMC,'Respondió')+sxt('1',ITU,'Solo reaccionó')+sxt('2',IEY,'Lo dejó en visto')+'</div></div></div>'
- +'</div><div class="sx-ft"><button class="sx-bt" data-act="sg-x">‹ Atrás</button><button class="sx-sv" data-act="sg-save">Guardar cambios</button></div></div>';
+ +'</div><div class="sx-ft"><button class="sx-bt" data-sxw="b">‹ Atrás</button><button class="sx-sv" data-sxw="s">Guardar cambios</button></div></div></div>';
  sxu();m.classList.add('on');document.body.classList.add('cn-lock')}
 function shut(){DR=null;DK=null;var m=document.getElementById('cn-m');if(m){m.classList.remove('on');delete m.dataset.k}document.body.classList.remove('cn-lock');render()}
 document.addEventListener('click',function(e){
  var t=e.target,c=t.closest&&t.closest('#vsg .sg-c');if(c){sheet(c.dataset.k);return}
  var sxp=t.closest&&t.closest('#cn-m .sx-op,#cn-m .sx-tl');
  if(sxp){DR=DR||{};var q3=sxp.dataset.q;if(DR[q3]!=null&&DR[q3]==sxp.dataset.v)delete DR[q3];else DR[q3]=sxp.dataset.v;sxu();return}
- var sxh=t.closest&&t.closest('#cn-m [data-sxd]');
- if(sxh){sxh.classList.toggle('sh');if(sxh.nextElementSibling)sxh.nextElementSibling.classList.toggle('sh');return}
+ var so=t.closest&&t.closest('#cn-m [data-sxo]');
+ if(so){SXS=JSON.stringify(DR||{});var w0=document.getElementById('sx-w');document.getElementById('sx-wd').textContent=so.dataset.sxo=='d'?'Domingo':'Lunes';[].forEach.call(w0.querySelectorAll('.sx-pg'),function(g0){g0.classList.toggle('on',g0.dataset.pg==so.dataset.sxo)});var sc0=w0.querySelector('.sx-sc');if(sc0)sc0.scrollTop=0;w0.classList.add('on');return}
+ var wb=t.closest&&t.closest('#cn-m [data-sxw]');
+ if(wb){var w1=document.getElementById('sx-w');
+  if(wb.dataset.sxw=='b'){DR=JSON.parse(SXS||'{}');sxu()}
+  else{var mm0=document.getElementById('cn-m'),kk0=mm0.dataset.k,aa0=ans();if(DR&&Object.keys(DR).length)aa0[kk0]=DR;else delete aa0[kk0];sa(aa0);var tt0=document.createElement('div');tt0.className='cn-toast';tt0.textContent='Cambios guardados';document.body.appendChild(tt0);setTimeout(function(){tt0.classList.add('out')},1500);setTimeout(function(){tt0.remove()},2000)}
+  w1.classList.remove('on');return}
  var sxm=t.closest&&t.closest('#cn-m [data-sxm]');
  if(sxm){var hh=document.getElementById('sx-h');hh.classList.toggle('op');sxm.firstChild.textContent=hh.classList.contains('op')?'Ocultar datos':'Mostrar datos';return}
  var op=t.closest&&t.closest('#cn-m .sg-op');
