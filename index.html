@@ -3071,7 +3071,22 @@ html #iest#iest .ex .pl.cp0{background:var(--pbd)!important}html #iest#iest .ex 
 html #iest#iest .ex .pl.cp1{background:#fff3bf!important}html #iest#iest .ex .pl.cp1 s{color:#8a5a00!important}
 html #iest#iest .ex .pl.cp2{background:var(--pbu)!important}html #iest#iest .ex .pl.cp2 s{color:var(--pcu)!important}
 .ppb,#ppn{display:none!important}
-</style><style id="skinx">html body #vcn button.cn-dh2,html[data-th=dark] body #vcn button.cn-dh2{background:#7c3aed!important;color:#fff!important;margin-top:14px}
+</style><style id="skinx">html body #vcn #cn-open{height:54px;margin:0;border-radius:18px}
+html body #vcn #cn-mine{max-height:none!important;overflow:visible!important}
+html body #vcn .cn-st{margin:24px 2px 10px}
+#cn-m .cn-ls{flex:1;overflow:auto;padding-bottom:8px}
+#cn-m .cn-it{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:#f5f6f8;border-radius:14px;padding:13px 14px;margin-bottom:8px;font:inherit;color:#000;cursor:pointer}
+#cn-m .cn-it .bx{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid #c4c7d0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:800}
+#cn-m .cn-it.on .bx{background:#111;border-color:#111}#cn-m .cn-it.on .bx:after{content:'✓'}
+#cn-m .cn-it span{flex:1}#cn-m .cn-it b{display:block;font-size:15px;font-weight:800}#cn-m .cn-it small{display:block;font-size:12px;color:#6b6f7b;font-weight:600}
+#cn-m .cn-it em{font-style:normal;font-size:12px;font-weight:700;color:#8a8d98}#cn-m .cn-it.dn{opacity:.5;cursor:default}
+#cn-m .cn-em{background:#f5f6f8;border-radius:16px;padding:16px;font-size:14px;color:#6b6f7b}
+#cn-m .cn-go{display:block;width:100%;height:54px;margin:8px 0 18px;border:0;border-radius:18px;background:#111;color:#fff;font:700 15px 'Plus Jakarta Sans','Inter',sans-serif;cursor:pointer}
+#cn-m .cn-go.off{background:#e3e4e9;color:#8a8d98}
+html[data-th=dark] #cn-m .cn-it,html[data-th=dark] #cn-m .cn-em{background:#18191c;color:#fff}
+html[data-th=dark] #cn-m .cn-it.on .bx{background:#fff;border-color:#fff;color:#111}
+html[data-th=dark] #cn-m .cn-go{background:#fff;color:#111}html[data-th=dark] #cn-m .cn-go.off{background:#2a2b30;color:#777}
+html body #vcn button.cn-dh2,html[data-th=dark] body #vcn button.cn-dh2{background:#7c3aed!important;color:#fff!important;margin-top:14px}
 html body #vcn button.cn-dh2 i{color:#fff!important;font-size:24px!important;line-height:1}
 html body #vcn .cn-tabs{padding:5px;gap:4px;border-radius:16px;margin-top:4px}
 html body #vcn .cn-tabs button{flex:none;padding:13px 22px;font:700 16px Montserrat,'Plus Jakarta Sans',sans-serif;border-radius:12px}
@@ -5127,7 +5142,7 @@ var sig='';setInterval(function(){if(getComputedStyle(X).display=='none')return;
 (function(){
 var S=document.getElementById('vcn');if(!S)return;
 var U={n:'Richard Hancco',tur:'Domingo 06:00 PM'},KEY='igcon_'+U.n,MS=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
-var T='s',Q='',SEL={},mine=[],opn=true,last=-1;
+var SEL={},mine=[],last=-1;
 try{mine=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
 function sv(){try{localStorage.setItem(KEY,JSON.stringify(mine))}catch(e){}}
 function esc(t){var d=document.createElement('div');d.textContent=t==null?'':String(t);return d.innerHTML}
@@ -5142,44 +5157,41 @@ function toast(t){var e=document.createElement('div');e.className='cn-toast';e.t
 function $c(s){return S.querySelector(s)}
 function skel(){
  S.innerHTML='<div class="cn-wrap"><div class="cn-hi"><h1>Hola, '+esc(U.n)+'</h1><p>Conector: '+esc(U.tur)+'</p></div>'
- +'<div class="cn-tabs"><button data-tab="s">Seleccionar nuevo</button><button data-tab="g">Seguimiento</button><button data-tab="r">Resultados</button></div><div id="cn-p"></div></div>';tab()}
-function tab(){
- [].forEach.call(S.querySelectorAll('.cn-tabs button'),function(b){b.classList.toggle('on',b.dataset.tab==T)});
- var p=$c('#cn-p');
- if(T=='s')p.innerHTML='<button class="cn-dh2" data-act="tg"><span>Nuevos</span><i>▾</i></button>'
-  +'<div class="cn-sr" id="cn-sr"><div class="cn-dp"><div class="cn-ls" id="cn-ls"></div></div></div><button class="cn-go" id="cn-ok" data-act="ok"></button>'
-  +'<div class="cn-st"><b>Los nuevos que recibí</b><span id="cn-n"></span></div><div id="cn-mine"></div>';
- else p.innerHTML='<h2 class="cn-h2">'+(T=='g'?'Seguimiento':'Resultados')+'</h2><div class="cn-em">'+(T=='g'?'Aquí verás a los nuevos que recibiste para darles seguimiento.':'Aquí verás los resultados de tu seguimiento.')+' Próximamente.</div>';
- upd()}
+ +'<button class="cn-go" id="cn-open" data-act="open">Elegir nuevos</button>'
+ +'<div class="cn-st"><b>Los nuevos que recibí</b><span id="cn-n"></span></div><div id="cn-mine"></div></div>'}
 function upd(){
- if(!$c('.cn-tabs'))return skel();
- if(T!='s')return;
- var q=Q.trim().toLowerCase(),
- L=cand().filter(function(r){return !q||String(r.inv).toLowerCase().indexOf(q)>=0}).sort(function(a,b){return (isMine(a)-isMine(b))||(pd(b.f)-pd(a.f))||String(a.inv).localeCompare(String(b.inv))});
- var n=Object.keys(SEL).filter(function(k){return SEL[k]}).length;
- $c('#cn-sr').style.display=opn?'block':'none';$c('.cn-dh2').classList.toggle('shut',!opn);
- $c('#cn-ls').innerHTML=L.map(function(r){var m=isMine(r),k=key(r);return '<button class="cn-it'+(m?' dn':SEL[k]?' on':'')+'" data-k="'+esc(k)+'"'+(m?' disabled':'')+'><div class="bx"></div><span><b>'+esc(r.inv)+'</b><small>'+esc(fl(r.f))+(r.dist?' · '+esc(r.dist):'')+(r.edad?' · '+esc(r.edad)+' años':'')+'</small></span>'+(m?'<em>Recibido</em>':'')+'</button>'}).join('')||'<div class="cn-em">No hay invitados'+(q?' con ese nombre':'')+'.</div>';
- var ok=$c('#cn-ok');ok.style.display=n?'block':'none';ok.textContent='Recibí a '+n+' nuevo'+(n>1?'s':'');
+ if(!$c('#cn-open'))skel();
  $c('#cn-n').textContent=mine.length;
- $c('#cn-mine').innerHTML=!mine.length?'<div class="cn-em">Aún no has seleccionado a nadie. Busca arriba el nombre del nuevo que recibiste y selecciónalo.</div>':mine.slice().reverse().map(function(m){var r=look(m.k),est=r?r.est:'',ld=r&&r.l12&&r.l12!='—'?r.l12:'Sin líder asignado';
+ $c('#cn-mine').innerHTML=!mine.length?'<div class="cn-em">Aún no has seleccionado a nadie. Toca “Elegir nuevos” y selecciona al nuevo que recibiste.</div>':mine.slice().reverse().map(function(m){var r=look(m.k),est=r?r.est:'',ld=r&&r.l12&&r.l12!='—'?r.l12:'Sin líder asignado';
   return '<div class="cn-card"><div class="cn-r1"><b>'+esc(m.inv)+'</b><button class="cn-x" data-rm="'+esc(m.k)+'" aria-label="Quitar">×</button></div><div class="cn-r2">'+esc(fl(m.f))+(m.dist?' · '+esc(m.dist):'')+(m.edad?' · '+esc(m.edad)+' años':'')+'</div><div class="cn-r3"><span>Líder: '+esc(ld)+'</span>'+(est?'<em>'+esc(est)+'</em>':'')+'</div></div>'}).join('')}
+function lst(){
+ var L=cand().sort(function(a,b){return (isMine(a)-isMine(b))||(pd(b.f)-pd(a.f))||String(a.inv).localeCompare(String(b.inv))});
+ var ls=document.getElementById('cn-ls');if(!ls)return;
+ ls.innerHTML=L.map(function(r){var m=isMine(r),k=key(r);return '<button class="cn-it'+(m?' dn':SEL[k]?' on':'')+'" data-k="'+esc(k)+'"'+(m?' disabled':'')+'><div class="bx"></div><span><b>'+esc(r.inv)+'</b><small>'+esc(fl(r.f))+(r.dist?' · '+esc(r.dist):'')+(r.edad?' · '+esc(r.edad)+' años':'')+'</small></span>'+(m?'<em>Recibido</em>':'')+'</button>'}).join('')||'<div class="cn-em">No hay invitados.</div>';
+ var n=Object.keys(SEL).filter(function(k){return SEL[k]}).length,ok=document.getElementById('cn-ok');
+ ok.classList.toggle('off',!n);ok.textContent=n?'Recibí a '+n+' nuevo'+(n>1?'s':''):'Selecciona a quién recibiste'}
+function modal(){
+ SEL={};var m=document.getElementById('cn-m');if(!m){m=document.createElement('div');m.id='cn-m';document.body.appendChild(m)}
+ m.innerHTML='<div class="cn-sh"><div class="cn-top"><button class="cn-bk" data-act="close">‹ Atrás</button><b>Elegir nuevos</b><span></span></div><div class="cn-ls" id="cn-ls"></div><button class="cn-go off" id="cn-ok" data-act="ok"></button></div>';
+ m.classList.add('on');document.body.classList.add('cn-lock');lst()}
+function close(){var m=document.getElementById('cn-m');if(m)m.classList.remove('on');document.body.classList.remove('cn-lock')}
 function confirmBox(html,okTxt,cb){var c=document.createElement('div');c.className='cn-cf';c.innerHTML='<div class="cn-bx"><div class="cn-tx">'+html+'</div><button class="cn-ok">'+okTxt+'</button><button class="cn-no">Atrás</button></div>';document.body.appendChild(c);
  c.querySelector('.cn-no').onclick=function(){c.remove()};c.querySelector('.cn-ok').onclick=function(){c.remove();cb()};c.onclick=function(e){if(e.target==c)c.remove()}}
 document.addEventListener('click',function(e){
- var t=e.target,tb=t.closest&&t.closest('#vcn [data-tab]');if(tb){T=tb.dataset.tab;tab();return}var a=t.closest&&t.closest('#vcn [data-act]');
- if(a){var z=a.dataset.act;
-  if(z=='tg'){opn=!opn;upd()}
-  else if(z=='ok'){var ks=Object.keys(SEL).filter(function(k){return SEL[k]}),rs=ks.map(function(k){return cand().filter(function(x){return key(x)==k})[0]}).filter(Boolean);
+ var t=e.target,M=document.getElementById('cn-m'),a=t.closest&&t.closest('[data-act]');
+ if(a&&(S.contains(a)||M&&M.contains(a))){var z=a.dataset.act;
+  if(z=='open')modal();else if(z=='close')close();
+  else if(z=='ok'){var rs=Object.keys(SEL).filter(function(k){return SEL[k]}).map(function(k){return cand().filter(function(x){return key(x)==k})[0]}).filter(Boolean);
    if(!rs.length)return;
-   confirmBox('¿Recibiste '+(rs.length>1?'a estos '+rs.length+' invitados':'a este invitado')+'?<ul>'+rs.map(function(r){return '<li>'+esc(r.inv)+'<small>'+esc(fl(r.f))+'</small></li>'}).join('')+'</ul>','Aceptar',function(){rs.forEach(function(r){if(!isMine(r))mine.push({k:key(r),inv:r.inv,f:r.f,dist:r.dist,edad:r.edad})});SEL={};sv();toast(rs.length>1?'Agregados':'Agregado');upd()})}
+   confirmBox('¿Recibiste '+(rs.length>1?'a estos '+rs.length+' invitados':'a este invitado')+'?<ul>'+rs.map(function(r){return '<li>'+esc(r.inv)+'<small>'+esc(fl(r.f))+'</small></li>'}).join('')+'</ul>','Aceptar',function(){rs.forEach(function(r){if(!isMine(r))mine.push({k:key(r),inv:r.inv,f:r.f,dist:r.dist,edad:r.edad})});SEL={};sv();close();toast(rs.length>1?'Agregados':'Agregado');upd()})}
   return}
- var it=t.closest&&t.closest('#vcn .cn-it');
- if(it&&!it.disabled){SEL[it.dataset.k]=!SEL[it.dataset.k];upd();return}
+ var it=t.closest&&t.closest('#cn-m .cn-it');
+ if(it&&!it.disabled){SEL[it.dataset.k]=!SEL[it.dataset.k];lst();return}
  var x=t.closest&&t.closest('#vcn [data-rm]');
  if(x){var m0=mine.filter(function(m){return m.k==x.dataset.rm})[0];if(!m0)return;confirmBox('¿Quitar a <b>'+esc(m0.inv)+'</b> de los que recibiste?','Quitar',function(){mine=mine.filter(function(m){return m.k!=m0.k});sv();upd()})}
 });
 skel();upd();
-setInterval(function(){var n=rows().length;if(n!=last){last=n;upd()}},1500);
+setInterval(function(){var n=rows().length;if(n!=last){last=n;upd();if(document.getElementById('cn-m')&&document.getElementById('cn-m').classList.contains('on'))lst()}},1500);
 })();
 
 </script>
