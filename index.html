@@ -3071,7 +3071,21 @@ html #iest#iest .ex .pl.cp0{background:var(--pbd)!important}html #iest#iest .ex 
 html #iest#iest .ex .pl.cp1{background:#fff3bf!important}html #iest#iest .ex .pl.cp1 s{color:#8a5a00!important}
 html #iest#iest .ex .pl.cp2{background:var(--pbu)!important}html #iest#iest .ex .pl.cp2 s{color:var(--pcu)!important}
 .ppb,#ppn{display:none!important}
-</style><style id="skinx">html body #fnav button[data-i="7"] span,html body #fnav button[data-i="8"] span{font-size:10px!important;letter-spacing:-.2px}
+</style><style id="skinx">html body #vsg button.sg-c{display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px;padding:18px 16px!important}
+html body #vsg .sg-c b{flex:1;min-width:0}
+html body #vsg .sg-pb{flex:none;display:flex;align-items:center;gap:8px;width:46%}
+html body #vsg .sg-pb i{flex:1;height:6px;border-radius:99px;background:#dcdee4;overflow:hidden}
+html body #vsg .sg-pb u{display:block;height:100%;border-radius:99px;background:#7c3aed;text-decoration:none;transition:width .3s}
+html body #vsg .sg-pb i.ok u{background:#22c55e}
+html body #vsg .sg-pb em{font-style:normal;font-size:12px;font-weight:800;min-width:34px;text-align:right}
+#cn-m .sg-q{padding:12px}
+#cn-m .sg-r{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+#cn-m .sg-r:last-child{margin-bottom:0}
+#cn-m .sg-l{flex:none;width:78px;font-size:14px;font-weight:800}
+#cn-m .sg-ops{flex:1}
+#cn-m .sg-o{height:46px;font-size:12.5px;padding:0 4px}
+html[data-th=dark] #vsg .sg-pb i{background:#2f3036}
+html body #fnav button[data-i="7"] span,html body #fnav button[data-i="8"] span{font-size:10px!important;letter-spacing:-.2px}
 html body #vsg .sg-c{display:block;width:100%;text-align:left;border:0;background:#f5f6f8;border-radius:18px;padding:14px 16px;margin-bottom:10px;font:inherit;color:#000;cursor:pointer}
 html body #vsg .sg-c b{display:block;font-size:16px;font-weight:800}
 html body #vsg .sg-c small{display:block;font-size:13px;color:#6b6f7b;font-weight:600;margin-top:3px}
@@ -5275,28 +5289,27 @@ function mine(){return ld(KEY)||[]}
 function ans(){return ld(AK)||{}}
 function sa(a){try{localStorage.setItem(AK,JSON.stringify(a))}catch(e){}}
 function fl(f){var m=String(f).split('/');return ('0'+m[0]).slice(-2)+'/'+('0'+m[1]).slice(-2)+'/'+m[2]}
-var LB={si:'Sí',no:'No',ns:'No sabe'};
-function chip(t,v){return '<span class="sg-ch'+(v?' on':'')+'">'+t+': '+(v?LB[v]:'sin responder')+'</span>'}
+var LB={gc:{si:'Desea asistir',no:'No desea',ns:'No sabe'},wa:{si:'Sí',no:'No'}};
+function pct(r){return ((r&&r.gc)?50:0)+((r&&r.wa)?50:0)}
 function render(){
  var m=mine(),a=ans();
  S.innerHTML='<div class="cn-wrap"><div class="cn-hi"><h1>'+esc(U.n)+'</h1><p>Conector: '+esc(U.tur)+'</p></div>'
- +'<div class="cn-st"><b>Los nuevos que recibí</b><span>'+m.length+'</span></div>'
- +(m.length?m.slice().reverse().map(function(x){var r=a[x.k]||{};return '<button class="sg-c" data-k="'+esc(x.k)+'"><b>'+esc(x.inv)+'</b><small>'+esc(fl(x.f))+(x.dist?' · '+esc(x.dist):'')+'</small><div class="sg-cs">'+chip('GC',r.gc)+chip('Bienvenida',r.wa)+'</div></button>'}).join(''):'<div class="cn-em">Aún no has seleccionado a nadie. Ve a “Seleccionar” y elige a los nuevos que recibiste.</div>')+'</div>';
+ +'<div class="cn-st"><b>Los nuevos que recibiste</b><span>'+m.length+'</span></div>'
+ +(m.length?m.slice().reverse().map(function(x){var r=a[x.k]||{};return '<button class="sg-c" data-k="'+esc(x.k)+'"><b>'+esc(x.inv)+'</b><span class="sg-pb"><i class="'+(pct(r)==100?'ok':'')+'"><u style="width:'+pct(r)+'%"></u></i><em>'+pct(r)+'%</em></span></button>'}).join(''):'<div class="cn-em">Aún no has seleccionado a nadie. Ve a “Seleccionar” y elige a los nuevos que recibiste.</div>')+'</div>';
  last=JSON.stringify([m,a])}
-function opts(k,q,vals){var r=ans()[k]||{};return '<div class="sg-ops">'+vals.map(function(v){return '<button class="sg-o'+(r[q]==v?' on':'')+'" data-q="'+q+'" data-v="'+v+'">'+LB[v]+'</button>'}).join('')+'</div>'}
+function opts(k,q,vals){var r=ans()[k]||{};return '<div class="sg-ops">'+vals.map(function(v){return '<button class="sg-o'+(r[q]==v?' on':'')+'" data-q="'+q+'" data-v="'+v+'">'+LB[q][v]+'</button>'}).join('')+'</div>'}
 function sheet(k){
  var x=mine().filter(function(m){return m.k==k})[0];if(!x)return;
  var m=document.getElementById('cn-m');if(!m){m=document.createElement('div');m.id='cn-m';document.body.appendChild(m)}
  m.dataset.k=k;
  m.innerHTML='<div class="cn-sh"><div class="cn-top"><button class="cn-bk" data-act="sg-x">‹ Atrás</button><b>'+esc(x.inv)+'</b><span></span></div>'
- +'<div class="sg-q"><h3>¿El nuevo desea asistir a un GC?</h3><p>Háblale del grupo de conexión y pregúntale si le gustaría participar.</p>'+opts(k,'gc',['si','no','ns'])+'</div>'
- +'<div class="sg-q"><h3>¿El nuevo recibió un mensaje de bienvenida desde tu WhatsApp?</h3><p>Guarda su número y escríbele para que ya te tenga en su WhatsApp.</p>'+opts(k,'wa',['si','no'])+'</div></div>';
+ +'<div class="sg-q"><div class="sg-r"><span class="sg-l">GC</span>'+opts(k,'gc',['si','no','ns'])+'</div><div class="sg-r"><span class="sg-l">WhatsApp</span>'+opts(k,'wa',['si','no'])+'</div></div></div>';
  m.classList.add('on');document.body.classList.add('cn-lock')}
 function shut(){var m=document.getElementById('cn-m');if(m){m.classList.remove('on');delete m.dataset.k}document.body.classList.remove('cn-lock');render()}
 document.addEventListener('click',function(e){
  var t=e.target,c=t.closest&&t.closest('#vsg .sg-c');if(c){sheet(c.dataset.k);return}
  var o=t.closest&&t.closest('#cn-m .sg-o');
- if(o){var m=document.getElementById('cn-m'),k=m.dataset.k,a=ans();a[k]=a[k]||{};a[k][o.dataset.q]=o.dataset.v;sa(a);sheet(k);return}
+ if(o){var m=document.getElementById('cn-m'),k=m.dataset.k,a=ans();a[k]=a[k]||{};a[k][o.dataset.q]=o.dataset.v;sa(a);[].forEach.call(o.parentNode.children,function(b){b.classList.toggle('on',b==o)});return}
  var x=t.closest&&t.closest('#cn-m [data-act="sg-x"]');if(x)shut()
 });
 render();
