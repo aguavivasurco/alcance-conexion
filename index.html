@@ -3071,7 +3071,11 @@ html #iest#iest .ex .pl.cp0{background:var(--pbd)!important}html #iest#iest .ex 
 html #iest#iest .ex .pl.cp1{background:#fff3bf!important}html #iest#iest .ex .pl.cp1 s{color:#8a5a00!important}
 html #iest#iest .ex .pl.cp2{background:var(--pbu)!important}html #iest#iest .ex .pl.cp2 s{color:var(--pcu)!important}
 .ppb,#ppn{display:none!important}
-</style><style id="skinx">#cn-m .sg-sec{margin-top:4px}
+</style><style id="skinx">html body #cn-m .sg-oc{flex:1 1 56%!important;flex-direction:row!important;gap:5px!important}
+html body #cn-m .sg-ql{flex:1 1 44%!important}
+html body #cn-m .sg-oc .sg-o{flex:1 1 0!important;min-width:0;padding:0 2px!important;font-size:13px!important}
+html body #cn-m .sg-oc .sg-o:last-child:nth-child(3){flex:1.5 1 0!important}
+#cn-m .sg-sec{margin-top:4px}
 #cn-m .sg-sh{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:10px 6px;cursor:pointer;font:inherit;color:inherit;text-align:left}
 #cn-m .sg-sh b{font-size:18px;font-weight:800}
 #cn-m .sg-sh i{font-style:normal;font-size:20px;color:#6b6f7b;transition:transform .2s}
@@ -5313,7 +5317,7 @@ function mine(){return ld(KEY)||[]}
 function ans(){return ld(AK)||{}}
 function sa(a){try{localStorage.setItem(AK,JSON.stringify(a))}catch(e){}}
 function fl(f){var m=String(f).split('/');return ('0'+m[0]).slice(-2)+'/'+('0'+m[1]).slice(-2)+'/'+m[2]}
-var LB={gc:{si:'Desea asistir',no:'No desea',ns:'No sabe'},wa:{si:'Sí',no:'No'}};
+var LB={gc:{si:'Sí',no:'No',ns:'No sabe'},wa:{si:'Sí',no:'No'}};
 function pct(r){return ((r&&r.gc)?50:0)+((r&&r.wa)?50:0)}
 function render(){
  var m=mine(),a=ans();
