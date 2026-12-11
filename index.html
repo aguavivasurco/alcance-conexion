@@ -3071,7 +3071,15 @@ html #iest#iest .ex .pl.cp0{background:var(--pbd)!important}html #iest#iest .ex 
 html #iest#iest .ex .pl.cp1{background:#fff3bf!important}html #iest#iest .ex .pl.cp1 s{color:#8a5a00!important}
 html #iest#iest .ex .pl.cp2{background:var(--pbu)!important}html #iest#iest .ex .pl.cp2 s{color:var(--pcu)!important}
 .ppb,#ppn{display:none!important}
-</style><style id="skinx">#cn-m .cn-top{grid-template-columns:96px 1fr 96px}
+</style><style id="skinx">html body #vcn #cn-open{position:fixed;left:20px;right:20px;bottom:66px;width:auto;max-width:520px;margin:0 auto;z-index:60;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+html body #vcn .cn-st{margin:26px 2px 10px!important}
+html body #vcn .cn-wrap{padding-bottom:150px}
+html body #cn-m{background:rgba(0,0,0,.38)}
+html body #cn-m .cn-sh{position:absolute;left:50%;bottom:0;width:100%;max-width:560px;height:84vh;transform:translateX(-50%);background:#fff;border-radius:24px 24px 0 0;padding:0 18px;box-shadow:0 -8px 30px rgba(0,0,0,.2);box-sizing:border-box}
+#cn-m.on .cn-sh{animation:cnUp .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes cnUp{from{transform:translate(-50%,100%)}to{transform:translate(-50%,0)}}
+html[data-th=dark] body #cn-m .cn-sh{background:#0d0d10}
+#cn-m .cn-top{grid-template-columns:96px 1fr 96px}
 html body #cn-m .cn-bk{background:#e3e5ea!important;border-radius:12px;padding:9px 14px!important;font-size:14px!important}
 #cn-m .cn-top b{justify-self:center;background:#111;color:#fff;border-radius:12px;padding:9px 16px;font-size:15px;white-space:nowrap}
 html[data-th=dark] #cn-m .cn-bk{background:#26272c;color:#fff}html[data-th=dark] #cn-m .cn-top b{background:#fff;color:#111}
@@ -5160,9 +5168,9 @@ function look(k){return rows().filter(function(r){return key(r)==k})[0]||null}
 function toast(t){var e=document.createElement('div');e.className='cn-toast';e.textContent=t;document.body.appendChild(e);setTimeout(function(){e.classList.add('out')},1800);setTimeout(function(){e.remove()},2300)}
 function $c(s){return S.querySelector(s)}
 function skel(){
- S.innerHTML='<div class="cn-wrap"><div class="cn-hi"><h1>Hola, '+esc(U.n)+'</h1><p>Conector: '+esc(U.tur)+'</p></div>'
+ S.innerHTML='<div class="cn-wrap"><div class="cn-hi"><h1>'+esc(U.n)+'</h1><p>Conector: '+esc(U.tur)+'</p></div>'
  +'<button class="cn-go" id="cn-open" data-act="open">Seleccionar nuevos</button>'
- +'<div class="cn-st"><b>Los nuevos que recibí</b><span id="cn-n"></span></div><div id="cn-mine"></div></div>'}
+ +'<div class="cn-st"><b>Los nuevos que recibiste</b><span id="cn-n"></span></div><div id="cn-mine"></div></div>'}
 function upd(){
  if(!$c('#cn-open'))skel();
  $c('#cn-n').textContent=mine.length;
