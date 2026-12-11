@@ -3071,7 +3071,25 @@ html #iest#iest .ex .pl.cp0{background:var(--pbd)!important}html #iest#iest .ex 
 html #iest#iest .ex .pl.cp1{background:#fff3bf!important}html #iest#iest .ex .pl.cp1 s{color:#8a5a00!important}
 html #iest#iest .ex .pl.cp2{background:var(--pbu)!important}html #iest#iest .ex .pl.cp2 s{color:var(--pcu)!important}
 .ppb,#ppn{display:none!important}
-</style><style id="skinx">#cn-m .sg-sub{text-align:center;font-size:14px;font-weight:700;color:#6b6f7b;margin:2px 0 8px}
+</style><style id="skinx">#cn-m .sg-sec{margin-top:4px}
+#cn-m .sg-sh{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:10px 6px;cursor:pointer;font:inherit;color:inherit;text-align:left}
+#cn-m .sg-sh b{font-size:18px;font-weight:800}
+#cn-m .sg-sh i{font-style:normal;font-size:20px;color:#6b6f7b;transition:transform .2s}
+#cn-m.sgx .sg-sh i{transform:rotate(-90deg)}
+#cn-m.sgx .sg-bd{display:none}
+#cn-m .sg-pb{flex:1;display:flex;align-items:center;gap:8px}
+#cn-m .sg-pb i{flex:1;height:6px;border-radius:99px;background:#dcdee4;overflow:hidden;transform:none!important;font-size:0}
+#cn-m .sg-pb u{display:block;height:100%;border-radius:99px;background:#7c3aed;text-decoration:none;transition:width .3s}
+#cn-m .sg-pb i.ok u{background:#22c55e}
+#cn-m .sg-pb em{font-style:normal;font-size:12px;font-weight:800;min-width:34px;text-align:right}
+html body #cn-m .sg-q{padding:12px}
+#cn-m .sg-w{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+#cn-m .sg-w:last-child{margin-bottom:0}
+#cn-m .sg-ql{flex:1 1 50%;font-size:14.5px;font-weight:800;line-height:1.3}
+#cn-m .sg-oc{flex:1 1 50%;display:flex;flex-direction:column;gap:6px}
+html body #cn-m .sg-oc .sg-o{flex:none;height:38px;font-size:13px}
+html[data-th=dark] #cn-m .sg-pb i{background:#2f3036}
+#cn-m .sg-sub{text-align:center;font-size:14px;font-weight:700;color:#6b6f7b;margin:2px 0 8px}
 html body #cn-m .sg-q{padding:14px}
 html body #cn-m .sg-r{display:block!important;margin:0 0 18px!important}
 html body #cn-m .sg-r:last-child{margin-bottom:0!important}
@@ -5304,19 +5322,23 @@ function render(){
  +(m.length?m.slice().reverse().map(function(x){var r=a[x.k]||{};return '<button class="sg-c" data-k="'+esc(x.k)+'"><b>'+esc(x.inv)+'</b><span class="sg-pb"><i class="'+(pct(r)==100?'ok':'')+'"><u style="width:'+pct(r)+'%"></u></i><em>'+pct(r)+'%</em></span></button>'}).join(''):'<div class="cn-em">Aún no has seleccionado a nadie. Ve a “Seleccionar” y elige a los nuevos que recibiste.</div>')+'</div>';
  last=JSON.stringify([m,a])}
 function opts(k,q,vals){var r=ans()[k]||{};return '<div class="sg-ops">'+vals.map(function(v){return '<button class="sg-o'+(r[q]==v?' on':'')+'" data-q="'+q+'" data-v="'+v+'">'+LB[q][v]+'</button>'}).join('')+'</div>'}
+function bar(k){var p=pct(ans()[k]);return '<span class="sg-pb"><i class="'+(p==100?'ok':'')+'"><u style="width:'+p+'%"></u></i><em>'+p+'%</em></span>'}
+var SHUT=false;
 function sheet(k){
  var x=mine().filter(function(m){return m.k==k})[0];if(!x)return;
  var m=document.getElementById('cn-m');if(!m){m=document.createElement('div');m.id='cn-m';document.body.appendChild(m)}
  m.dataset.k=k;
  m.innerHTML='<div class="cn-sh"><div class="cn-top"><button class="cn-bk" data-act="sg-x">‹ Atrás</button><b>'+esc(x.inv)+'</b><span></span></div>'
- +'<div class="sg-sub">Domingo '+esc(fl(x.f))+'</div>'
- +'<div class="sg-q"><div class="sg-r"><span class="sg-l">¿Desea asistir a un grupo de conexión?</span>'+opts(k,'gc',['si','no','ns'])+'</div><div class="sg-r"><span class="sg-l">¿Recibió el mensaje de bienvenida por WhatsApp?</span>'+opts(k,'wa',['si','no'])+'</div></div></div>';
- m.classList.add('on');document.body.classList.add('cn-lock')}
+ +'<div class="sg-sec"><button class="sg-sh" data-tg="1"><b>Domingo</b>'+bar(k)+'<i>▾</i></button><div class="sg-bd"><div class="sg-q">'
+ +'<div class="sg-w"><span class="sg-ql">¿Desea asistir a un grupo de conexión?</span>'+opts(k,'gc',['si','no','ns']).replace('sg-ops','sg-oc')+'</div>'
+ +'<div class="sg-w"><span class="sg-ql">¿Recibió el mensaje de bienvenida por WhatsApp?</span>'+opts(k,'wa',['si','no']).replace('sg-ops','sg-oc')+'</div></div></div></div></div>';
+ m.classList.toggle('sgx',SHUT);m.classList.add('on');document.body.classList.add('cn-lock')}
 function shut(){var m=document.getElementById('cn-m');if(m){m.classList.remove('on');delete m.dataset.k}document.body.classList.remove('cn-lock');render()}
 document.addEventListener('click',function(e){
  var t=e.target,c=t.closest&&t.closest('#vsg .sg-c');if(c){sheet(c.dataset.k);return}
  var o=t.closest&&t.closest('#cn-m .sg-o');
- if(o){var m=document.getElementById('cn-m'),k=m.dataset.k,a=ans();a[k]=a[k]||{};a[k][o.dataset.q]=o.dataset.v;sa(a);[].forEach.call(o.parentNode.children,function(b){b.classList.toggle('on',b==o)});return}
+ if(o){var m=document.getElementById('cn-m'),k=m.dataset.k,a=ans();a[k]=a[k]||{};a[k][o.dataset.q]=o.dataset.v;sa(a);[].forEach.call(o.parentNode.children,function(b){b.classList.toggle('on',b==o)});var sh=document.querySelector('#cn-m .sg-sh .sg-pb');if(sh)sh.outerHTML=bar(k).replace('<span class="sg-pb">','<span class="sg-pb">');return}
+ var tg=t.closest&&t.closest('#cn-m [data-tg]');if(tg){SHUT=!SHUT;document.getElementById('cn-m').classList.toggle('sgx',SHUT);return}
  var x=t.closest&&t.closest('#cn-m [data-act="sg-x"]');if(x)shut()
 });
 render();
