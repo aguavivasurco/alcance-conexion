@@ -3728,6 +3728,13 @@ main:has(#vin.on[data-v="10"]){padding-bottom:0!important;min-height:0!important
 #ialc .atp{display:inline-block;min-width:30px;padding:3px 8px;border-radius:8px;background:var(--rs);color:var(--rst);font-size:11.5px;font-weight:700}
 #ialc .ate{text-align:center;color:var(--r2);padding:30px 10px!important;font-weight:500!important}
 
+/* tabla D: sin líneas, tipo en gris, líder en negrita */
+#ialc .atw{padding:4px 8px}
+#ialc .atb th{font-weight:400;font-size:11px;padding:8px 8px 6px;border-bottom:0}
+#ialc .atb td{padding:10px 8px;font-weight:400;border-bottom:0}
+#ialc .atb td.atk{color:var(--r2)}
+#ialc .atb td.atl{font-weight:700}
+
 /* copia de Ver por (Avance) */
 /* copia del filtro de Conectados para Tendencia */
 #rsb .ixf{display:flex;gap:6px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
@@ -5991,7 +5998,7 @@ function byUI(){function chip(a,v,on,t){return '<button '+a+'="'+esc2(v)+'" clas
 function alcUI(){var sel=S.sel,pr=PR(S),rows=[];F.forEach(function(f){if(pr(f)&&fs(f.r,sel=='t'?'r':sel))rows.push(f)});
  rows.sort(function(a,b){return a.dk!=b.dk?b.dk-a.dk:String(a.r.inv).localeCompare(String(b.r.inv))});
  var multi=S.mode!='d',h='<div class="atw"><table class="atb"><thead><tr><th>Invitado</th><th>Tipo</th><th>Líder</th></tr></thead><tbody>';
- rows.forEach(function(f){var r=f.r,d=String(f.dk),tp=r.tp||'—';h+='<tr><td>'+esc2(r.inv||'—')+(multi?'<small>'+d.slice(6)+'/'+d.slice(4,6)+'/'+d.slice(0,4)+'</small>':'')+'</td><td>'+(r.tp?'<span class="atp">'+esc2(r.tp)+'</span>':'<span style="color:var(--r2)">—</span>')+'</td><td>'+esc2(r.l12&&r.l12!='—'?r.l12:(r.lid||'—'))+'</td></tr>'});
+ rows.forEach(function(f){var r=f.r,d=String(f.dk),tp=r.tp||'—';h+='<tr><td>'+esc2(r.inv||'—')+(multi?'<small>'+d.slice(6)+'/'+d.slice(4,6)+'/'+d.slice(0,4)+'</small>':'')+'</td><td class="atk">'+esc2(r.tp||'—')+'</td><td class="atl">'+esc2(r.l12&&r.l12!='—'?r.l12:(r.lid||'—'))+'</td></tr>'});
  if(!rows.length)h+='<tr><td colspan="3" class="ate">Sin invitados para esta selección.</td></tr>';
  return '<div class="atc">'+rows.length+' invitado'+(rows.length==1?'':'s')+'</div>'+h+'</tbody></table></div>'}
 function update(){var v=document.getElementById('ires');if(!v||!F.length&&!MAX)return;
@@ -6012,7 +6019,7 @@ var adn=document.getElementById('adyn');if(adn&&document.getElementById('vin').g
  var gx=document.querySelector('#ires .rgx'),sv=gx&&gx.querySelector(':scope>svg'),nv=document.getElementById('fnav');
  if(gx&&sv&&gx.offsetParent){var top=gx.getBoundingClientRect().top+window.scrollY,nh=nv?nv.offsetHeight:60,avail=window.innerHeight-nh-top-14,rest=gx.offsetHeight-sv.getBoundingClientRect().height,sh=avail-rest,pw=sv.getBoundingClientRect().width||320,hh=Math.max(120,Math.min(430,Math.round(sh*340/pw)));
   if(Math.abs(hh-(X.h||200))>2){X.h=hh;sv.outerHTML=chart(ds,X)}}
- var aw=document.querySelector('#ialc .atw');if(aw&&aw.offsetParent){var tp=aw.getBoundingClientRect().top;aw.style.height=Math.max(120,window.innerHeight-(nv?nv.offsetHeight:60)-tp-14)+'px'}}
+ var aw=document.querySelector('#ialc .atw');if(aw&&aw.offsetParent){var tp=aw.getBoundingClientRect().top;aw.style.maxHeight=Math.max(120,window.innerHeight-(nv?nv.offsetHeight:60)-tp-14)+'px'}}
 function build(){var v=document.getElementById('ires');if(!v||built)return;built=true;
 v.innerHTML='<div id="rsl" class="rsl"></div><div id="rdyn"></div>';
  var av=document.getElementById('ialc');if(av){av.innerHTML='<div id="asl" class="rsl"></div><div id="adyn"></div>';av.addEventListener('click',function(e){clk(e)})}
