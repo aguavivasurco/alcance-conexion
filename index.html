@@ -3735,6 +3735,15 @@ main:has(#vin.on[data-v="10"]){padding-bottom:0!important;min-height:0!important
 #ialc .atb td.atk{color:var(--r2)}
 #ialc .atb td.atl{font-weight:700}
 
+/* encabezado fuera de la tarjeta */
+#ialc .atb,#ialc .ath{table-layout:fixed;width:100%;border-collapse:collapse}
+#ialc .atb thead{display:none}
+#ialc .ath th{text-align:left;font-size:13px;font-weight:600;color:var(--r2);padding:2px 16px 8px}
+#ialc .ath th:nth-child(2),#ialc .atb td:nth-child(2){text-align:center;width:auto}
+#ialc .ath th:nth-child(2){padding-left:0;padding-right:0}
+#ialc .ath,#ialc .ath tr,#ialc .ath th{background:none!important;color:var(--r2)!important;border:0!important;box-shadow:none!important;text-transform:none!important;letter-spacing:0!important;position:static!important}
+#ialc .ath th:nth-child(3){padding-left:6px!important}
+
 /* copia de Ver por (Avance) */
 /* copia del filtro de Conectados para Tendencia */
 #rsb .ixf{display:flex;gap:6px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
@@ -5997,7 +6006,7 @@ function byUI(){function chip(a,v,on,t){return '<button '+a+'="'+esc2(v)+'" clas
  h+='<div class="ixa"><button class="ixh" data-nav="1"><span>Ver uno por uno</span><i class="ixsw'+(TB.nav?' on':'')+'"></i></button></div><div class="ixft"><button class="ixlp" data-lp="1">Limpiar</button><button class="ixap" data-ap="1">Aplicar</button></div></div>';return h}
 function alcUI(){var sel=S.sel,pr=PR(S),rows=[];F.forEach(function(f){if(pr(f)&&fs(f.r,sel=='t'?'r':sel))rows.push(f)});
  rows.sort(function(a,b){return a.dk!=b.dk?b.dk-a.dk:String(a.r.inv).localeCompare(String(b.r.inv))});
- var multi=S.mode!='d',h='<div class="atw"><table class="atb"><thead><tr><th>Invitado</th><th>Tipo</th><th>Líder</th></tr></thead><tbody>';
+ var multi=S.mode!='d',h='<table class="ath"><colgroup><col style="width:42%"><col style="width:18%"><col style="width:40%"></colgroup><tr><th>Invitado</th><th>Tipo</th><th>Líder</th></tr></table><div class="atw"><table class="atb"><colgroup><col style="width:42%"><col style="width:18%"><col style="width:40%"></colgroup><tbody>';
  rows.forEach(function(f){var r=f.r,d=String(f.dk),tp=r.tp||'—';h+='<tr><td>'+esc2(r.inv||'—')+(multi?'<small>'+d.slice(6)+'/'+d.slice(4,6)+'/'+d.slice(0,4)+'</small>':'')+'</td><td class="atk">'+esc2(r.tp||'—')+'</td><td class="atl">'+esc2(r.l12&&r.l12!='—'?r.l12:(r.lid||'—'))+'</td></tr>'});
  if(!rows.length)h+='<tr><td colspan="3" class="ate">Sin invitados para esta selección.</td></tr>';
  return '<div class="atc">'+rows.length+' invitado'+(rows.length==1?'':'s')+'</div>'+h+'</tbody></table></div>'}
