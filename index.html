@@ -3816,24 +3816,38 @@ html[data-th=dark] #ihom .hmc,html[data-th=dark] #ihom .hn{background:#26272c}
 html[data-th=dark] #ihom .hlr:first-of-type .hn{background:#fff;color:#000}
 #ihom .hvx{position:static!important;display:inline-block!important;width:auto!important}
 /* ===== Home estilo Copilot: fondo morado degradado + tarjetas sobrepuestas ===== */
-html:has(#vin.on[data-v="11"]),body:has(#vin.on[data-v="11"]){background:#f3f4f6!important}
-body:has(#vin.on[data-v="11"]){background:linear-gradient(180deg,#3b0f8c 0px,#5b21b6 120px,#7c3aed 230px,#b9a2f5 330px,#f3f4f6 430px,#f3f4f6 100%) no-repeat,#f3f4f6!important;background-attachment:scroll!important}
-body:has(#vin.on[data-v="11"]) main,body:has(#vin.on[data-v="11"]) #vin,body:has(#vin.on[data-v="11"]) #hd,body:has(#vin.on[data-v="11"]) #hd .hr{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
-body:has(#vin.on[data-v="11"]) #hd img{filter:brightness(0) invert(1)}
-body:has(#vin.on[data-v="11"]) #hd,body:has(#vin.on[data-v="11"]) #hd *{color:#fff!important;stroke:#fff!important}
-body:has(#vin.on[data-v="11"]) #hd span,body:has(#vin.on[data-v="11"]) #hd i,body:has(#vin.on[data-v="11"]) #hd b{background-color:#fff}
-body:has(#vin.on[data-v="11"]) #ichips{background:transparent!important;gap:6px!important;padding:2px!important}
-body:has(#vin.on[data-v="11"]) #ichips button{background:transparent!important;color:rgba(255,255,255,.62)!important;border-radius:999px!important;border:1.5px solid transparent!important;font-weight:500!important}
-body:has(#vin.on[data-v="11"]) #ichips button.on{background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:rgba(255,255,255,.85)!important;font-weight:600!important}
+html:has(#vin.on),body:has(#vin.on){background:#f3f4f6!important}
+body:has(#vin.on){background:linear-gradient(180deg,#3b0f8c 0px,#5b21b6 120px,#7c3aed 230px,#b9a2f5 330px,#f3f4f6 430px,#f3f4f6 100%) no-repeat,#f3f4f6!important;background-attachment:scroll!important}
+body:has(#vin.on) main,body:has(#vin.on) #vin,body:has(#vin.on) #hd,body:has(#vin.on) #hd .hr{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+body:has(#vin.on) #hd img{filter:brightness(0) invert(1)}
+body:has(#vin.on) #hd,body:has(#vin.on) #hd *{color:#fff!important;stroke:#fff!important}
+body:has(#vin.on) #hd span,body:has(#vin.on) #hd i,body:has(#vin.on) #hd b{background-color:#fff}
+body:has(#vin.on) #ichips{background:transparent!important;gap:6px!important;padding:2px!important}
+body:has(#vin.on) #ichips button{background:transparent!important;color:rgba(255,255,255,.62)!important;border-radius:999px!important;border:1.5px solid transparent!important;font-weight:500!important}
+body:has(#vin.on) #ichips button.on{background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:rgba(255,255,255,.85)!important;font-weight:600!important}
 #ihom .hcd{background:#fff;border-radius:20px;box-shadow:0 6px 20px rgba(40,20,90,.10),0 1px 3px rgba(0,0,0,.05)}
 #ihom .hc1{margin-top:8px}
 #ihom .hmc{background:#f5f6f8;box-shadow:none}
 #ihom .hn{background:#f1f2f4}
 #ihom .hhd b{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6b6f7b}
 #ihom .hhd span{font-size:11.5px}
-html[data-th=dark] body:has(#vin.on[data-v="11"]){background:linear-gradient(180deg,#1e0a4a 0px,#3b1a8a 160px,#4c1d95 250px,#121316 420px) no-repeat,#121316!important}
+html[data-th=dark] body:has(#vin.on){background:linear-gradient(180deg,#1e0a4a 0px,#3b1a8a 160px,#4c1d95 250px,#121316 420px) no-repeat,#121316!important}
 html[data-th=dark] #ihom .hcd{background:#1c1d21;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 html[data-th=dark] #ihom .hmc{background:#26272c}
+
+/* pestaña activa con efecto vidrio (borde degradado) */
+body:has(#vin.on) #ichips button.on{position:relative;color:#fff!important;border:1.5px solid transparent!important;
+ background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.06)) padding-box,linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.18) 60%,rgba(255,255,255,.45)) border-box!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -6px 12px rgba(124,58,237,.25),0 4px 14px rgba(20,0,60,.35)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-shadow:0 1px 2px rgba(0,0,0,.2)}
+html[data-th=dark] body:has(#vin.on) #ichips,html[data-th=dark] body:has(#vin.on) #ichips button:not(.on){background:transparent!important}
+html[data-th=dark] body:has(#vin.on) #ichips button.on{color:#fff!important}
+/* textos sobre el morado en blanco; contenedores sueltos con fondo blanco */
+body:has(#vin.on) #iefx .ixtt,body:has(#vin.on) #iefx .ixtt *,body:has(#vin.on) #iest .ex,body:has(#vin.on) #ialc .atc,body:has(#vin.on) #ialc .ath th{color:#fff!important}
+body:has(#vin.on) #iefx .ixtt span{color:rgba(255,255,255,.75)!important}
+body:has(#vin.on) #iefx .ixrow svg,body:has(#vin.on) #iefx .ixrow button{color:#fff!important;stroke:#fff!important}
+body:has(#vin.on) #ilid .zw{background:#fff;border-radius:20px;padding:8px;box-shadow:0 6px 20px rgba(40,20,90,.10)}
+html[data-th=dark] body:has(#vin.on) #ilid .zw{background:#1c1d21}
+body:has(#vin.on) #ilid .zw{padding:6px 0!important;overflow:hidden}
 
 /* copia de Ver por (Avance) */
 /* copia del filtro de Conectados para Tendencia */
