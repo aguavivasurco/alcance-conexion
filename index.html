@@ -3959,6 +3959,14 @@ html[data-th=dark] #rsb .byf .byc button.on{background:#fff!important;color:#000
 html[data-th=dark] #rsb .byf .ixl button{color:#fff!important}
 html[data-th=dark] #rsb .byf .ixl button.on{background:#26272c!important}
 html[data-th=dark] #rsb .byf .fq{color:#fff!important;border-bottom-color:#2e3037!important}
+#thsw{display:none!important}
+/* Líder como botón con lista desplegable */
+#rsb .byf .byc .lch{display:inline-flex!important;align-items:center;gap:7px}
+#rsb .byf .byc .lch i{width:6px;height:6px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
+#rsb .byf .byc .lch.op i{transform:rotate(-135deg) translate(-2px,-2px)}
+#rsb .byf .ixl{max-height:200px;margin:-6px 0 10px!important}
+/* píldora de la barra: esquinas como el filtro */
+#vnav .vb.on{border-radius:10px!important}
 
 /* copia de Ver por (Avance) */
 /* copia del filtro de Conectados para Tendencia */
@@ -6220,7 +6228,8 @@ function byUI(){function chip(a,v,on,t){return '<button '+a+'="'+esc2(v)+'" clas
  function sec(k,t,body){var o=TB.s==k;return '<div class="ixa"><button class="ixh" data-s="'+k+'"><span>'+t+'</span><i class="'+(o?'ixu':'')+'"></i></button>'+(o?body:'')+'</div>'}
  var h='<div class="ixp byf"><div class="ixbk"><button data-bk="1">‹ Atrás</button></div><div class="byc">';
  h+=[['r','Red'],['c18','Hombres'],['c28','Mujeres'],['t','Todos los turnos']].concat(TU.map(function(t){return [t,t]})).map(function(x){return chip('data-r',x[0],TB.sel==x[0],x[1])}).join('');
- h+='</div><div class="byl">Líder</div><input class="fq" type="text" placeholder="Escribe un nombre" value="'+esc2(LQ)+'" autocomplete="off"><div class="ixl">'+leaderList()+'</div>';
+ var isL=String(TB.sel).indexOf('L:')==0;
+ h+='<button data-lo="1" class="lch'+(isL?' on':'')+(TB.lo?' op':'')+'">'+(isL?esc2(TB.sel.slice(2)):'Líder')+'<i></i></button></div>'+(TB.lo?'<div class="ixl">'+leaderList()+'</div>':'');
  h+='<div class="ixa"><button class="ixh" data-nav="1"><span>Ver uno por uno</span><i class="ixsw'+(TB.nav?' on':'')+'"></i></button></div><div class="ixft"><button class="ixlp" data-lp="1">Limpiar</button><button class="ixap" data-ap="1">Aplicar</button></div></div>';return h}
 function alcUI(){var sel=S.sel,pr=PR(S),rows=[];F.forEach(function(f){if(pr(f)&&fs(f.r,sel=='t'?'r':sel))rows.push(f)});
  rows.sort(function(a,b){return a.dk!=b.dk?b.dk-a.dk:String(a.r.inv).localeCompare(String(b.r.inv))});
@@ -6304,7 +6313,7 @@ v.innerHTML='<div id="rsl" class="rsl"></div><div id="rdyn"></div>';
  var w=document.createElement('div');w.id='rsw';document.body.appendChild(w);var wb=document.createElement('div');wb.id='rsb';document.body.appendChild(wb);
  wb.addEventListener('input',function(e){if(e.target.classList.contains('fq')){LQ=e.target.value;wb.querySelector('.ixl').innerHTML=leaderList()}});
  wb.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var q=b.dataset;
-  if(q.bk){W=FF?'f':false}else if(q.s){TB.s=TB.s==q.s?'':q.s}else if(q.r){TB.sel=q.r}else if(q.t){TB.sel=q.t}else if(q.l){TB.sel='L:'+q.l}else if(q.nav){TB.nav=!TB.nav}
+  if(q.bk){W=FF?'f':false}else if(q.s){TB.s=TB.s==q.s?'':q.s}else if(q.r){TB.sel=q.r;TB.lo=false}else if(q.t){TB.sel=q.t}else if(q.lo){TB.lo=!TB.lo;LQ=''}else if(q.l){TB.sel='L:'+q.l;TB.lo=false}else if(q.nav){TB.nav=!TB.nav}
   else if(q.lp){TB={sel:'r',nav:false,s:'r'};LQ=''}else if(q.ap){S.sel=TB.sel;NV=TB.nav;W=false}else return;update()});
  document.addEventListener('click',function(e){if(W&&!e.target.closest('#rsb')){e.stopPropagation();e.preventDefault();W=false;update()}},true);
  function clk(e){var t=e.target.closest('[data-fl],[data-fm],[data-al],[data-bw],[data-nv],[data-dv],[data-dnv],[data-bs],[data-bo],[data-bn],[data-b],[data-dn],[data-du],[data-mn],[data-sec],[data-ln],[data-or],[data-od],[data-w],[data-md],[data-cm],[data-k],[data-mm],[data-yy],[data-ag],[data-x],[data-bkb]'),q;
@@ -6382,7 +6391,7 @@ try{new MutationObserver(fix).observe(m,{attributes:true,attributeFilter:['conte
 fix();setTimeout(fix,500);setTimeout(fix,2000)})();
 
 /* interruptor claro / oscuro junto a las rayitas */
-(function(){function init(){var ib=document.querySelector('#hd .ib'),hb=document.getElementById('hb');if(!ib||!hb||!window.__th)return setTimeout(init,300);
+(function(){function init(){return;var ib=document.querySelector('#hd .ib'),hb=document.getElementById('hb');if(!ib||!hb||!window.__th)return setTimeout(init,300);
  if(document.getElementById('thsw'))return;var w=document.createElement('div');w.id='thsw';w.setAttribute('role','group');w.setAttribute('aria-label','Tema');
  w.innerHTML='<button type="button" data-t="l" aria-label="Tema claro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></svg></button><button type="button" data-t="d" aria-label="Tema oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>';
  ib.insertBefore(w,hb);
