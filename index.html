@@ -6250,17 +6250,17 @@ function homUI(){
  return h}
 function ttl(s){if(s.mode=='d'){var d=dOf(s.dk);return d.getDate()+' de '+MES[d.getMonth()].toLowerCase()}if(s.mode=='m')return MES[s.m];return s.ag=='anio'?'Todos los años':String(s.y)}
 function sub(s){var y=s.mode=='d'?dOf(s.dk).getFullYear():s.mode=='m'?s.y:'';var w=s.sel=='r'?'Toda la red':s.sel=='t'?'Por turno':OL(s.sel);return (y?'<span class="fy">'+y+'</span><span class="fd">·</span>':'')+'<b class="fr">'+esc2(w)+'</b>'}
-var LBLD={r:'Toda la red',c18:'C18',c28:'C28',t:'Por turno','8AM':'Domingo 8:00 AM','10AM':'Domingo 10:00 AM','12PM':'Domingo 12:00 PM','6PM':'Domingo 6:00 PM'};
-window.__LBLD=LBLD;window.__LBL=(function(){try{return JSON.parse(localStorage.getItem('ftlbl')||'{}')}catch(e){return {}}})();
-function vtl(s){var L=window.__LBL||{};if(L[s])return L[s];if(LBLD[s]&&s!='c18'&&s!='c28')return LBLD[s];return OL(s)}
+var LBLD={r:'Red García Montoya',c18:'Hombres',c28:'Mujeres',t:'Red García Montoya','8AM':'Servicio 8AM','10AM':'Servicio 10AM','12PM':'Servicio 12PM','6PM':'Servicio 6PM'};
+window.__LBLD=LBLD;window.__LBL={};try{localStorage.removeItem('ftlbl');localStorage.removeItem('ftune2');localStorage.removeItem('ftune')}catch(e){}
+function vtl(s){var L=window.__LBL||{};if(L[s])return L[s];if(LBLD[s])return LBLD[s];return OL(s)}
 function dsub(s){var y=s.mode=='d'?dOf(s.dk).getFullYear():s.mode=='m'?s.y:'';var t=ttl(s);return '<b class="fr">'+t.charAt(0).toUpperCase()+t.slice(1)+'</b>'+(y?'<span class="fd">·</span><span class="fy">'+y+'</span>':'')}
 function vsub(s){var y=s.mode=='d'?dOf(s.dk).getFullYear():s.mode=='m'?s.y:'';return (y?'<span class="fy">'+y+'</span><span class="fd">·</span>':'')+'<b class="fr">'+esc2(vtl(s.sel))+'</b>'}
 function fitT(){var L=window.__LBL||{},AM={'Toda la red':'r','Red':'r','C18':'c18','C28':'c28','8AM':'8AM','10AM':'10AM','12PM':'12PM','6PM':'6PM'};
- document.querySelectorAll('#icmp .ft2 .fr').forEach(function(sp){var o=sp.dataset.o||sp.textContent;sp.dataset.o=o;var k=AM[o];sp.textContent=(k&&L[k])?L[k]:(k&&LBLD[k]&&k!='c18'&&k!='c28'?LBLD[k]:o)});
+ document.querySelectorAll('#icmp .ft2 .fr').forEach(function(sp){var o=sp.dataset.o||sp.textContent;sp.dataset.o=o;var k=AM[o];sp.textContent=(k&&L[k])?L[k]:(k&&LBLD[k]?LBLD[k]:o)});
  if(window.__TRY)document.querySelectorAll('.ft1 span').forEach(function(sp){sp.textContent=window.__TRY});
  document.querySelectorAll('.ft1').forEach(function(e){e.style.removeProperty('font-size');var sp=e.querySelector('span');if(!sp)return;var fs=parseFloat(getComputedStyle(e).fontSize),min=fs*.55,n=0;while(e.scrollWidth>e.clientWidth+1&&fs>min&&n<40){fs-=1;e.style.setProperty('font-size',fs+'px','important');n++}})}
 window.__fitT=fitT;
-function fUI(){return '<div class="ixp rsd fmn"><div class="ixbk"><button data-bkb="1">‹ Atrás</button></div><button class="frw" data-bw="1"><span>Ver por</span><b>'+esc2(OL(S.sel))+'</b></button><button class="frw" data-w="1"><span>Fecha</span><b>'+dshort(S)+'</b></button></div>'}
+function fUI(){return '<div class="ixp rsd fmn"><div class="ixbk"><button data-bkb="1">‹ Atrás</button></div><button class="frw" data-bw="1"><span>Ver por</span><b>'+esc2(vtl(S.sel))+'</b></button><button class="frw" data-w="1"><span>Fecha</span><b>'+dshort(S)+'</b></button></div>'}
 function update(){var v=document.getElementById('ires');if(!v||!F.length&&!MAX)return;
  var sel=S.sel,pr=PR(S),t=agg(pr,sel=='t'?'r':sel),pf=PV(S),pv=pf?agg(pf,sel=='t'?'r':sel):null,d=buckets(S),ef=t.g?Math.round(t.c/t.g*100):0,pe=pv&&pv.g?Math.round(pv.c/pv.g*100):null;
  var rowH='<div class="ftt"><div class="ftx"><div class="ft1">'+(DNV?'<button class="fa" data-dv="-1" aria-label="Anterior">‹</button>':'')+'<span>'+ttl(S)+'</span>'+(DNV?'<button class="fa" data-dv="1" aria-label="Siguiente">›</button>':'')+'</div><div class="ft2">'+(NV?'<button class="fa" data-nv="-1" aria-label="Anterior">‹</button>':'')+vsub(S)+(NV?'<button class="fa" data-nv="1" aria-label="Siguiente">›</button>':'')+'</div></div>'+'<button type="button" class="ffb" data-fm="1" aria-label="Filtros"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div>';
@@ -6376,8 +6376,8 @@ fix();setTimeout(fix,500);setTimeout(fix,2000)})();
 
 /* ===== Panel temporal para ajustar el título en el celular ===== */
 (function(){
-var DEF={t1f:'Plus Jakarta Sans',t1s:34,t1w:800,t1l:-3.5,ys:15,yw:500,yc:40,ds:15,dg:5,dc:40,rs:15,rw:600,sf:'Plus Jakarta Sans',sm:7,fb:46,fi:20};
-var V;try{V=Object.assign({},DEF,JSON.parse(localStorage.getItem('ftune2')||'{}'))}catch(e){V=Object.assign({},DEF)}
+var DEF={t1f:'Plus Jakarta Sans',t1s:27,t1w:700,t1l:-3.5,ys:14,yw:500,yc:60,ds:15,dg:5,dc:40,rs:15,rw:600,sf:'Manrope',sm:0,fb:30,fi:18};
+var V;V=Object.assign({},DEF);
 var FONTS=['Plus Jakarta Sans','Manrope','Inter','Montserrat','Poppins','Outfit','Sora','Figtree','DM Sans'];
 (function(){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=Sora:wght@400;500;600;700;800&family=Figtree:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800;900&display=swap';document.head.appendChild(l)})();
 var G={f:['Fecha',[['t1f','Letra','sel'],['t1s','Tamaño',20,46,1,'px'],['t1w','Peso',400,900,100,''],['t1l','Espaciado',-6,2,.5,'%']]],
@@ -6413,7 +6413,7 @@ P.addEventListener('click',function(e){var t=e.target.closest('[data-t]');if(t){
   var m=P.querySelector('.msg');function ok(){m.textContent='Copiado. Pégamelo en el chat.'}
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(ok,function(){m.textContent=s});else m.textContent=s}});
 B.addEventListener('click',function(){open=!open;draw()});
-function init(){if(!document.body)return setTimeout(init,200);document.body.appendChild(P);document.body.appendChild(B);css();draw()}
+function init(){if(!document.body)return setTimeout(init,200);css()}
 init()})();
 
 /* Avance: aplicar textos personalizados y ajuste al redibujar */
