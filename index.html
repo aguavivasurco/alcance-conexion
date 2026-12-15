@@ -3815,39 +3815,23 @@ html[data-th=dark] body #fnav button:not(.on) span,html[data-th=dark] body #fnav
 html[data-th=dark] #ihom .hmc,html[data-th=dark] #ihom .hn{background:#26272c}
 html[data-th=dark] #ihom .hlr:first-of-type .hn{background:#fff;color:#000}
 #ihom .hvx{position:static!important;display:inline-block!important;width:auto!important}
-/* ===== Home estilo Copilot: fondo morado degradado + tarjetas sobrepuestas ===== */
-html:has(#vin.on),body:has(#vin.on){background:#f3f4f6!important}
-body:has(#vin.on){background:linear-gradient(180deg,#3b0f8c 0px,#5b21b6 120px,#7c3aed 230px,#b9a2f5 330px,#f3f4f6 430px,#f3f4f6 100%) no-repeat,#f3f4f6!important;background-attachment:scroll!important}
-body:has(#vin.on) main,body:has(#vin.on) #vin,body:has(#vin.on) #hd,body:has(#vin.on) #hd .hr{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
-body:has(#vin.on) #hd img{filter:brightness(0) invert(1)}
-body:has(#vin.on) #hd,body:has(#vin.on) #hd *{color:#fff!important;stroke:#fff!important}
-body:has(#vin.on) #hd span,body:has(#vin.on) #hd i,body:has(#vin.on) #hd b{background-color:#fff}
-body:has(#vin.on) #ichips{background:transparent!important;gap:6px!important;padding:2px!important}
-body:has(#vin.on) #ichips button{background:transparent!important;color:rgba(255,255,255,.62)!important;border-radius:999px!important;border:1.5px solid transparent!important;font-weight:500!important}
-body:has(#vin.on) #ichips button.on{background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:rgba(255,255,255,.85)!important;font-weight:600!important}
-#ihom .hcd{background:#fff;border-radius:20px;box-shadow:0 6px 20px rgba(40,20,90,.10),0 1px 3px rgba(0,0,0,.05)}
-#ihom .hc1{margin-top:8px}
-#ihom .hmc{background:#f5f6f8;box-shadow:none}
-#ihom .hn{background:#f1f2f4}
-#ihom .hhd b{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6b6f7b}
-#ihom .hhd span{font-size:11.5px}
-html[data-th=dark] body:has(#vin.on){background:linear-gradient(180deg,#1e0a4a 0px,#3b1a8a 160px,#4c1d95 250px,#121316 420px) no-repeat,#121316!important}
-html[data-th=dark] #ihom .hcd{background:#1c1d21;box-shadow:0 6px 20px rgba(0,0,0,.4)}
-html[data-th=dark] #ihom .hmc{background:#26272c}
-
-/* pestaña activa con efecto vidrio (borde degradado) */
-body:has(#vin.on) #ichips button.on{position:relative;color:#fff!important;border:1.5px solid transparent!important;
- background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.06)) padding-box,linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.18) 60%,rgba(255,255,255,.45)) border-box!important;
- box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -6px 12px rgba(124,58,237,.25),0 4px 14px rgba(20,0,60,.35)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-shadow:0 1px 2px rgba(0,0,0,.2)}
-html[data-th=dark] body:has(#vin.on) #ichips,html[data-th=dark] body:has(#vin.on) #ichips button:not(.on){background:transparent!important}
-html[data-th=dark] body:has(#vin.on) #ichips button.on{color:#fff!important}
-/* textos sobre el morado en blanco; contenedores sueltos con fondo blanco */
-body:has(#vin.on) #iefx .ixtt,body:has(#vin.on) #iefx .ixtt *,body:has(#vin.on) #iest .ex,body:has(#vin.on) #ialc .atc,body:has(#vin.on) #ialc .ath th{color:#fff!important}
-body:has(#vin.on) #iefx .ixtt span{color:rgba(255,255,255,.75)!important}
-body:has(#vin.on) #iefx .ixrow svg,body:has(#vin.on) #iefx .ixrow button{color:#fff!important;stroke:#fff!important}
-body:has(#vin.on) #ilid .zw{background:#fff;border-radius:20px;padding:8px;box-shadow:0 6px 20px rgba(40,20,90,.10)}
-html[data-th=dark] body:has(#vin.on) #ilid .zw{background:#1c1d21}
-body:has(#vin.on) #ilid .zw{padding:6px 0!important;overflow:hidden}
+/* Home igual que las demás vistas: tarjetas grises sin sombra */
+#ihom .hcd{background:var(--rb);border-radius:14px;box-shadow:none}
+#ihom .hmc{background:#fff}
+/* ===== barra inferior nueva ===== */
+body.hasvn #fnav{opacity:0!important;pointer-events:none!important}
+body.hasvn #ichips{display:none!important}
+#vnav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;gap:2px;height:calc(58px + env(safe-area-inset-bottom,0px));padding:0 12px env(safe-area-inset-bottom,0px);background:#fff;border-top:1px solid #e3e5e9;overflow-x:auto;scrollbar-width:none;box-sizing:border-box}
+#vnav::-webkit-scrollbar{display:none}
+#vnav .vb{flex:none;display:flex;align-items:center;justify-content:center;gap:7px;height:40px;min-width:42px;padding:0 9px;border:0!important;border-radius:999px;background:transparent!important;color:#9a9ca5;box-shadow:none!important;cursor:pointer;font:500 13px var(--ff,'Plus Jakarta Sans',sans-serif);-webkit-tap-highlight-color:transparent}
+#vnav .vb svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7}
+#vnav .vb span{display:none;white-space:nowrap}
+#vnav .vb.on{background:#111!important;color:#fff;padding:0 15px 0 13px;margin-right:6px}
+#vnav .vb.on span{display:inline}
+html[data-th=dark] #vnav{background:#121316;border-top-color:#2a2b30}
+html[data-th=dark] #vnav .vb{color:#7d808a}
+html[data-th=dark] #vnav .vb.on{background:#fff!important;color:#000}
+html body.hasvn #ichips,html body.hasvn:has(#vin.on) #ichips{display:none!important}
 
 /* copia de Ver por (Avance) */
 /* copia del filtro de Conectados para Tendencia */
@@ -6218,6 +6202,29 @@ window.addEventListener('resize',function(){var v=document.getElementById('ires'
 window.RSrender=function(){prepF();if(!MAX){var v=document.getElementById('ires');if(v&&!built)v.innerHTML='';return}
  if(!S.y){S=defS('r')}else{var d=dOf(MAX);if(S.mode=='d'&&S.dk>MAX)S.dk=MAX}
  build();update()}
+})();
+
+/* ===== Barra inferior nueva: vistas + secciones, la activa a la izquierda ===== */
+(function(){
+var IC={'11':'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>','4':'<path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/>','9':'<path d="M5 20V10M12 20V4M19 20v-7"/>','10':'<path d="M4 5h16v14H4zM4 10h16M10 10v9"/>','5':'<path d="M3 12h4l3-8 4 16 3-8h4"/>','6':'<path d="M3 17l5-6 4 3 7-8M15 6h4v4"/>','7':'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M8 20h8"/>','mas':'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>'};
+function svg(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'}
+var nv,busy=false;
+function items(){var o=[],fn=document.querySelectorAll('#fnav button');
+ document.querySelectorAll('#ichips button').forEach(function(b){if(getComputedStyle(b).display=='none')return;o.push({k:'v'+b.dataset.i,t:b.textContent.trim(),ic:svg(IC[b.dataset.i]||IC['4']),go:function(){var vi=document.getElementById('vin');var ini=[].find.call(fn,function(x){return x.getAttribute('aria-label')=='Inicio'});if(!(vi&&vi.classList.contains('on'))&&ini)ini.click();setTimeout(function(){b.click();setTimeout(render,60)},40)}})});
+ fn.forEach(function(b){var l=b.getAttribute('aria-label');if(l=='Inicio')return;var s=b.querySelector('svg.nv');o.push({k:'s'+(b.dataset.i||l),t:b.textContent.trim(),ic:s?s.outerHTML.replace('class="nv"',''):svg(IC.mas),lock:b.style.opacity||getComputedStyle(b).opacity<.5,go:function(){b.click();setTimeout(render,60)}})});
+ return o}
+function cur(){var vi=document.getElementById('vin');if(vi&&vi.classList.contains('on'))return 'v'+vi.getAttribute('data-v');var b=document.querySelector('#fnav button.on');return b?'s'+(b.dataset.i||b.getAttribute('aria-label')):''}
+function render(){if(!nv)return;var it=items(),c=cur(),a=it.filter(function(x){return x.k==c}),r=it.filter(function(x){return x.k!=c});var all=a.concat(r);
+ nv.innerHTML=all.map(function(x,i){return '<button type="button" class="vb'+(x.k==c?' on':'')+'" data-k="'+x.k+'" aria-label="'+x.t+'">'+x.ic+'<span>'+x.t+'</span></button>'}).join('');
+ nv.scrollLeft=0;nv._it=all}
+function init(){var fn=document.getElementById('fnav');if(!fn||!fn.querySelector('button')||!document.getElementById('ichips')){return setTimeout(init,300)}
+ nv=document.createElement('nav');nv.id='vnav';nv.setAttribute('aria-label','Vistas');document.body.appendChild(nv);document.body.classList.add('hasvn');
+ nv.addEventListener('click',function(e){var b=e.target.closest('.vb');if(!b)return;var x=(nv._it||[]).find(function(y){return y.k==b.dataset.k});if(x)x.go()});
+ var mo=new MutationObserver(function(){clearTimeout(busy);busy=setTimeout(render,50)});
+ mo.observe(fn,{attributes:true,subtree:true,attributeFilter:['class']});var vi=document.getElementById('vin');if(vi)mo.observe(vi,{attributes:true,attributeFilter:['class','data-v']});
+ mo.observe(document.body,{attributes:true,attributeFilter:['class']});
+ render()}
+if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
 
