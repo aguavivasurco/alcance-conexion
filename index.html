@@ -3839,6 +3839,9 @@ html body.hasvn #ichips,html body.hasvn:has(#vin.on) #ichips{display:none!import
 #vnav .vb span{display:inline;font-size:11.5px;font-weight:500}
 #vnav .vb.on{height:40px}
 #vnav .vb.on span{font-size:13px}
+/* seleccionado fijo a la izquierda mientras se desliza el resto */
+#vnav .vb.on{position:sticky;left:0;z-index:2;box-shadow:-12px 0 0 #fff,10px 0 12px 2px #fff!important}
+html[data-th=dark] #vnav .vb.on{box-shadow:-12px 0 0 #121316,10px 0 12px 2px #121316!important}
 
 /* copia de Ver por (Avance) */
 /* copia del filtro de Conectados para Tendencia */
