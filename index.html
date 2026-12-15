@@ -4031,6 +4031,21 @@ html[data-th=dark] #ptr{background:#26272c;color:#fff}
 #rsb .ffw{padding:22px 28px 24px!important;width:min(350px,88vw)!important;margin-left:auto!important;margin-right:auto!important}
 #rsb .ffw .fac{padding:17px 0!important}
 html body #rsb .ixp.rsd.ffw{padding:22px 26px 24px!important;width:min(340px,86vw)!important;box-sizing:border-box!important}
+/* jalar para actualizar: sin indicador */
+#ptr{display:none!important}
+/* flechas de ver uno por uno sutiles */
+html body .ftt .fa{font-size:13px!important;color:#c4c7ce!important;padding:0 5px!important;font-weight:400!important;line-height:1!important}
+html body .ft2 .fa{font-size:11px!important}
+html[data-th=dark] body .ftt .fa{color:#4a4c53!important}
+/* buscador de Alcance */
+#ialc .asr{display:flex;align-items:center;gap:9px;margin:0 0 14px;padding:0 13px;height:42px;border:1px solid #dcdfe4;border-radius:12px;background:#fff;color:#9a9ca5;box-sizing:border-box}
+#ialc .asr svg{width:17px;height:17px;flex:none}
+#ialc .asr input{flex:1;min-width:0;border:0;outline:none;background:transparent;font:500 13.5px 'Plus Jakarta Sans',sans-serif;color:#111;padding:0;height:100%;-webkit-appearance:none;appearance:none}
+#ialc .asr input::placeholder{color:#a8abb3}
+#ialc .asr:focus-within{border-color:#9a9ca5}
+html[data-th=dark] #ialc .asr{background:#1c1d21;border-color:#2e3037;color:#7d808a}
+html[data-th=dark] #ialc .asr input{color:#fff}
+#ialc .asr input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
 
 /* copia de Ver por (Avance) */
 /* copia del filtro de Conectados para Tendencia */
@@ -6203,7 +6218,7 @@ ch.addEventListener('click',function(e){var t=e.target.closest('button');if(t&&(
 /* ===== Resultados ===== */
 (function(){
 var LN={ef:0,va:0,pg:0,pc:0,pe:0},OR={m:'',d:'d'},SEC='',SB=null,SBS='',DS=[],CUR=[];
-var FF=false,NV=false,DNV=false,TB=null,LQ='',SEQ=['r','c28','c18','t','8AM','10AM','12PM','6PM'];
+var AQ='',FF=false,NV=false,DNV=false,TB=null,LQ='',SEQ=['r','c28','c18','t','8AM','10AM','12PM','6PM'];
 function stepR(d){var s=S;if(s.mode=='d'){var seen={},ds=[];F.forEach(function(f){if(!seen[f.dk]){seen[f.dk]=1;ds.push(f.dk)}});ds.sort();var i=ds.indexOf(s.dk);if(i<0){i=0;ds.forEach(function(k,j){if(k<=s.dk)i=j})}var n=i+d;if(n<0||n>=ds.length)return;s.dk=ds[n]}
  else if(s.mode=='m'){var a=[];YS.forEach(function(y){for(var m=0;m<12;m++)if(monthHas(y,m))a.push(y*12+m)});var i2=a.indexOf(s.y*12+s.m),n2=i2+d;if(i2<0||n2<0||n2>=a.length)return;s.y=Math.floor(a[n2]/12);s.m=a[n2]%12}
  else if(s.ag=='mes'){var i3=YS.indexOf(s.y)+d;if(i3<0||i3>=YS.length)return;s.y=YS[i3]}
@@ -6295,7 +6310,7 @@ function byUI(){function chip(a,v,on,t){return '<button '+a+'="'+esc2(v)+'" clas
  var isL=String(TB.sel).indexOf('L:')==0;
  h+='<button data-lo="1" class="lch'+(isL?' on':'')+(TB.lo?' op':'')+'">'+(isL?esc2(TB.sel.slice(2)):'Líder')+'<i></i></button></div>'+(TB.lo?'<div class="ixl">'+leaderList()+'</div>':'');
  h+='<div class="ixa"><button class="ixh" data-nav="1"><span>Ver uno por uno</span><i class="ixsw'+(TB.nav?' on':'')+'"></i></button></div><div class="ixft"><button class="ixlp" data-lp="1">Limpiar</button><button class="ixap" data-ap="1">Aplicar</button></div></div>';return h}
-function alcUI(){var sel=S.sel,pr=PR(S),rows=[];F.forEach(function(f){if(pr(f)&&fs(f.r,sel=='t'?'r':sel))rows.push(f)});
+function alcUI(){var sel=S.sel,pr=PR(S),rows=[],qq=String(AQ||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();F.forEach(function(f){if(pr(f)&&fs(f.r,sel=='t'?'r':sel)){if(qq){var tx=(String(f.r.inv||'')+' '+String(f.r.l12||'')+' '+String(f.r.lid||'')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');if(tx.indexOf(qq)<0)return}rows.push(f)}});
  rows.sort(function(a,b){return a.dk!=b.dk?b.dk-a.dk:String(a.r.inv).localeCompare(String(b.r.inv))});
  var multi=S.mode!='d',h='<table class="ath"><colgroup><col style="width:44%"><col style="width:16%"><col style="width:40%"></colgroup><tr><th>Invitado</th><th>Tipo</th><th>Líder</th></tr></table><div class="atw"><table class="atb"><colgroup><col style="width:44%"><col style="width:16%"><col style="width:40%"></colgroup><tbody>';
  rows.forEach(function(f){var r=f.r,d=String(f.dk),tp=r.tp||'—';h+='<tr><td>'+esc2(r.inv||'—')+(multi?'<small>'+d.slice(6)+'/'+d.slice(4,6)+'/'+d.slice(0,4)+'</small>':'')+'</td><td class="atk">'+esc2(r.tp||'—')+'</td><td class="atl">'+esc2(r.l12&&r.l12!='—'?r.l12:(r.lid||'—'))+'</td></tr>'});
@@ -6384,7 +6399,7 @@ var hm=document.getElementById('ihom');if(hm&&document.getElementById('vin').get
  var aw=document.querySelector('#ialc .atw');if(aw&&aw.offsetParent){var tp=aw.getBoundingClientRect().top;aw.style.maxHeight=Math.max(120,window.innerHeight-(nv?nv.offsetHeight:60)-tp-14)+'px'}}
 function build(){var v=document.getElementById('ires');if(!v||built)return;built=true;
 v.innerHTML='<div id="rsl" class="rsl"></div><div id="rdyn"></div>';
- var av=document.getElementById('ialc');if(av){av.innerHTML='<div id="asl" class="rsl"></div><div id="adyn"></div>';av.addEventListener('click',function(e){clk(e)})}
+ var av=document.getElementById('ialc');if(av){av.innerHTML='<div id="asl" class="rsl"></div><label class="asr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="aq" type="search" placeholder="Buscar invitado o líder" autocomplete="off"></label><div id="adyn"></div>';var aq=document.getElementById('aq');aq.addEventListener('input',function(){AQ=aq.value;var d=document.getElementById('adyn');if(d)d.innerHTML=alcUI();if(typeof fitA=='function')fitA()});av.addEventListener('click',function(e){clk(e)})}
  var w=document.createElement('div');w.id='rsw';document.body.appendChild(w);var wb=document.createElement('div');wb.id='rsb';document.body.appendChild(wb);
  wb.addEventListener('input',function(e){if(e.target.classList.contains('fq')){LQ=e.target.value;wb.querySelector('.ixl').innerHTML=leaderList()}});
  wb.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var q=b.dataset;
