@@ -3849,8 +3849,8 @@ html[data-th=dark] #vnav .vb.on{box-shadow:-12px 0 0 #121316,10px 0 12px 2px #12
 #vnav .vb{padding:0 9px}
 #vnav .vb.on{height:42px}
 /* logo negro un poco más grande */
-#hd .brand img{filter:brightness(0)!important;width:46px!important;height:46px!important}
-html[data-th=dark] #hd .brand img{filter:brightness(0) invert(1)!important}
+#hd .brand img{filter:brightness(0) drop-shadow(0 0 0 #000) drop-shadow(0 0 0 #000) drop-shadow(0 0 0 #000)!important}
+html[data-th=dark] #hd .brand img{filter:brightness(0) invert(1) drop-shadow(0 0 0 #fff) drop-shadow(0 0 0 #fff) drop-shadow(0 0 0 #fff)!important}
 /* interruptor claro/oscuro */
 #hd .thm{display:none!important}
 #hd .ib{display:flex;align-items:center;gap:10px}
@@ -3861,8 +3861,11 @@ html[data-th=dark] #hd .brand img{filter:brightness(0) invert(1)!important}
 html[data-th=dark] #thsw{background:#26272c}
 html[data-th=dark] #thsw button{color:#8a8d96}
 html[data-th=dark] #thsw button.on{background:#fff;color:#000}
-html body:has(#hd[id]) #hd .brand img{width:54px!important;height:54px!important;max-width:none!important;max-height:none!important}
-html body:has(#hd[id]) #hd .brand img{margin:-7px 0!important}
+
+/* interruptor más bajo */
+#thsw{padding:2px!important}
+#thsw button{height:22px!important;width:30px!important}
+#thsw button svg{width:14px!important;height:14px!important}
 
 /* copia de Ver por (Avance) */
 /* copia del filtro de Conectados para Tendencia */
