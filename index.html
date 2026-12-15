@@ -4087,6 +4087,20 @@ html[data-th=dark] #ialc .zqc{background:#1c1d21}
 html[data-th=dark] #ialc .zqx{border-top-color:#2a2b30}
 #ialc .zqc{display:block!important}
 #ialc .zqx{display:grid!important}
+/* estado como etiqueta */
+#ialc .zqn em{display:inline-flex!important;align-self:flex-start;padding:3px 9px;border-radius:999px;font:600 11px 'Plus Jakarta Sans',sans-serif!important;background:#eef0f3;color:#6b6f7b!important;margin-top:2px}
+#ialc .zqn em:before{display:none!important}
+#ialc .zqn em.ok{background:#ede4ff;color:#5b21b6!important}
+#ialc .zqn em.no{background:#ffeedd;color:#b35c00!important}
+#ialc .zqn em.nc{background:#fff6cc;color:#8a6d00!important}
+#ialc .zqn em.sr{background:#eef0f3;color:#6b6f7b!important}
+#ialc .zqc{background:#f5f6f8}
+html[data-th=dark] #ialc .zqn em.ok{background:#2e1d5c;color:#c4b5fd!important}
+html[data-th=dark] #ialc .zqn em.no{background:#3d2a14;color:#ffb366!important}
+html[data-th=dark] #ialc .zqn em.nc{background:#3a3310;color:#f2d14a!important}
+html[data-th=dark] #ialc .zqn em.sr{background:#2a2b30;color:#9a9ca5!important}
+#ialc .zqn em.sr{background:#e3e5e9!important;color:#555a64!important}
+#ialc .zqn em{border-radius:999px!important}
 
 /* copia de Ver por (Avance) */
 /* copia del filtro de Conectados para Tendencia */
@@ -6253,7 +6267,7 @@ cl();new MutationObserver(cl).observe(document.body,{childList:true,subtree:true
 (function(){var v=document.getElementById('vin'),ch=document.getElementById('ichips');if(!v||!ch||document.getElementById('ires'))return;
 var s=document.createElement('section');s.id='ires';v.appendChild(s);
 var b=document.createElement('button');b.type='button';b.textContent='Resultados';b.dataset.i=9;var f=ch.querySelector('button[data-i="4"]');ch.insertBefore(b,f?f.nextSibling:ch.firstChild);
-var s2=document.createElement('section');s2.id='ialc';v.appendChild(s2);var b2=document.createElement('button');b2.type='button';b2.textContent='Alcance';b2.dataset.i=10;ch.insertBefore(b2,b.nextSibling);
+var s2=document.createElement('section');s2.id='ialc';v.appendChild(s2);var b2=document.createElement('button');b2.type='button';b2.textContent='Conexión';b2.dataset.i=10;ch.insertBefore(b2,b.nextSibling);
 var s3=document.createElement('section');s3.id='ihom';v.appendChild(s3);var b3=document.createElement('button');b3.type='button';b3.textContent='Home';b3.dataset.i=11;ch.insertBefore(b3,ch.firstChild);
 ch.addEventListener('click',function(e){var t=e.target.closest('button');if(t&&(t.dataset.i=='9'||t.dataset.i=='10'||t.dataset.i=='11'))setTimeout(function(){window.RSrender&&RSrender()},30)})})();
 /* ===== Resultados ===== */
@@ -6520,7 +6534,7 @@ function svg(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColo
 var nv,busy=false;
 function items(){var o=[],fn=document.querySelectorAll('#fnav button');
  document.querySelectorAll('#ichips button').forEach(function(b){if(getComputedStyle(b).display=='none')return;o.push({k:'v'+b.dataset.i,t:b.textContent.trim(),ic:svg(IC[b.dataset.i]||IC['4']),go:function(){var vi=document.getElementById('vin');var ini=[].find.call(fn,function(x){return x.getAttribute('aria-label')=='Inicio'});if(!(vi&&vi.classList.contains('on'))&&ini)ini.click();setTimeout(function(){b.click();setTimeout(render,60)},40)}})});
- fn.forEach(function(b){var l=b.getAttribute('aria-label');if(l=='Inicio')return;var s=b.querySelector('svg.nv');o.push({k:'s'+(b.dataset.i||l),t:b.textContent.trim(),ic:s?s.outerHTML.replace('class="nv"',''):svg(IC.mas),lock:b.style.opacity||getComputedStyle(b).opacity<.5,go:function(){b.click();setTimeout(render,60)}})});
+ fn.forEach(function(b){var l=b.getAttribute('aria-label');if(l=='Inicio'||b.dataset.i=='0'||b.dataset.i=='1')return;var s=b.querySelector('svg.nv');o.push({k:'s'+(b.dataset.i||l),t:b.textContent.trim(),ic:s?s.outerHTML.replace('class="nv"',''):svg(IC.mas),lock:b.style.opacity||getComputedStyle(b).opacity<.5,go:function(){b.click();setTimeout(render,60)}})});
  return o}
 function cur(){var vi=document.getElementById('vin');if(vi&&vi.classList.contains('on'))return 'v'+vi.getAttribute('data-v');var b=document.querySelector('#fnav button.on');return b?'s'+(b.dataset.i||b.getAttribute('aria-label')):''}
 var ORDK=null;
