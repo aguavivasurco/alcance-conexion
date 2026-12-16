@@ -4119,11 +4119,6 @@ html[data-th=dark] #ialc .zchip i{background:rgba(0,0,0,.1)}
 html[data-th=dark] #ialc .aqx{background:#2e3037;color:#ccc}
 /* tarjetas blancas con borde plomo y letra más grande */
 #ialc .zqc{background:#fff!important;border:1px solid #e3e5e9}
-#ialc .zqn b{font-size:15.5px!important}
-#ialc .zqn em{font-size:12px!important}
-#ialc .zql{font-size:14px!important}
-#ialc .zqx span{font-size:12px!important}
-#ialc .zqx b{font-size:14px!important}
 #ialc .zqx{border-top-color:#eceef1!important}
 html[data-th=dark] #ialc .zqc{background:#121316!important;border-color:#2a2b30}
 /* tarjetas: fondo plomo como antes; datos desplegados en blanco */
@@ -6417,7 +6412,7 @@ function alcUI(){var qq=nrm(AQ),rows=alcBase().filter(function(f){if(AST&&f.r.es
  rows.forEach(function(f){var r=f.r;if(multi&&f.dk!==last){last=f.dk;var d=dOf(f.dk);h+='<div class="zdt">'+d.getDate()+' de '+M3[d.getMonth()]+'</div>'}
   var k=r.cod+'|'+r.inv+'|'+f.dk,op=!!AEX[k],ec=r.est=='Conectado'?'ok':r.est=='No conectado'?'no':r.est=='No contesta'?'nc':'sr';
   h+='<div class="zqc'+(op?' zop':'')+'"><button class="zqh" data-zx="'+esc2(k)+'"><span class="zqn"><b>'+esc2(r.inv||'—')+'</b><em class="'+ec+'">'+esc2(r.est||'')+'</em></span><span class="zql">'+esc2(lname(r))+'</span><i></i></button>';
-  if(op){var it=[['Líder asignado',r.lid],['Código',r.cod],['Turno',r.tur],['Distrito',r.dist],['Teléfono',r.cel],['Tipo',r.tp],['Edad',r.edad]].filter(function(x){return x[1]&&String(x[1]).trim()&&x[1]!='—'});
+  if(op){var it=[['Líder asignado',r.lid],['Código',r.cod],['Servicio',(function(t){t=String(t||'').replace(/domingo/i,'').trim();var m=t.match(/(\d{1,2}):(\d{2})\s*([AP]M)/i);return m?(+m[1])+(m[2]!='00'?':'+m[2]:'')+' '+m[3].toUpperCase():t})(r.tur)],['Distrito',r.dist],['Teléfono',r.cel],['Tipo',r.tp],['Edad',r.edad]].filter(function(x){return x[1]&&String(x[1]).trim()&&x[1]!='—'});
    h+='<div class="zqx">'+it.map(function(x){var v=esc2(x[1]);if(x[0]=='Teléfono')v='<a href="tel:'+esc2(String(x[1]).replace(/\s/g,''))+'">'+v+'</a>';return '<div><span>'+x[0]+'</span><b>'+v+'</b></div>'}).join('')+'</div>'}
   h+='</div>'});
  if(!rows.length)h+='<div class="zte">Sin invitados para esta selección.</div>';
