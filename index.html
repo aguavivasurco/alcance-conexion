@@ -6807,14 +6807,17 @@ html[data-th=dark] #lgn .lcl{color:#9a9da6}html[data-th=dark] #lgn .lcl b{color:
 #pn button.pnout svg{width:19px!important;height:19px!important;display:block!important;stroke:currentColor!important}
 html[data-th=dark] #pn button.pnout{color:#fff!important;border-color:#2e3037!important}
 /* esqueleto de carga al entrar */
-body.skl main *{color:transparent!important;-webkit-text-fill-color:transparent!important;border-color:transparent!important;box-shadow:none!important;text-decoration-color:transparent!important}
-body.skl main :is(b,strong,span,em,h1,h2,h3,p,a,label,input,button,svg,img,canvas,.zqc,.ffb,.asr){background:#e9ebee!important;border-radius:8px}
-body.skl main .zqc :is(b,span,em,svg){background:#dcdfe4!important}
-html[data-th=dark] body.skl main .zqc :is(b,span,em,svg){background:#303137!important}
-body.skl main svg *{stroke:transparent!important;fill:transparent!important}
+body.skl main *{color:transparent!important;-webkit-text-fill-color:transparent!important;border-color:transparent!important;box-shadow:none!important;text-decoration-color:transparent!important;scrollbar-width:none}
+body.skl main ::-webkit-scrollbar{display:none}
+body.skl main :is(:has(> .ft1),.ffb,.asr,.zst button,.atc,.zqc,.zqn b,.zqn .zsb,em.zes){background:#e9ebee!important;border-radius:8px}
+body.skl main :has(> .ft1){width:fit-content;max-width:75%;border-radius:10px!important}
+body.skl main :is(.zqn b,.zqn .zsb,em.zes){background:#dcdfe4!important;border-radius:6px;align-self:flex-start;width:fit-content}
+body.skl main :is(.zqn b,.zqn .zsb){line-height:1.05!important}
+body.skl main :is(svg,img){visibility:hidden}
 body.skl main{animation:sklp 1s ease-in-out infinite;pointer-events:none}
 @keyframes sklp{0%,100%{opacity:1}50%{opacity:.45}}
-html[data-th=dark] body.skl main :is(b,strong,span,em,h1,h2,h3,p,a,label,input,button,svg,img,canvas,.zqc,.ffb,.asr){background:#26272c!important}
+html[data-th=dark] body.skl main :is(:has(> .ft1),.ffb,.asr,.zst button,.atc,.zqc){background:#26272c!important}
+html[data-th=dark] body.skl main :is(.zqn b,.zqn .zsb,em.zes){background:#303137!important}
 /* modo líder: solo Conexión */
 body.lkl #vnav,body.lkl #hb,body.lkl #bh,body.lkl #bt,body.lkl #ptr{display:none!important}
 body.lkl #ialc{padding-bottom:20px}
