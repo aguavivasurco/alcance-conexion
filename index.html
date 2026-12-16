@@ -6777,6 +6777,9 @@ html[data-th=dark] #lgn .lgo{background:#fff;color:#000}
 body.lkl #vnav,body.lkl #hb,body.lkl #bh,body.lkl #bt,body.lkl #ptr{display:none!important}
 body.lkl #ialc{padding-bottom:20px}
 #lgn[hidden]{display:none!important}
+#lgback{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:14px;z-index:2000;display:flex;align-items:center;gap:4px;height:34px;padding:0 12px 0 8px;border:1px solid #dcdfe4;border-radius:10px;background:#fff;color:#111;font:600 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+#lgback svg{width:16px;height:16px}
+html[data-th=dark] #lgback{background:#1c1d21;color:#fff;border-color:#2e3037}
 #lgn .lt{color:#111!important;display:block!important;visibility:visible!important;font-family:'Plus Jakarta Sans',Manrope,sans-serif!important}
 html[data-th=dark] #lgn .lt{color:#fff!important}
 </style><div id="lgn" hidden><div class="lw">
@@ -6802,6 +6805,8 @@ var G=document.getElementById('lgn');if(!G)return;
 var mode=null;try{mode=localStorage.getItem('igmode')}catch(e){}
 function goConexion(){var t0=Date.now();(function w(){var ch=document.querySelector('#ichips button[data-i="10"]');if(typeof show!=='function'||!ch||typeof D=='undefined'||!D||!D.length){if(Date.now()-t0<20000)return setTimeout(w,200);return}try{show(5)}catch(e){}setTimeout(function(){ch.click();setTimeout(function(){window.dispatchEvent(new Event('resize'))},200)},60)})()}
 function lockLider(){document.body.classList.add('lkl');goConexion();
+ (function addBack(){var hd=document.getElementById('hd');if(!hd)return setTimeout(addBack,200);if(document.getElementById('lgback'))return;var b=document.createElement('button');b.id='lgback';b.type='button';b.setAttribute('aria-label','Volver al inicio de sesión');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span>Salir</span>';
+  b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();try{localStorage.removeItem('igmode');localStorage.removeItem('igok')}catch(x){}location.reload()});document.body.appendChild(b)})();
  document.addEventListener('click',function(e){if(!document.body.classList.contains('lkl'))return;if(e.target.closest('#vnav,#hb,#bh,#bt,#fnav')){e.preventDefault();e.stopImmediatePropagation()}},true)}
 if(mode==='lider'){lockLider();return}
 if(mode==='con'){return}
