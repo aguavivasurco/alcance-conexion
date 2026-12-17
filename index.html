@@ -6481,9 +6481,9 @@ function homUI(){
  var L=ks[ks.length-1],P=ks.length>1?ks[ks.length-2]:0,la=wk[L].a,pa=P?wk[P].a:0;
  // avance por semana: alcanzados (plomo) y conectados (morado)
  var MU3=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SET','OCT','NOV','DIC'];
- var CW=Math.max(260,(document.getElementById('ihom').clientWidth||340)-44),H=190,pl=20,pr=20,pt=26,pb=42,mx=1;ks.forEach(function(k){mx=Math.max(mx,wk[k].a)});
- var stp=64,W=Math.max(CW,pl+pr+(ks.length-1)*stp);
- function X(i){return pl+(ks.length==1?(W-pl-pr)/2:i*(W-pl-pr)/(ks.length-1))}
+ var CW=Math.max(250,(document.getElementById('ihom').clientWidth||340)-44),H=158,pl=16,pr=16,pt=70,pb=30,mx=1;ks.forEach(function(k){mx=Math.max(mx,wk[k].a)});
+ var stp=58,W=Math.max(CW,pl+pr+(ks.length-1)*stp);
+ var off=Math.max(0,(W-pl-pr-(ks.length-1)*stp)/2);function X(i){return pl+off+i*stp}
  function Yv(v){return pt+(H-pt-pb)*(1-v/mx)}
  var pa_=ks.map(function(k,i){return [X(i),Yv(wk[k].a)]}),pc_=ks.map(function(k,i){return [X(i),Yv(wk[k].c)]});
  function sp(p){if(p.length<2)return 'M'+p[0][0]+','+p[0][1];var s='M'+p[0][0]+','+p[0][1];for(var i=0;i<p.length-1;i++){var a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c,k=.18;s+=' C'+(b[0]+(c[0]-a[0])*k)+','+Math.min(H-pb,b[1]+(c[1]-a[1])*k)+' '+(c[0]-(e[0]-b[0])*k)+','+Math.min(H-pb,c[1]-(e[1]-b[1])*k)+' '+c[0]+','+c[1]}return s}
@@ -6494,14 +6494,13 @@ function homUI(){
   +'<path d="'+dC+'" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round"/>'
   +ks.map(function(k,i){return '<circle cx="'+pa_[i][0]+'" cy="'+pa_[i][1]+'" r="2.8" fill="#b9bcc2" stroke="#fff" stroke-width="1.5"/><text x="'+pa_[i][0]+'" y="'+(pa_[i][1]-9)+'" text-anchor="middle" class="hvl">'+wk[k].a+'</text>'
    +'<circle cx="'+pc_[i][0]+'" cy="'+pc_[i][1]+'" r="3" fill="#7c3aed" stroke="#fff" stroke-width="1.5"/>'
-   +'<text x="'+X(i)+'" y="'+(H-22)+'" text-anchor="middle" class="hxd">'+(k%100)+'</text><text x="'+X(i)+'" y="'+(H-8)+'" text-anchor="middle" class="hxm">'+MU3[Math.floor(k/100)%100-1]+'</text>'}).join('')+'</svg>';
+   +'<text x="'+X(i)+'" y="'+(H-15)+'" text-anchor="middle" class="hxd">'+(k%100)+'</text><text x="'+X(i)+'" y="'+(H-4)+'" text-anchor="middle" class="hxm">'+MU3[Math.floor(k/100)%100-1]+'</text>'}).join('')+'</svg>';
  var kmx=ks[0],kmn=ks[0];ks.forEach(function(k){if(wk[k].a>wk[kmx].a)kmx=k;if(wk[k].a<wk[kmn].a)kmn=k});
  function fdl(k){return (k%100)+' '+M3[Math.floor(k/100)%100-1]}
  var vl=(typeof LBLD!='undefined'&&LBLD.r)||'Red',YY=Math.floor(L/10000);
  var h='<div class="hcd hc1"><div class="hhd"><b>Avance por semana</b><span>'+vl+' · '+YY+'</span></div>'
-  +'<div class="hin"><div class="hmc"><span>Semana con más</span><b>'+wk[kmx].a+'</b><em class="hmd">'+fdl(kmx)+'</em></div><div class="hmc"><span>Semana con menos</span><b>'+wk[kmn].a+'</b><em class="hmd">'+fdl(kmn)+'</em></div><div class="hmc"><span>Promedio</span><b>'+Math.round(tot/ks.length)+'</b><em class="hmd">por semana</em></div></div>'
-  +'<div class="hlg"><span><i style="background:#b9bcc2"></i>Alcanzados</span><span><i style="background:#7c3aed"></i>Conectados</span></div>'
-  +'<div class="hsc" id="hsc">'+sv+'</div></div>';
+  +'<div class="hin"><div class="hmc"><span>Semana con más</span><b>'+wk[kmx].a+'<em class="hmd">'+fdl(kmx)+'</em></b></div><div class="hmc"><span>Semana con menos</span><b>'+wk[kmn].a+'<em class="hmd">'+fdl(kmn)+'</em></b></div><div class="hmc"><span>Promedio</span><b>'+Math.round(tot/ks.length)+'<em class="hmd">/ sem</em></b></div></div>'
+  +'<div class="hsc" id="hsc">'+sv+'</div><div class="hlg"><span><i style="background:#b9bcc2"></i>Alcanzados</span><span><i style="background:#7c3aed"></i>Conectados</span></div></div>';
  // donuts reportes por turno (último domingo)
  var TU=['8AM','10AM','12PM','6PM'];
  function ring(p,sz,sw,col){var r=(sz-sw)/2,c=2*Math.PI*r;return '<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 '+sz+' '+sz+'"><circle cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" fill="none" stroke="#e3e5e9" stroke-width="'+sw+'"/><circle cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" fill="none" stroke="'+(col||'#7c3aed')+'" stroke-width="'+sw+'" stroke-linecap="round" stroke-dasharray="'+(c*p)+' '+c+'" transform="rotate(-90 '+sz/2+' '+sz/2+')"/></svg>'}
@@ -6881,11 +6880,10 @@ body:not(.lgready) #lgins,body:not(.lgready) #lgback{visibility:hidden!important
 #ihom .hc1 .hvl{font:700 10.5px Manrope,sans-serif;fill:#6b6f7b}
 #ihom .hc1 .hxd{font:700 12px Manrope,sans-serif;fill:#111}
 #ihom .hc1 .hxm{font:600 9.5px Manrope,sans-serif;fill:#8a8d96;letter-spacing:.04em}
-#ihom .hc1 .hmd{display:block;font:500 10.5px Manrope,sans-serif;color:#8a8d96;font-style:normal;margin-top:1px}
-#ihom .hc1 .hlg{display:flex;gap:14px;margin:12px 2px 0;font:600 11px Manrope,sans-serif;color:#6b6f7b}
+#ihom .hc1 .hmd{display:inline;font:500 10.5px Manrope,sans-serif;color:#8a8d96;font-style:normal;margin-left:5px}
+#ihom .hc1 .hlg{display:flex;justify-content:flex-start!important;gap:14px;margin:2px 2px 0;font:600 10px Manrope,sans-serif;color:#8a8d96}
 #ihom .hc1 .hlg span{display:flex;align-items:center;gap:6px}
 #ihom .hc1 .hlg i{width:10px;height:3px;border-radius:2px;display:inline-block}
-#ihom .hc1 .hin{position:static!important;margin:10px 0 0}
 #ihom .hc1 .hmc span{white-space:nowrap;font-size:10px}
 #ihom .hc1 .hsc{margin:0!important;padding:0!important}
 /* modo líder: solo Conexión */
