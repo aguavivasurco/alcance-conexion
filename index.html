@@ -6481,7 +6481,7 @@ function homUI(){
  var L=ks[ks.length-1],P=ks.length>1?ks[ks.length-2]:0,la=wk[L].a,pa=P?wk[P].a:0;
  // avance por semana: una línea morada (alcanzados), sin tarjetas
  var CW=Math.max(250,(document.getElementById('ihom').clientWidth||340)-44),H=128,pl=14,pr=14,pt=30,pb=24,mx=1;ks.forEach(function(k){mx=Math.max(mx,wk[k].a)});
- var stp=46,tw=78,W=Math.max(CW,pl+pr+tw+(ks.length-1)*stp);
+ var stp=46,tw=30,W=Math.max(CW,pl+pr+tw+(ks.length-1)*stp);
  var off=Math.max(0,(W-pl-pr-tw-(ks.length-1)*stp)/2);function X(i){return pl+off+i*stp}
  var pts=ks.map(function(k,i){return [X(i),pt+(H-pt-pb)*(1-wk[k].a/mx)]});
  function sp(p){if(p.length<2)return 'M'+p[0][0]+','+p[0][1];var s='M'+p[0][0]+','+p[0][1];for(var i=0;i<p.length-1;i++){var a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c,k=.18;s+=' C'+(b[0]+(c[0]-a[0])*k)+','+Math.min(H-pb,b[1]+(c[1]-a[1])*k)+' '+(c[0]-(e[0]-b[0])*k)+','+Math.min(H-pb,c[1]-(e[1]-b[1])*k)+' '+c[0]+','+c[1]}return s}
@@ -6490,7 +6490,7 @@ function homUI(){
   +'<path d="'+d+' L'+lp[0]+','+(H-pb)+' L'+pts[0][0]+','+(H-pb)+' Z" fill="url(#hg)"/><path d="'+d+'" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round"/>'
   +pts.map(function(p,i){var last=i==pts.length-1;return (last?'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="7" fill="#7c3aed" opacity=".18"/>':'')+'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(last?4:2.6)+'" fill="#7c3aed" stroke="#fff" stroke-width="1.5"/>'}).join('')
   +ks.map(function(k,i){var sk=W<=CW&&ks.length>6&&i%2&&i!=ks.length-1;if(sk)return '';return '<text x="'+pts[i][0]+'" y="'+(H-6)+'" text-anchor="middle" class="hax">'+fd(k)+'</text>'}).join('')+'</svg>';
- var up=P?la>=pa:true,tipL=lp[0]+22,tipT=Math.max(0,lp[1]-14);
+ var up=P?la>=pa:true,tipL=lp[0]+9,tipT=Math.max(0,lp[1]-11);
  var tip='<div class="hwt" style="left:'+tipL+'px;top:'+tipT+'px"><b>'+la+'</b></div>';
  var vl=(typeof LBLD!='undefined'&&LBLD.r)||'Red',YY=Math.floor(L/10000);
  var h='<div class="hcd hc1 hc1s"><div class="hhd"><b>Avance por semana</b><span>'+vl+' · '+YY+'</span></div><div class="hsc" id="hsc"><div class="hsw" style="width:'+W+'px">'+sv+tip+'</div></div></div>';
@@ -6880,7 +6880,7 @@ body:not(.lgready) #lgins,body:not(.lgready) #lgback{visibility:hidden!important
 #ihom .hc1 .hmc span{white-space:nowrap;font-size:10px}
 #ihom .hc1 .hsc{margin:0!important;padding:0!important}
 #ihom .hc1s .hsw{position:relative}
-#ihom .hc1s .hwt{position:absolute;display:flex!important;align-items:center;gap:4px;background:#fff;border-radius:8px;padding:3px 8px;box-shadow:0 2px 8px rgba(17,17,17,.10);white-space:nowrap}
+#ihom .hc1s .hwt{position:absolute;display:block!important;background:none;padding:0;box-shadow:none;white-space:nowrap;line-height:22px}
 #ihom .hc1s .hwt b{font:800 13px Manrope,sans-serif;color:#111}
 #ihom .hc1s .hwt span{font:700 10px Manrope,sans-serif}
 #ihom .hc1s .hwu{color:#008055}
