@@ -4313,8 +4313,16 @@ html[data-th=dark] #dact b{color:#fff}
 #ihom .hct2 b{font:600 14px 'Plus Jakarta Sans',sans-serif;color:#111}
 #ihom .hct2 span{font:500 12px 'Plus Jakarta Sans',sans-serif;color:#9a9ca5}
 #ihom .hdx{font:500 10.5px 'Plus Jakarta Sans',sans-serif;fill:#a8abb3}
-#ihom .hdx.hdl{fill:#111;font-weight:600}
 #ihom .hc1c .hwl{font:600 12px 'Plus Jakarta Sans',sans-serif!important;fill:#fff}
+#hpal{position:fixed;left:12px;right:12px;bottom:84px;z-index:9999;background:#fff;border:1px solid #e3e5e9;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.14);padding:12px 14px;font:500 12.5px 'Plus Jakarta Sans',sans-serif;color:#111;display:none}
+body:has(#vin.on[data-v="11"]) #hpal{display:block}
+#hpal.off{display:none!important}
+#hpal .hpr{display:flex;align-items:center;gap:10px;margin:6px 0}
+#hpal .hpr span{width:150px;flex:none}
+#hpal .hpr input{flex:1;accent-color:#7c3aed}
+#hpal .hpr b{width:32px;text-align:right;font-weight:700}
+#hpal .hph{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:2px}
+#hpal .hph button{border:0;background:#111;color:#fff;border-radius:999px;padding:6px 14px;font:600 12px 'Plus Jakarta Sans',sans-serif}
 </style>
 </head>
 <body><script>try{localStorage.setItem("igok","1");localStorage.setItem("igperf","1");localStorage.removeItem("igwho")}catch(e){}window.PERF="1";</script>
@@ -6484,7 +6492,7 @@ function alcUI(){var qq=nrm(AQ),rows=alcBase().filter(function(f){if(AST&&f.r.es
   h+='</div>'});
  if(!rows.length)h+='<div class="zte">Sin invitados para esta selección.</div>';
  return h+'</div>'}
-function homUI(){
+function homUI(){window.__homUI=homUI;
  var M3=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Set','Oct','Nov','Dic'];
  function fd(k){return (k%100)+' '+M3[Math.floor(k/100)%100-1]}
  function pill(a,b){if(!b)return '';var p=(a-b)/b*100,c=p>=0?'hvu':(p>-10?'hvm':'hvd');return '<span class="hvx '+c+'">'+(p>=0?'▲':'▼')+Math.abs(p).toFixed(1)+'%</span>'}
@@ -6493,16 +6501,17 @@ function homUI(){
  var tot=0,tc=0;ks.forEach(function(k){tot+=wk[k].a;tc+=wk[k].c});
  var L=ks[ks.length-1],P=ks.length>1?ks[ks.length-2]:0,la=wk[L].a,pa=P?wk[P].a:0;
  // alcanzados por semana: línea morada limpia, estilo tarjeta centrada
+ var HLW=2,HPR=3,HST=26;try{HLW=+localStorage.getItem('hlw')||2;HPR=+localStorage.getItem('hpr')||3;HST=+localStorage.getItem('hst')||26}catch(e){}
  var CW=Math.max(250,(document.getElementById('ihom').clientWidth||340)-44),H=116,pl=12,pr=10,pt=30,pb=28,mx=1,mn=1e9;ks.forEach(function(k){mx=Math.max(mx,wk[k].a);mn=Math.min(mn,wk[k].a)});
- var lb=String(la),dl=P?la-pa:null,ds=dl===null?'':(dl>0?'+'+dl:dl<0?'−'+Math.abs(dl):'±0'),bw=Math.round(lb.length*7.6+18),rr=bw+6,stp=42,W=Math.max(CW,pl+pr+rr+(ks.length-1)*stp);
+ var lb=String(la),dl=P?la-pa:null,ds=dl===null?'':(dl>0?'+'+dl:dl<0?'−'+Math.abs(dl):'±0'),bw=Math.round(lb.length*7.6+18),rr=bw+6,stp=HST,W=pl+pr+rr+(ks.length-1)*stp;if(W<CW)pl+=CW-W,W=CW;
  function X(i){return pl+(ks.length==1?(W-pl-pr-rr)/2:i*(W-pl-pr-rr)/(ks.length-1))}
  var pts=ks.map(function(k,i){return [X(i),pt+(H-pt-pb)*(1-wk[k].a/mx)]}),lp=pts[pts.length-1];
  var d='M'+pts[0][0].toFixed(1)+','+pts[0][1].toFixed(1);for(var q=1;q<pts.length;q++){var a0=pts[q-1],a1=pts[q],mxq=((a0[0]+a1[0])/2).toFixed(1);d+=' C'+mxq+','+a0[1].toFixed(1)+' '+mxq+','+a1[1].toFixed(1)+' '+a1[0].toFixed(1)+','+a1[1].toFixed(1)}
  var yb=(H-pb).toFixed(1),da=d+' L'+lp[0].toFixed(1)+','+yb+' L'+pts[0][0].toFixed(1)+','+yb+' Z';
  var bh=21,tl=9,bx=lp[0]-1,by=Math.max(0,lp[1]-7-tl-bh),r5=5;
  var sv='<svg width="'+W+'" height="'+H+'" class="hln"><defs><linearGradient id="hgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c3aed" stop-opacity=".28"/><stop offset="1" stop-color="#7c3aed" stop-opacity=".03"/></linearGradient></defs><path d="'+da+'" fill="url(#hgA)"/>'
-  +ks.map(function(k,i){return '<text x="'+X(i).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle" class="hdx'+(i==ks.length-1?' hdl':'')+'">'+(k%100)+' '+M3[Math.floor(k/100)%100-1].toLowerCase()+'</text>'}).join('')+'<path d="'+d+'" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'+pts.slice(0,-1).map(function(p){return '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3" fill="#7c3aed"/>'}).join('')
-  +'<circle cx="'+lp[0]+'" cy="'+lp[1]+'" r="4.5" fill="#fff" stroke="#7c3aed" stroke-width="2.2"/>'
+  +ks.map(function(k,i){if((ks.length-1-i)%2)return '';return '<text x="'+X(i).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle" class="hdx">'+(k%100)+' '+M3[Math.floor(k/100)%100-1].toLowerCase()+'</text>'}).join('')+'<path d="'+d+'" fill="none" stroke="#7c3aed" stroke-width="'+HLW+'" class="hlp" stroke-linejoin="round" stroke-linecap="round"/>'+pts.slice(0,-1).map(function(p){return '<circle class="hpt" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+HPR+'" fill="#7c3aed"/>'}).join('')
+  +'<circle cx="'+lp[0]+'" cy="'+lp[1]+'" r="'+(HPR+1.5)+'" fill="#fff" stroke="#7c3aed" stroke-width="'+HLW+'" class="hpl"/>'
   +'<path d="M'+(bx+r5)+','+by+' H'+(bx+bw-r5)+' Q'+(bx+bw)+','+by+' '+(bx+bw)+','+(by+r5)+' V'+(by+bh-r5)+' Q'+(bx+bw)+','+(by+bh)+' '+(bx+bw-r5)+','+(by+bh)+' H'+(bx+11)+' L'+bx+','+(by+bh+tl)+' V'+(by+r5)+' Q'+bx+','+by+' '+(bx+r5)+','+by+' Z" fill="#7c3aed"/>'
   +'<text x="'+(bx+9)+'" y="'+(by+14.6)+'" class="hwl">'+lb+'</text></svg>';
  var vl=(typeof LBLD!='undefined'&&LBLD.r)||'Red',YY=Math.floor(L/10000);
@@ -7023,4 +7032,14 @@ window.lgPlay=function(){var sc=q('#ialc .zqc');setOn(false);VB.hidden=true;G.hi
 <script>(function(){var t0=Date.now();(function w(){var a=document.querySelector('#ialc .atc');if(a&&a.offsetParent){document.body.classList.add('lgready');return}if(Date.now()-t0<30000)setTimeout(w,250);else document.body.classList.add('lgready')})()})();</script>
 <script>(function(){var tm=0;document.addEventListener('touchstart',function(e){var c=e.target.closest&&e.target.closest('#hsc');if(!c)return;c.classList.add('sh');clearTimeout(tm)},{passive:true});document.addEventListener('touchend',function(e){var c=document.getElementById('hsc');if(!c)return;clearTimeout(tm);tm=setTimeout(function(){c.classList.remove('sh')},1200)},{passive:true});
 var mo=new MutationObserver(function(){var c=document.getElementById('hsc');if(c&&!c.dataset.sc){c.dataset.sc=1;c.scrollLeft=c.scrollWidth}});mo.observe(document.body,{childList:true,subtree:true})})();</script>
+<div id="hpal"><div class="hph">Ajustar gráfico<button type="button" id="hpok">Listo</button></div>
+<div class="hpr"><span>Grosor de línea</span><input type="range" id="hplw" min="1" max="5" step="0.25"><b id="hplwv"></b></div>
+<div class="hpr"><span>Tamaño de punto</span><input type="range" id="hppr" min="1" max="7" step="0.25"><b id="hpprv"></b></div>
+<div class="hpr"><span>Espacio entre semanas</span><input type="range" id="hpst" min="12" max="70" step="1"><b id="hpstv"></b></div></div>
+<script>(function(){var lw=document.getElementById('hplw'),pr=document.getElementById('hppr');var g=function(k,d){try{return +localStorage.getItem(k)||d}catch(e){return d}};
+lw.value=g('hlw',2);pr.value=g('hpr',3);
+function ap(){var a=+lw.value,b=+pr.value;document.getElementById('hplwv').textContent=a;document.getElementById('hpprv').textContent=b;try{localStorage.setItem('hlw',a);localStorage.setItem('hpr',b)}catch(e){}
+document.querySelectorAll('#ihom .hlp').forEach(function(e){e.setAttribute('stroke-width',a)});document.querySelectorAll('#ihom .hpl').forEach(function(e){e.setAttribute('stroke-width',a);e.setAttribute('r',b+1.5)});document.querySelectorAll('#ihom .hpt').forEach(function(e){e.setAttribute('r',b)})}
+var st=document.getElementById('hpst');st.value=g('hst',26);document.getElementById('hpstv').textContent=st.value;st.oninput=function(){document.getElementById('hpstv').textContent=st.value;try{localStorage.setItem('hst',st.value)}catch(e){}var hm=document.getElementById('ihom');if(hm&&window.__homUI){var sc=hm.querySelector('#hsc'),sl=sc?sc.scrollLeft:0;hm.innerHTML=window.__homUI();ap();var s2=hm.querySelector('#hsc');if(s2)s2.scrollLeft=s2.scrollWidth}};
+lw.oninput=ap;pr.oninput=ap;ap();document.getElementById('hpok').onclick=function(){document.getElementById('hpal').classList.add('off')}})();</script>
 </body></html>
