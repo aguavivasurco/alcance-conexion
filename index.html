@@ -4309,6 +4309,12 @@ html[data-th=dark] #ialc .rsl .sb,html[data-th=dark] #ialc .rsl .mnv2{background
 body:has(#vin.on[data-v="10"]) #hd #dact{display:flex!important}
 html[data-th=dark] #dact b{color:#fff}
 #dact .dg,#dact b *{color:inherit!important;font:inherit!important}
+#ihom .hct2{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 10px}
+#ihom .hct2 b{font:600 14px 'Plus Jakarta Sans',sans-serif;color:#111}
+#ihom .hct2 span{font:500 12px 'Plus Jakarta Sans',sans-serif;color:#9a9ca5}
+#ihom .hdx{font:500 10.5px 'Plus Jakarta Sans',sans-serif;fill:#a8abb3}
+#ihom .hdx.hdl{fill:#111;font-weight:600}
+#ihom .hc1c .hwl{font:600 12px 'Plus Jakarta Sans',sans-serif!important;fill:#fff}
 </style>
 </head>
 <body><script>try{localStorage.setItem("igok","1");localStorage.setItem("igperf","1");localStorage.removeItem("igwho")}catch(e){}window.PERF="1";</script>
@@ -6487,19 +6493,20 @@ function homUI(){
  var tot=0,tc=0;ks.forEach(function(k){tot+=wk[k].a;tc+=wk[k].c});
  var L=ks[ks.length-1],P=ks.length>1?ks[ks.length-2]:0,la=wk[L].a,pa=P?wk[P].a:0;
  // alcanzados por semana: línea morada limpia, estilo tarjeta centrada
- var CW=Math.max(250,(document.getElementById('ihom').clientWidth||340)-44),H=96,pl=10,pr=10,pt=30,pb=8,mx=1,mn=1e9;ks.forEach(function(k){mx=Math.max(mx,wk[k].a);mn=Math.min(mn,wk[k].a)});
- var lb=String(la),dl=P?la-pa:null,ds=dl===null?'':(dl>0?'+'+dl:dl<0?'−'+Math.abs(dl):'±0'),bw=Math.round(lb.length*7.6+(ds?ds.length*6.6+6:0)+18),rr=bw+6,stp=30,W=Math.max(CW,pl+pr+rr+(ks.length-1)*stp);
+ var CW=Math.max(250,(document.getElementById('ihom').clientWidth||340)-44),H=116,pl=12,pr=10,pt=30,pb=28,mx=1,mn=1e9;ks.forEach(function(k){mx=Math.max(mx,wk[k].a);mn=Math.min(mn,wk[k].a)});
+ var lb=String(la),dl=P?la-pa:null,ds=dl===null?'':(dl>0?'+'+dl:dl<0?'−'+Math.abs(dl):'±0'),bw=Math.round(lb.length*7.6+18),rr=bw+6,stp=42,W=Math.max(CW,pl+pr+rr+(ks.length-1)*stp);
  function X(i){return pl+(ks.length==1?(W-pl-pr-rr)/2:i*(W-pl-pr-rr)/(ks.length-1))}
  var pts=ks.map(function(k,i){return [X(i),pt+(H-pt-pb)*(1-wk[k].a/mx)]}),lp=pts[pts.length-1];
- var d='M'+pts.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' L');
+ var d='M'+pts[0][0].toFixed(1)+','+pts[0][1].toFixed(1);for(var q=1;q<pts.length;q++){var a0=pts[q-1],a1=pts[q],mxq=((a0[0]+a1[0])/2).toFixed(1);d+=' C'+mxq+','+a0[1].toFixed(1)+' '+mxq+','+a1[1].toFixed(1)+' '+a1[0].toFixed(1)+','+a1[1].toFixed(1)}
+ var yb=(H-pb).toFixed(1),da=d+' L'+lp[0].toFixed(1)+','+yb+' L'+pts[0][0].toFixed(1)+','+yb+' Z';
  var bh=21,tl=9,bx=lp[0]-1,by=Math.max(0,lp[1]-7-tl-bh),r5=5;
- var sv='<svg width="'+W+'" height="'+H+'" class="hln">'
-  +'<path d="'+d+'" fill="none" stroke="#7c3aed" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>'
-  +'<circle cx="'+lp[0]+'" cy="'+lp[1]+'" r="4.5" fill="#fff" stroke="#7c3aed" stroke-width="2.6"/>'
+ var sv='<svg width="'+W+'" height="'+H+'" class="hln"><defs><linearGradient id="hgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c3aed" stop-opacity=".28"/><stop offset="1" stop-color="#7c3aed" stop-opacity=".03"/></linearGradient></defs><path d="'+da+'" fill="url(#hgA)"/>'
+  +ks.map(function(k,i){return '<text x="'+X(i).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle" class="hdx'+(i==ks.length-1?' hdl':'')+'">'+(k%100)+' '+M3[Math.floor(k/100)%100-1].toLowerCase()+'</text>'}).join('')+'<path d="'+d+'" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'+pts.slice(0,-1).map(function(p){return '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3" fill="#7c3aed"/>'}).join('')
+  +'<circle cx="'+lp[0]+'" cy="'+lp[1]+'" r="4.5" fill="#fff" stroke="#7c3aed" stroke-width="2.2"/>'
   +'<path d="M'+(bx+r5)+','+by+' H'+(bx+bw-r5)+' Q'+(bx+bw)+','+by+' '+(bx+bw)+','+(by+r5)+' V'+(by+bh-r5)+' Q'+(bx+bw)+','+(by+bh)+' '+(bx+bw-r5)+','+(by+bh)+' H'+(bx+11)+' L'+bx+','+(by+bh+tl)+' V'+(by+r5)+' Q'+bx+','+by+' '+(bx+r5)+','+by+' Z" fill="#7c3aed"/>'
-  +'<text x="'+(bx+9)+'" y="'+(by+14.6)+'" class="hwl">'+lb+(ds?'<tspan class="hwd2" dx="5">'+ds+'</tspan>':'')+'</text></svg>';
+  +'<text x="'+(bx+9)+'" y="'+(by+14.6)+'" class="hwl">'+lb+'</text></svg>';
  var vl=(typeof LBLD!='undefined'&&LBLD.r)||'Red',YY=Math.floor(L/10000);
- var h='<div class="hcd hc1 hc1s hc1c"><div class="hct"><b>'+YY+'</b><span>Alcance semanal</span></div><div class="hsc" id="hsc"><div class="hsw" style="width:'+W+'px">'+sv+'</div></div></div>';
+ var h='<div class="hcd hc1 hc1s hc1c"><div class="hct2"><b>Alcance semanal</b><span>'+esc2(vl)+' · '+YY+'</span></div><div class="hsc" id="hsc"><div class="hsw" style="width:'+W+'px">'+sv+'</div></div></div>';
  // donuts reportes por turno (último domingo)
  var TU=['8AM','10AM','12PM','6PM'];
  function ring(p,sz,sw,col){var r=(sz-sw)/2,c=2*Math.PI*r;return '<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 '+sz+' '+sz+'"><circle cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" fill="none" stroke="#e3e5e9" stroke-width="'+sw+'"/><circle cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" fill="none" stroke="'+(col||'#7c3aed')+'" stroke-width="'+sw+'" stroke-linecap="round" stroke-dasharray="'+(c*p)+' '+c+'" transform="rotate(-90 '+sz/2+' '+sz/2+')"/></svg>'}
