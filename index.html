@@ -4371,6 +4371,13 @@ html[data-th=dark] #ihom .hk3 b{color:#fff}
 #ihom .hpq b{width:32px;flex:none;text-align:right;color:#111;font-weight:600}
 #ihom .hpr2{gap:13px!important;margin-top:4px}
 html[data-th=dark] #ihom .hpq b{color:#fff}
+#ihom .hal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:10px;margin:0 0 4px}
+#ihom .hal::-webkit-scrollbar{display:none}
+#ihom .hal>.hcd{flex:0 0 100%;scroll-snap-align:center;margin:0;box-sizing:border-box}
+#ihom .hal .hsc{overflow:hidden!important}
+#ihom .hdots{display:flex;justify-content:center;gap:5px;margin:6px 0 10px}
+#ihom .hdots i{width:5px;height:5px;border-radius:50%;background:#d5d8de;transition:all .2s}
+#ihom .hdots i.on{background:#7c3aed;width:14px;border-radius:9px}
 </style>
 </head>
 <body><script>try{localStorage.setItem("igok","1");localStorage.setItem("igperf","1");localStorage.removeItem("igwho")}catch(e){}window.PERF="1";</script>
@@ -6550,20 +6557,23 @@ function homUI(){window.__homUI=homUI;
  var L=ks[ks.length-1],P=ks.length>1?ks[ks.length-2]:0,la=wk[L].a,pa=P?wk[P].a:0;
  // alcanzados por semana: línea morada limpia, estilo tarjeta centrada
  var HLW=2,HPR=1,HST=20;
- var CW=Math.max(250,(document.getElementById('ihom').clientWidth||340)-44),H=116,pl=12,pr=10,pt=26,pb=28,mx=1,mn=1e9;ks.forEach(function(k){mx=Math.max(mx,wk[k].a);mn=Math.min(mn,wk[k].a)});
- var lb=String(la),dl=P?la-pa:null,ds=dl===null?'':(dl>0?'+'+dl:dl<0?'−'+Math.abs(dl):'±0'),bw=Math.round(lb.length*7.6+18),rr=14,stp=HST,W=pl+pr+rr+(ks.length-1)*stp;if(W<CW)pl+=CW-W,W=CW;
+ function mkW(pred,gid){var wk={};ks.forEach(function(k){wk[k]={a:0,c:0}});F.forEach(function(f){if(pred(f.r)){wk[f.dk].a++}});var la=wk[L].a;
+ var CW0=Math.max(250,(document.getElementById('ihom').clientWidth||340)-44),CW=CW0,H=116,pl=12,pr=10,pt=26,pb=28,mx=1,mn=1e9;ks.forEach(function(k){mx=Math.max(mx,wk[k].a);mn=Math.min(mn,wk[k].a)});
+ var lb=String(la),dl=P?la-pa:null,ds=dl===null?'':(dl>0?'+'+dl:dl<0?'−'+Math.abs(dl):'±0'),bw=Math.round(lb.length*7.6+18),rr=14,stp=ks.length>1?Math.min(HST,(CW-pl-pr-rr)/(ks.length-1)):HST,W=pl+pr+rr+(ks.length-1)*stp;if(W<CW)pl+=CW-W,W=CW;var EV=Math.max(2,Math.ceil(44/stp));
  function X(i){return pl+(ks.length==1?(W-pl-pr-rr)/2:i*(W-pl-pr-rr)/(ks.length-1))}
  var pts=ks.map(function(k,i){return [X(i),pt+(H-pt-pb)*(1-wk[k].a/mx)]}),lp=pts[pts.length-1];
  var d='M'+pts[0][0].toFixed(1)+','+pts[0][1].toFixed(1);for(var q=1;q<pts.length;q++){var a0=pts[q-1],a1=pts[q],mxq=((a0[0]+a1[0])/2).toFixed(1);d+=' C'+mxq+','+a0[1].toFixed(1)+' '+mxq+','+a1[1].toFixed(1)+' '+a1[0].toFixed(1)+','+a1[1].toFixed(1)}
  var yb=(H-pb).toFixed(1),da=d+' L'+lp[0].toFixed(1)+','+yb+' L'+pts[0][0].toFixed(1)+','+yb+' Z';
  var bh=21,tl=9,bx=lp[0]-1,by=Math.max(0,lp[1]-7-tl-bh),r5=5;
- var sv='<svg width="'+W+'" height="'+H+'" class="hln"><defs><linearGradient id="hgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c3aed" stop-opacity=".28"/><stop offset="1" stop-color="#7c3aed" stop-opacity=".03"/></linearGradient></defs><path d="'+da+'" fill="url(#hgA)"/>'
-  +ks.map(function(k,i){if((ks.length-1-i)%2)return '';return '<text x="'+X(i).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle" class="hdx">'+(k%100)+' '+M3[Math.floor(k/100)%100-1].toLowerCase()+'</text>'}).join('')+'<path d="'+d+'" fill="none" stroke="#7c3aed" stroke-width="'+HLW+'" class="hlp" stroke-linejoin="round" stroke-linecap="round"/>'+pts.slice(0,-1).map(function(p){return '<circle class="hpt" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+HPR+'" fill="#7c3aed"/>'}).join('')
+ var sv='<svg width="'+W+'" height="'+H+'" class="hln"><defs><linearGradient id="hgA'+gid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c3aed" stop-opacity=".28"/><stop offset="1" stop-color="#7c3aed" stop-opacity=".03"/></linearGradient></defs><path d="'+da+'" fill="url(#hgA'+gid+')"/>'
+  +ks.map(function(k,i){if((ks.length-1-i)%EV)return '';return '<text x="'+X(i).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle" class="hdx">'+(k%100)+' '+M3[Math.floor(k/100)%100-1].toLowerCase()+'</text>'}).join('')+'<path d="'+d+'" fill="none" stroke="#7c3aed" stroke-width="'+HLW+'" class="hlp" stroke-linejoin="round" stroke-linecap="round"/>'+pts.slice(0,-1).map(function(p){return '<circle class="hpt" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+HPR+'" fill="#7c3aed"/>'}).join('')
   +'<circle cx="'+lp[0]+'" cy="'+lp[1]+'" r="3" fill="#7c3aed"/>'
   +'<text x="'+lp[0].toFixed(1)+'" y="'+(lp[1]-9).toFixed(1)+'" text-anchor="middle" class="hwl">'+lb+'</text>'+pts.slice(0,-1).map(function(p,i){return '<circle class="hht" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="13" fill="transparent" data-x="'+p[0].toFixed(1)+'" data-y="'+p[1].toFixed(1)+'" data-t="'+(ks[i]%100)+' '+M3[Math.floor(ks[i]/100)%100-1].toLowerCase()+': '+wk[ks[i]].a+'"/>'}).join('')+'<g class="htp"></g></svg>';
+ return sv}
  var vl=(typeof LBLD!='undefined'&&LBLD.r)||'Red',YY=Math.floor(L/10000);
+ var SL=[[vl,function(){return true}],['Mujeres',function(r){return r.red=='Mujeres'}],['Hombres',function(r){return r.red=='Hombres'}]].concat(['8AM','10AM','12PM','6PM'].map(function(t){return [t,function(r){return r.tl==t}]}));
  var YK=Math.floor(L/10000),fk=F.filter(function(f){return f.y==YK}),ka=fk.length,kc=fk.filter(function(f){return f.r.est=='Conectado'}).length;
- var h='<div class="hkh">'+esc2(vl)+' · '+YK+'</div><div class="hk3"><div class="hcd"><span>Alcanzados</span><b>'+ka+'</b></div><div class="hcd"><span>Conectados</span><b>'+kc+'</b></div><div class="hcd"><span>Efectividad</span><b>'+(ka?Math.round(kc/ka*100):0)+'%</b></div></div>'+'<div class="hcd hc1 hc1s hc1c"><div class="hct2"><b>Alcance semanal</b><span>'+esc2(vl)+' · '+YY+'</span></div><div class="hsc" id="hsc"><div class="hsw" style="width:'+W+'px">'+sv+'</div></div></div>';
+ var h='<div class="hkh">'+esc2(vl)+' · '+YK+'</div><div class="hk3"><div class="hcd"><span>Alcanzados</span><b>'+ka+'</b></div><div class="hcd"><span>Conectados</span><b>'+kc+'</b></div><div class="hcd"><span>Efectividad</span><b>'+(ka?Math.round(kc/ka*100):0)+'%</b></div></div>'+'<div class="hal">'+SL.map(function(x,n){return '<div class="hcd hc1 hc1s hc1c"><div class="hct2"><b>Alcance semanal</b><span>'+esc2(x[0])+' · '+YY+'</span></div><div class="hsc"><div class="hsw">'+mkW(x[1],n)+'</div></div></div>'}).join('')+'</div><div class="hdots">'+SL.map(function(x,n){return '<i'+(n?'':' class="on"')+'></i>'}).join('')+'</div>';
  // alcance mensual (barras ene-dic)
  (function(){var YM=Math.floor(L/10000),mc=[0,0,0,0,0,0,0,0,0,0,0,0];F.forEach(function(f){if(f.y==YM){var m=Math.floor(f.dk/100)%100;if(m>=1&&m<=12)mc[m-1]++}});var mm=Math.max(1,Math.max.apply(null,mc)),m0=mc.findIndex(function(v){return v>0}),m1=11-mc.slice().reverse().findIndex(function(v){return v>0});if(m0<0){m0=0;m1=0}
   h+='<div class="hcd hmc"><div class="hct2"><b>Alcance mensual</b><span>'+esc2(vl)+' · '+YM+'</span></div><div class="hmb">'+mc.map(function(v,i){if(i<m0||i>m1)return '';var hp=Math.round(v/mm*78);return '<div class="hmx"><div class="hmt">'+(v?'<i style="height:'+Math.max(hp,12)+'%"><b>'+v+'</b></i>':'')+'</div><span>'+M3[i].toLowerCase()+'</span></div>'}).join('')+'</div></div>'})();
@@ -7101,4 +7111,5 @@ var mo=new MutationObserver(function(){var c=document.getElementById('hsc');if(c
 <script>document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('#ihom .hht');var sv=e.target.closest&&e.target.closest('#ihom .hln');if(!sv)return;var g=sv.querySelector('.htp');if(!g)return;if(!c){g.innerHTML='';return}
 var x=+c.dataset.x,y=+c.dataset.y,W=+sv.getAttribute('width'),t=c.dataset.t,tw=t.length*6.2,ax='middle';if(x-tw/2<2)ax='start';else if(x+tw/2>W-2)ax='end';
 g.innerHTML='<text x="'+x+'" y="'+Math.max(11,y-9)+'" text-anchor="'+ax+'">'+t+'</text><circle cx="'+x+'" cy="'+y+'" r="3.5" fill="#7c3aed"/>'});</script>
+<script>document.addEventListener('scroll',function(e){var a=e.target;if(!a.classList||!a.classList.contains('hal'))return;var n=Math.round(a.scrollLeft/(a.clientWidth+10)),d=a.nextElementSibling;if(d&&d.classList.contains('hdots'))[].forEach.call(d.children,function(x,i){x.classList.toggle('on',i==n)})},true);</script>
 </body></html>
