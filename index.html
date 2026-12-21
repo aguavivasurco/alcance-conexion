@@ -4416,6 +4416,12 @@ html[data-th=dark] #ialc .amn b{color:#fff}html[data-th=dark] #ialc .amw .amr{bo
 #ialc .arp button[disabled]{opacity:.5}
 #ialc .amn span .amt{font-style:normal;font-weight:700;color:#55595f;margin-right:6px}
 #ialc .amn span .amt::after{content:'·';margin-left:6px;color:#c4c7cd;font-weight:500}
+#ialc .amw .amr{display:grid!important;grid-template-columns:30px minmax(0,1.15fr) 38px minmax(0,1fr);gap:10px!important;padding:9px 2px!important}
+#ialc .amw .amv{width:30px;height:30px;font-size:11px}
+#ialc .aml{font:700 13px 'Plus Jakarta Sans',sans-serif;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ialc .amtp{font:600 12px 'Plus Jakarta Sans',sans-serif;color:#8a8d96}
+#ialc .ami{font:500 13px 'Plus Jakarta Sans',sans-serif;color:#8a8d96;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-th=dark] #ialc .aml{color:#fff}
 </style>
 </head>
 <body><script>try{localStorage.setItem("igok","1");localStorage.setItem("igperf","1");localStorage.removeItem("igwho")}catch(e){}window.PERF="1";</script>
@@ -6580,7 +6586,7 @@ function almUI(){var rows=alcBase();
  var L=rows.map(function(f){var r=f.r,a=LA(r),tp=String(r.tp||'').trim().toUpperCase();return {l:a,t:/^AMG/.test(tp)?'AMG':/^A1/.test(tp)?'A1':'',i:String(r.inv||'').trim()}}).sort(function(a,b){return (cnt[b.l]-cnt[a.l])||a.l.localeCompare(b.l)||a.i.localeCompare(b.i)});
  function ini(n){var p=String(n).replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ ]/g,'').trim().split(/\s+/);return ((p[0]||'')[0]||'')+((p[1]||'')[0]||'')}
  window.__ALR=rows;h+='<div class="arp"><button type="button" data-arp="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>Reporte 1</button><button type="button" data-arp="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>Reporte 2</button></div><div class="atw zcl amw">';
- h+=L.map(function(x){return '<div class="amr"><span class="amv">'+esc2(ini(x.l).toUpperCase())+'</span><div class="amn"><b>'+esc2(x.l)+'</b><span>'+(x.t?'<i class="amt">'+x.t+'</i>':'')+esc2(x.i||'—')+'</span></div></div>'}).join('');
+ h+=L.map(function(x){return '<div class="amr"><span class="amv">'+esc2(ini(x.l).toUpperCase())+'</span><b class="aml">'+esc2(x.l)+'</b><span class="amtp">'+(x.t||'—')+'</span><span class="ami">'+esc2(x.i||'—')+'</span></div>'}).join('');
  if(!L.length)h+='<div class="zte">Sin nuevos para esta selección.</div>';
  return h+'</div>'}
 function alcUI(){if(document.body.classList.contains('alm'))return almUI();var qq=nrm(AQ),rows=alcBase().filter(function(f){if(AST&&f.r.est!=AST)return false;if(ASEL){if(ASEL[1]=='Invitado'?f.r.inv!==ASEL[0]:lname(f.r)!==ASEL[0])return false}if(qq&&(nrm(f.r.inv)+' '+nrm(lname(f.r))+' '+nrm(f.r.lid)).indexOf(qq)<0)return false;return true});
