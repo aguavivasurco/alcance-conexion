@@ -7119,5 +7119,13 @@ var mo=new MutationObserver(function(){var c=document.getElementById('hsc');if(c
 <script>document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('#ihom .hht');var sv=e.target.closest&&e.target.closest('#ihom .hln');if(!sv)return;var g=sv.querySelector('.htp');if(!g)return;if(!c){g.innerHTML='';return}
 var x=+c.dataset.x,y=+c.dataset.y,W=+sv.getAttribute('width'),t=c.dataset.t,tw=t.length*6.2,ax='middle';if(x-tw/2<2)ax='start';else if(x+tw/2>W-2)ax='end';
 g.innerHTML='<text x="'+x+'" y="'+Math.max(11,y-9)+'" text-anchor="'+ax+'">'+t+'</text><circle cx="'+x+'" cy="'+y+'" r="3.5" fill="#7c3aed"/>'});</script>
-<script>(function(){function go(){var hm=document.getElementById('ihom');if(!hm)return setTimeout(go,400);var f=function(){hm.querySelectorAll('.hal[data-end]').forEach(function(a){if(!a._e){a._e=1;a.scrollLeft=a.scrollWidth}})};new MutationObserver(f).observe(hm,{childList:true,subtree:true});f()}go()})();</script>
+<script>(function(){var P={};function st(a){return a.clientWidth+10}
+function go(){var hm=document.getElementById('ihom');if(!hm)return setTimeout(go,400);
+ var f=function(){hm.querySelectorAll('.hal').forEach(function(a,i){if(a._e)return;a._e=1;a._i=i;var p=P[i];if(p==null&&a.hasAttribute('data-end'))p=a.children.length-1;if(p){a.style.scrollBehavior='auto';a.scrollLeft=p*st(a)}})};
+ new MutationObserver(f).observe(hm,{childList:true,subtree:true});f();
+ hm.addEventListener('scroll',function(e){var a=e.target;if(!a.classList||!a.classList.contains('hal')||a._i==null)return;P[a._i]=Math.round(a.scrollLeft/st(a))},true);
+ function reset(a){var d=a.hasAttribute('data-end')?a.children.length-1:0;P[a._i]=d;a.scrollTo({left:d*st(a),behavior:'smooth'})}
+ var lt=0,la=null;hm.addEventListener('touchend',function(e){var a=e.target.closest&&e.target.closest('.hal');if(!a)return;var t=Date.now();if(a==la&&t-lt<320){reset(a);lt=0;e.preventDefault()}else{lt=t;la=a}},{passive:false});
+ hm.addEventListener('dblclick',function(e){var a=e.target.closest&&e.target.closest('.hal');if(a)reset(a)})}
+go()})();</script>
 </body></html>
