@@ -4387,6 +4387,8 @@ html[data-th=dark] #ihom .hpq b{color:#fff}
 #ihom .hmt i,#ihom .hvt i{transition:height .38s cubic-bezier(.2,.8,.2,1);height:0;overflow:hidden}
 #ihom .hpb i{transition:width .38s cubic-bezier(.2,.8,.2,1)}
 #ihom .hbx{display:flex;flex-direction:column}
+#ihom .hab .hpb{height:9px!important}
+#ihom .hab .hpr2{gap:16px!important}
 </style>
 </head>
 <body><script>try{localStorage.setItem("igok","1");localStorage.setItem("igperf","1");localStorage.removeItem("igwho")}catch(e){}window.PERF="1";</script>
@@ -6591,8 +6593,8 @@ function homUI(){window.__homUI=homUI;
   h+='<div class="hcd hmc hab" data-a="m"><div class="hct2"><b>Alcance mensual</b><span class="han">'+esc2(HA.m.names[0])+'</span></div><div class="hmb">'+VS[0].map(function(v,i){return '<div class="hmx"><div class="hmt"><i><b></b></i></div><span>'+M3[m0+i].toLowerCase()+'</span></div>'}).join('')+'</div></div>'})();
  // por turno (Red/Mujeres/Hombres, última semana) y % de reporte por mes
  (function(){var T4=['8AM','10AM','12PM','6PM'],dlw=F.filter(function(f){return f.dk==L}),YA=Math.floor(L/10000),fya=F.filter(function(f){return f.y==YA});
-  var S3=SL.slice(0,3);HA.t={kind:'bar',sel:'.hvt i',k:100,mn:14,names:S3.map(function(x){return x[0]}),vals:S3.map(function(x){return T4.map(function(t){return dlw.filter(function(f){return f.r.tl==t&&x[1](f.r)}).length})})};
-  var A1='<div class="hcd hbx hab" data-a="t"><div class="hhd"><b>Por turno</b><span>'+fd(L).toLowerCase()+'</span></div><div class="hsb han">'+esc2(HA.t.names[0])+'</div><div class="hvb">'+T4.map(function(t){return '<div class="hvc"><div class="hvt"><i><b></b></i></div><span>'+t+'</span></div>'}).join('')+'</div></div>';
+  HA.t={kind:'bar',end:1,sel:'.hvt i',k:100,mn:20,names:ks.map(function(k){return fd(k).toLowerCase()}),vals:ks.map(function(k){return T4.map(function(t){return F.filter(function(f){return f.dk==k&&f.r.tl==t}).length})})};
+  var A1='<div class="hcd hbx hab" data-a="t"><div class="hhd"><b>Por turno</b><span class="han">'+fd(L).toLowerCase()+'</span></div><div class="hvb">'+T4.map(function(t){return '<div class="hvc"><div class="hvt"><i><b></b></i></div><span>'+t+'</span></div>'}).join('')+'</div></div>';
   var ms=[];fya.forEach(function(f){var m=Math.floor(f.dk/100)%100;if(ms.indexOf(m)<0)ms.push(m)});ms.sort(function(a,b){return a-b});if(!ms.length)ms=[Math.floor(L/100)%100];
   HA.r={kind:'hbar',end:1,names:ms.map(function(m){return M3[m-1].toLowerCase()}),vals:ms.map(function(m){var fm=fya.filter(function(f){return Math.floor(f.dk/100)%100==m});return T4.map(function(t){var a=fm.filter(function(f){return f.r.tl==t}),n=a.length,r=a.filter(function(f){return f.r.est!='Sin reportar'}).length;return n?Math.round(r/n*100):null})})};
   var A2='<div class="hcd hab" data-a="r"><div class="hhd"><b>Reporte</b><span class="han">'+HA.r.names[ms.length-1]+'</span></div><div class="hpr2">'+T4.map(function(t){return '<div class="hpq"><span>'+t+'</span><div class="hpb"><i></i></div><b></b></div>'}).join('')+'</div></div>';
@@ -7140,6 +7142,11 @@ function ap(c,n,an){var A=(window.__HA||{})[c.dataset.a];if(!A)return;n=Math.max
    c._ys=ys;if(k<1)c._raf=requestAnimationFrame(fr)})(t0)}
  else if(A.kind=='bar'){var mx2=Math.max(1,Math.max.apply(null,V));c.querySelectorAll(A.sel).forEach(function(e,i){var v=V[i]||0;if(!an)e.style.transition='none';e.style.height=(v?Math.max(Math.round(v/mx2*A.k),A.mn):0)+'%';e.querySelector('b').textContent=v||'';if(!an){e.offsetHeight;e.style.transition=''}})}
  else{c.querySelectorAll('.hpq').forEach(function(r,i){var p=V[i],e=r.querySelector('.hpb i');if(!an)e.style.transition='none';e.style.width=(p||0)+'%';r.querySelector('b').textContent=p==null?'—':p+'%';if(!an){e.offsetHeight;e.style.transition=''}})}}
+var FS={w:'.hsc',m:'.hmb',t:'.hvb',r:'.hpr2'};
+function flip(c,n){var A=(window.__HA||{})[c.dataset.a];if(!A)return;n=Math.max(0,Math.min(A.vals.length-1,n));var cur=c._n||0;if(n==cur||c._fl)return;var el=c.querySelector(FS[c.dataset.a]);if(!el||!el.animate){ap(c,n,true);return}
+ c._fl=1;var fw=n>cur,o1=fw?'left center':'right center',o2=fw?'right center':'left center';el.style.transformOrigin=o1;
+ var a1=el.animate([{transform:'perspective(700px) rotateY(0deg)',opacity:1},{transform:'perspective(700px) rotateY('+(fw?-90:90)+'deg)',opacity:.4}],{duration:230,easing:'cubic-bezier(.4,0,.8,.4)'});
+ a1.onfinish=function(){ap(c,n,false);el.style.transformOrigin=o2;var a2=el.animate([{transform:'perspective(700px) rotateY('+(fw?90:-90)+'deg)',opacity:.4},{transform:'perspective(700px) rotateY(0deg)',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.6,.3,1)'});a2.onfinish=function(){c._fl=0}}}
 function def(c){var A=(window.__HA||{})[c.dataset.a];return A&&A.end?A.vals.length-1:0}
 function go(){var hm=document.getElementById('ihom');if(!hm)return setTimeout(go,400);
  var f=function(){hm.querySelectorAll('.hab').forEach(function(c){if(c._ok)return;c._ok=1;var n=P[c.dataset.a];ap(c,n==null?def(c):n,false)})};
@@ -7147,10 +7154,10 @@ function go(){var hm=document.getElementById('ihom');if(!hm)return setTimeout(go
  var sx=0,sy=0,sc=null,lt=0,la=null;
  hm.addEventListener('touchstart',function(e){sc=e.target.closest&&e.target.closest('.hab');if(!sc)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
  hm.addEventListener('touchend',function(e){if(!sc)return;var c=sc;sc=null;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
-  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3){ap(c,(c._n||0)+(dx<0?1:-1),true);lt=0;return}
-  if(Math.abs(dx)<10&&Math.abs(dy)<10){var n=Date.now();if(c==la&&n-lt<320){ap(c,def(c),true);lt=0;e.preventDefault()}else{lt=n;la=c}}},{passive:false});
+  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3){flip(c,(c._n||0)+(dx<0?1:-1));lt=0;return}
+  if(Math.abs(dx)<10&&Math.abs(dy)<10){var n=Date.now();if(c==la&&n-lt<320){flip(c,def(c));lt=0;e.preventDefault()}else{lt=n;la=c}}},{passive:false});
  var mx0=null,mc=null;hm.addEventListener('mousedown',function(e){mc=e.target.closest&&e.target.closest('.hab');mx0=e.clientX});
- hm.addEventListener('mouseup',function(e){if(!mc)return;var dx=e.clientX-mx0;if(Math.abs(dx)>40)ap(mc,(mc._n||0)+(dx<0?1:-1),true);mc=null});
- hm.addEventListener('dblclick',function(e){var c=e.target.closest&&e.target.closest('.hab');if(c)ap(c,def(c),true)})}
+ hm.addEventListener('mouseup',function(e){if(!mc)return;var dx=e.clientX-mx0;if(Math.abs(dx)>40)flip(mc,(mc._n||0)+(dx<0?1:-1));mc=null});
+ hm.addEventListener('dblclick',function(e){var c=e.target.closest&&e.target.closest('.hab');if(c)flip(c,def(c))})}
 go()})();</script>
 </body></html>
