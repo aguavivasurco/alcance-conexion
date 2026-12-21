@@ -4371,13 +4371,18 @@ html[data-th=dark] #ihom .hk3 b{color:#fff}
 #ihom .hpq b{width:32px;flex:none;text-align:right;color:#111;font-weight:600}
 #ihom .hpr2{gap:13px!important;margin-top:4px}
 html[data-th=dark] #ihom .hpq b{color:#fff}
-#ihom .hal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:10px;margin:0 0 4px}
+#ihom .hal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:10px;margin:0 0 10px}
 #ihom .hal::-webkit-scrollbar{display:none}
 #ihom .hal>.hcd{flex:0 0 100%;scroll-snap-align:center;margin:0;box-sizing:border-box}
 #ihom .hal .hsc{overflow:hidden!important}
 #ihom .hdots{display:flex;justify-content:center;gap:5px;margin:6px 0 10px}
 #ihom .hdots i{width:5px;height:5px;border-radius:50%;background:#d5d8de;transition:all .2s}
 #ihom .hdots i.on{background:#7c3aed;width:14px;border-radius:9px}
+#ihom .hg2a{align-items:stretch}
+#ihom .hg2a .hal{margin:0 0 10px;min-width:0}
+#ihom .hg2a .hal>.hcd{display:flex;flex-direction:column}
+#ihom .hsb{font:500 11px 'Plus Jakarta Sans',sans-serif;color:#9a9ca5;margin:-4px 0 4px}
+#ihom .hal+.hal{}
 </style>
 </head>
 <body><script>try{localStorage.setItem("igok","1");localStorage.setItem("igperf","1");localStorage.removeItem("igwho")}catch(e){}window.PERF="1";</script>
@@ -6573,17 +6578,20 @@ function homUI(){window.__homUI=homUI;
  var vl=(typeof LBLD!='undefined'&&LBLD.r)||'Red',YY=Math.floor(L/10000);
  var SL=[[vl,function(){return true}],['Mujeres',function(r){return r.red=='Mujeres'}],['Hombres',function(r){return r.red=='Hombres'}]].concat(['8AM','10AM','12PM','6PM'].map(function(t){return [t,function(r){return r.tl==t}]}));
  var YK=Math.floor(L/10000),fk=F.filter(function(f){return f.y==YK}),ka=fk.length,kc=fk.filter(function(f){return f.r.est=='Conectado'}).length;
- var h='<div class="hkh">'+esc2(vl)+' · '+YK+'</div><div class="hk3"><div class="hcd"><span>Alcanzados</span><b>'+ka+'</b></div><div class="hcd"><span>Conectados</span><b>'+kc+'</b></div><div class="hcd"><span>Efectividad</span><b>'+(ka?Math.round(kc/ka*100):0)+'%</b></div></div>'+'<div class="hal">'+SL.map(function(x,n){return '<div class="hcd hc1 hc1s hc1c"><div class="hct2"><b>Alcance semanal</b><span>'+esc2(x[0])+' · '+YY+'</span></div><div class="hsc"><div class="hsw">'+mkW(x[1],n)+'</div></div></div>'}).join('')+'</div><div class="hdots">'+SL.map(function(x,n){return '<i'+(n?'':' class="on"')+'></i>'}).join('')+'</div>';
- // alcance mensual (barras ene-dic)
- (function(){var YM=Math.floor(L/10000),mc=[0,0,0,0,0,0,0,0,0,0,0,0];F.forEach(function(f){if(f.y==YM){var m=Math.floor(f.dk/100)%100;if(m>=1&&m<=12)mc[m-1]++}});var mm=Math.max(1,Math.max.apply(null,mc)),m0=mc.findIndex(function(v){return v>0}),m1=11-mc.slice().reverse().findIndex(function(v){return v>0});if(m0<0){m0=0;m1=0}
-  h+='<div class="hcd hmc"><div class="hct2"><b>Alcance mensual</b><span>'+esc2(vl)+' · '+YM+'</span></div><div class="hmb">'+mc.map(function(v,i){if(i<m0||i>m1)return '';var hp=Math.round(v/mm*78);return '<div class="hmx"><div class="hmt">'+(v?'<i style="height:'+Math.max(hp,12)+'%"><b>'+v+'</b></i>':'')+'</div><span>'+M3[i].toLowerCase()+'</span></div>'}).join('')+'</div></div>'})();
- // 2 tarjetas: alcanzados por turno (barras) y % de reporte acumulado del año
+ var h='<div class="hkh">'+esc2(vl)+' · '+YK+'</div><div class="hk3"><div class="hcd"><span>Alcanzados</span><b>'+ka+'</b></div><div class="hcd"><span>Conectados</span><b>'+kc+'</b></div><div class="hcd"><span>Efectividad</span><b>'+(ka?Math.round(kc/ka*100):0)+'%</b></div></div>'+'<div class="hal">'+SL.map(function(x,n){return '<div class="hcd hc1 hc1s hc1c"><div class="hct2"><b>Alcance semanal</b><span>'+esc2(x[0])+' · '+YY+'</span></div><div class="hsc"><div class="hsw">'+mkW(x[1],n)+'</div></div></div>'}).join('')+'</div>';
+ // alcance mensual (álbum: Red, Mujeres, Hombres, turnos)
+ (function(){var YM=Math.floor(L/10000);function mcOf(pred){var mc=[0,0,0,0,0,0,0,0,0,0,0,0];F.forEach(function(f){if(f.y==YM&&pred(f.r)){var m=Math.floor(f.dk/100)%100;if(m>=1&&m<=12)mc[m-1]++}});return mc}
+  var ma=mcOf(function(){return true}),m0=ma.findIndex(function(v){return v>0}),m1=11-ma.slice().reverse().findIndex(function(v){return v>0});if(m0<0){m0=0;m1=0}
+  h+='<div class="hal">'+SL.map(function(x){var mc=mcOf(x[1]),mm=Math.max(1,Math.max.apply(null,mc));return '<div class="hcd hmc"><div class="hct2"><b>Alcance mensual</b><span>'+esc2(x[0])+' · '+YM+'</span></div><div class="hmb">'+mc.map(function(v,i){if(i<m0||i>m1)return '';var hp=Math.round(v/mm*78);return '<div class="hmx"><div class="hmt">'+(v?'<i style="height:'+Math.max(hp,12)+'%"><b>'+v+'</b></i>':'')+'</div><span>'+M3[i].toLowerCase()+'</span></div>'}).join('')+'</div></div>'}).join('')+'</div>'})();
+ // 2 álbumes: por turno (Red/Mujeres/Hombres, última semana) y % de reporte por mes
  (function(){var T4=['8AM','10AM','12PM','6PM'],dlw=F.filter(function(f){return f.dk==L}),YA=Math.floor(L/10000),fya=F.filter(function(f){return f.y==YA});
-  var cn=T4.map(function(t){return dlw.filter(function(f){return f.r.tl==t}).length}),cm=Math.max(1,Math.max.apply(null,cn));
-  var bars='<div class="hvb">'+T4.map(function(t,i){var hp=Math.round(cn[i]/cm*100);return '<div class="hvc"><div class="hvt"><i style="height:'+Math.max(hp,14)+'%">'+(cn[i]?'<b>'+cn[i]+'</b>':'')+'</i></div><span>'+t+'</span></div>'}).join('')+'</div>';
-  var rp=T4.map(function(t){var a=fya.filter(function(f){return f.r.tl==t}),n=a.length,r=a.filter(function(f){return f.r.est!='Sin reportar'}).length;return [t,n?Math.round(r/n*100):null]});
-  var pr='<div class="hpr2">'+rp.map(function(x){return '<div class="hpq"><span>'+x[0]+'</span><div class="hpb"><i style="width:'+(x[1]||0)+'%"></i></div><b>'+(x[1]===null?'—':x[1]+'%')+'</b></div>'}).join('')+'</div>';
-  h+='<div class="hg2"><div class="hcd hbx"><div class="hhd"><b>Por turno</b><span>'+fd(L).toLowerCase()+'</span></div>'+bars+'</div><div class="hcd"><div class="hhd"><b>Reporte</b><span>'+YA+'</span></div>'+pr+'</div></div>'})();
+  var S3=SL.slice(0,3);
+  var A1='<div class="hal">'+S3.map(function(x){var cn=T4.map(function(t){return dlw.filter(function(f){return f.r.tl==t&&x[1](f.r)}).length}),cm=Math.max(1,Math.max.apply(null,cn));
+   return '<div class="hcd hbx"><div class="hhd"><b>Por turno</b><span>'+fd(L).toLowerCase()+'</span></div><div class="hsb">'+esc2(x[0])+'</div><div class="hvb">'+T4.map(function(t,i){var hp=Math.round(cn[i]/cm*100);return '<div class="hvc"><div class="hvt">'+(cn[i]?'<i style="height:'+Math.max(hp,14)+'%"><b>'+cn[i]+'</b></i>':'')+'</div><span>'+t+'</span></div>'}).join('')+'</div></div>'}).join('')+'</div>';
+  var ms=[];fya.forEach(function(f){var m=Math.floor(f.dk/100)%100;if(ms.indexOf(m)<0)ms.push(m)});ms.sort(function(a,b){return a-b});
+  var A2='<div class="hal" data-end="1">'+ms.map(function(m){var fm=fya.filter(function(f){return Math.floor(f.dk/100)%100==m});
+   return '<div class="hcd"><div class="hhd"><b>Reporte</b><span>'+M3[m-1].toLowerCase()+'</span></div><div class="hpr2">'+T4.map(function(t){var a=fm.filter(function(f){return f.r.tl==t}),n=a.length,r=a.filter(function(f){return f.r.est!='Sin reportar'}).length,p=n?Math.round(r/n*100):null;return '<div class="hpq"><span>'+t+'</span><div class="hpb"><i style="width:'+(p||0)+'%"></i></div><b>'+(p===null?'—':p+'%')+'</b></div>'}).join('')+'</div></div>'}).join('')+'</div>';
+  h+='<div class="hg2 hg2a">'+A1+A2+'</div>'})();
  // donuts reportes por turno (último domingo)
  var TU=['8AM','10AM','12PM','6PM'];
  function ring(p,sz,sw,col){var r=(sz-sw)/2,c=2*Math.PI*r;return '<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 '+sz+' '+sz+'"><circle cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" fill="none" stroke="#e3e5e9" stroke-width="'+sw+'"/><circle cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" fill="none" stroke="'+(col||'#7c3aed')+'" stroke-width="'+sw+'" stroke-linecap="round" stroke-dasharray="'+(c*p)+' '+c+'" transform="rotate(-90 '+sz/2+' '+sz/2+')"/></svg>'}
@@ -7111,5 +7119,5 @@ var mo=new MutationObserver(function(){var c=document.getElementById('hsc');if(c
 <script>document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('#ihom .hht');var sv=e.target.closest&&e.target.closest('#ihom .hln');if(!sv)return;var g=sv.querySelector('.htp');if(!g)return;if(!c){g.innerHTML='';return}
 var x=+c.dataset.x,y=+c.dataset.y,W=+sv.getAttribute('width'),t=c.dataset.t,tw=t.length*6.2,ax='middle';if(x-tw/2<2)ax='start';else if(x+tw/2>W-2)ax='end';
 g.innerHTML='<text x="'+x+'" y="'+Math.max(11,y-9)+'" text-anchor="'+ax+'">'+t+'</text><circle cx="'+x+'" cy="'+y+'" r="3.5" fill="#7c3aed"/>'});</script>
-<script>document.addEventListener('scroll',function(e){var a=e.target;if(!a.classList||!a.classList.contains('hal'))return;var n=Math.round(a.scrollLeft/(a.clientWidth+10)),d=a.nextElementSibling;if(d&&d.classList.contains('hdots'))[].forEach.call(d.children,function(x,i){x.classList.toggle('on',i==n)})},true);</script>
+<script>(function(){function go(){var hm=document.getElementById('ihom');if(!hm)return setTimeout(go,400);var f=function(){hm.querySelectorAll('.hal[data-end]').forEach(function(a){if(!a._e){a._e=1;a.scrollLeft=a.scrollWidth}})};new MutationObserver(f).observe(hm,{childList:true,subtree:true});f()}go()})();</script>
 </body></html>
