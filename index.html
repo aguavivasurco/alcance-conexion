@@ -4357,6 +4357,14 @@ html[data-th=dark] #ihom .hvc b,html[data-th=dark] #ihom .hpt2 b{color:#fff}
 #ihom .hht{cursor:pointer}
 #ihom .htp text{font:600 11px 'Plus Jakarta Sans',sans-serif;fill:#6b6f7b}
 html[data-th=dark] #ihom .hk3 b{color:#fff}
+#ihom .hcd.hmc{background:var(--rb,#f5f6f8)!important;border-radius:14px;padding:14px 12px;margin:0 0 10px;box-sizing:border-box}
+#ihom .hmc .hct2{margin:0 0 10px}
+#ihom .hmb{display:flex;align-items:stretch;gap:4px;height:116px;font-family:'Plus Jakarta Sans',sans-serif}
+#ihom .hmx{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+#ihom .hmt{flex:1;width:100%;max-width:20px;display:flex;align-items:flex-end}
+#ihom .hmt i{display:flex;justify-content:center;width:100%;background:#7c3aed;border-radius:5px 5px 2px 2px}
+#ihom .hmt i b{font:600 9.5px 'Plus Jakarta Sans',sans-serif;color:rgba(255,255,255,.75);margin-top:3px}
+#ihom .hmx span{font-size:10px;font-weight:500;color:#a8abb3}
 </style>
 </head>
 <body><script>try{localStorage.setItem("igok","1");localStorage.setItem("igperf","1");localStorage.removeItem("igwho")}catch(e){}window.PERF="1";</script>
@@ -6550,6 +6558,9 @@ function homUI(){window.__homUI=homUI;
  var vl=(typeof LBLD!='undefined'&&LBLD.r)||'Red',YY=Math.floor(L/10000);
  var YK=Math.floor(L/10000),fk=F.filter(function(f){return f.y==YK}),ka=fk.length,kc=fk.filter(function(f){return f.r.est=='Conectado'}).length;
  var h='<div class="hkh">'+esc2(vl)+' · '+YK+'</div><div class="hk3"><div class="hcd"><span>Alcanzados</span><b>'+ka+'</b></div><div class="hcd"><span>Conectados</span><b>'+kc+'</b></div><div class="hcd"><span>Efectividad</span><b>'+(ka?Math.round(kc/ka*100):0)+'%</b></div></div>'+'<div class="hcd hc1 hc1s hc1c"><div class="hct2"><b>Alcance semanal</b><span>'+esc2(vl)+' · '+YY+'</span></div><div class="hsc" id="hsc"><div class="hsw" style="width:'+W+'px">'+sv+'</div></div></div>';
+ // alcance mensual (barras ene-dic)
+ (function(){var YM=Math.floor(L/10000),mc=[0,0,0,0,0,0,0,0,0,0,0,0];F.forEach(function(f){if(f.y==YM){var m=Math.floor(f.dk/100)%100;if(m>=1&&m<=12)mc[m-1]++}});var mm=Math.max(1,Math.max.apply(null,mc));
+  h+='<div class="hcd hmc"><div class="hct2"><b>Alcance mensual</b><span>'+esc2(vl)+' · '+YM+'</span></div><div class="hmb">'+mc.map(function(v,i){var hp=Math.round(v/mm*100);return '<div class="hmx"><div class="hmt">'+(v?'<i style="height:'+Math.max(hp,12)+'%"><b>'+v+'</b></i>':'')+'</div><span>'+M3[i].toLowerCase()+'</span></div>'}).join('')+'</div></div>'})();
  // 2 tarjetas: alcanzados por turno (barras) y % de reporte acumulado del año
  (function(){var T4=['8AM','10AM','12PM','6PM'],dlw=F.filter(function(f){return f.dk==L}),YA=Math.floor(L/10000),fya=F.filter(function(f){return f.y==YA});
   var cn=T4.map(function(t){return dlw.filter(function(f){return f.r.tl==t}).length}),cm=Math.max(1,Math.max.apply(null,cn));
