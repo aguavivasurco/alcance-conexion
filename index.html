@@ -4414,6 +4414,8 @@ html[data-th=dark] #ialc .amn b{color:#fff}html[data-th=dark] #ialc .amw .amr{bo
 #ialc .arp button svg{width:15px;height:15px}
 #ialc .arp button:active{background:#f5f6f8}
 #ialc .arp button[disabled]{opacity:.5}
+#ialc .amn span .amt{font-style:normal;font-weight:700;color:#55595f;margin-right:6px}
+#ialc .amn span .amt::after{content:'·';margin-left:6px;color:#c4c7cd;font-weight:500}
 </style>
 </head>
 <body><script>try{localStorage.setItem("igok","1");localStorage.setItem("igperf","1");localStorage.removeItem("igwho")}catch(e){}window.PERF="1";</script>
@@ -6573,11 +6575,12 @@ function lidX(r){var v=String(r.lid||'').trim();if(v&&v!='—')return v;try{var 
 function almUI(){var rows=alcBase();
  var ES=[['','Todos'],['Conectado','Conectado'],['No conectado','No conectado'],['No contesta','No contesta'],['Sin reportar','Sin reportar']];
  var h='';
- var m={};rows.forEach(function(f){var r=f.r,l=String(r.l12||'').trim();if(!l||l=='—')l=lidX(r)||'—';var tp=String(r.tp||'').trim().toUpperCase(),o=(m[l]=m[l]||{l:l,t:{},n:0});o.n++;if(/^AMG/.test(tp))o.t.AMG=1;else if(/^A1/.test(tp))o.t.A1=1});
- var L=Object.keys(m).map(function(k){return m[k]}).sort(function(a,b){return b.n-a.n||a.l.localeCompare(b.l)});
+ var LA=function(r){try{return window.__lidA?window.__lidA(r):(r.lid||'—')}catch(e){return r.lid||'—'}};
+ var cnt={};rows.forEach(function(f){var a=LA(f.r);cnt[a]=(cnt[a]||0)+1});
+ var L=rows.map(function(f){var r=f.r,a=LA(r),tp=String(r.tp||'').trim().toUpperCase();return {l:a,t:/^AMG/.test(tp)?'AMG':/^A1/.test(tp)?'A1':'',i:String(r.inv||'').trim()}}).sort(function(a,b){return (cnt[b.l]-cnt[a.l])||a.l.localeCompare(b.l)||a.i.localeCompare(b.i)});
  function ini(n){var p=String(n).replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ ]/g,'').trim().split(/\s+/);return ((p[0]||'')[0]||'')+((p[1]||'')[0]||'')}
  window.__ALR=rows;h+='<div class="arp"><button type="button" data-arp="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>Reporte 1</button><button type="button" data-arp="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>Reporte 2</button></div><div class="atw zcl amw">';
- h+=L.map(function(x){var t=(x.t.AMG&&x.t.A1)?'AMG y A1':x.t.AMG?'AMG':x.t.A1?'A1':'';return '<div class="amr"><span class="amv">'+esc2(ini(x.l).toUpperCase())+'</span><div class="amn"><b>'+esc2(x.l)+'</b>'+(t?'<span>'+t+'</span>':'')+'</div><em>'+x.n+'</em></div>'}).join('');
+ h+=L.map(function(x){return '<div class="amr"><span class="amv">'+esc2(ini(x.l).toUpperCase())+'</span><div class="amn"><b>'+esc2(x.l)+'</b><span>'+(x.t?'<i class="amt">'+x.t+'</i>':'')+esc2(x.i||'—')+'</span></div></div>'}).join('');
  if(!L.length)h+='<div class="zte">Sin nuevos para esta selección.</div>';
  return h+'</div>'}
 function alcUI(){if(document.body.classList.contains('alm'))return almUI();var qq=nrm(AQ),rows=alcBase().filter(function(f){if(AST&&f.r.est!=AST)return false;if(ASEL){if(ASEL[1]=='Invitado'?f.r.inv!==ASEL[0]:lname(f.r)!==ASEL[0])return false}if(qq&&(nrm(f.r.inv)+' '+nrm(lname(f.r))+' '+nrm(f.r.lid)).indexOf(qq)<0)return false;return true});
@@ -7203,7 +7206,7 @@ go()})();</script>
 var PU='#7c3aed',FF="'Plus Jakarta Sans','Manrope',sans-serif";
 function ck(c){c=String(c||'').toUpperCase();var o='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ',a=[];for(var i=0;i<c.length;i++){var x=o.indexOf(c[i]);a.push(x<0?-1:x)}return a}
 function cmp(a,b){var x=ck(a),y=ck(b);for(var i=0;i<Math.max(x.length,y.length);i++){var p=x[i]==null?-2:x[i],q=y[i]==null?-2:y[i];if(p!=q)return p-q}return 0}
-function lid(r){var v=String(r.lid||'').trim();if(v&&v!='—')return v;try{var L=(typeof LD!='undefined'&&LD&&LD.length)?LD:(typeof LFALL!='undefined'?LFALL:[]),cd=String(r.cod||'').trim().toUpperCase(),h=L.find(function(x){return String(x[1]).trim().toUpperCase()==cd});if(h&&h[2])return String(h[2])}catch(e){}return '—'}
+window.__lidA=function(r){return lid(r)};function lid(r){var v=String(r.lid||'').trim();if(v&&v!='—')return v;try{var L=(typeof LD!='undefined'&&LD&&LD.length)?LD:(typeof LFALL!='undefined'?LFALL:[]),cd=String(r.cod||'').trim().toUpperCase(),h=L.find(function(x){return String(x[1]).trim().toUpperCase()==cd});if(h&&h[2])return String(h[2])}catch(e){}return '—'}
 function srv(t){t=String(t||'').replace(/domingo/i,'').trim();var m=t.match(/(\d{1,2}):(\d{2})\s*([AP]M)/i);return m?(+m[1])+(m[2]!='00'?':'+m[2]:'')+m[3].toUpperCase():t}
 function rr(x,X,Y,W,H,r){x.beginPath();x.moveTo(X+r[0],Y);x.lineTo(X+W-r[1],Y);x.quadraticCurveTo(X+W,Y,X+W,Y+r[1]);x.lineTo(X+W,Y+H-r[2]);x.quadraticCurveTo(X+W,Y+H,X+W-r[2],Y+H);x.lineTo(X+r[3],Y+H);x.quadraticCurveTo(X,Y+H,X,Y+H-r[3]);x.lineTo(X,Y+r[0]);x.quadraticCurveTo(X,Y,X+r[0],Y);x.closePath()}
 function fit(x,t,w){t=String(t||'');if(x.measureText(t).width<=w)return t;while(t.length>1&&x.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'}
