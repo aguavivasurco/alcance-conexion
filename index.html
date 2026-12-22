@@ -4474,6 +4474,13 @@ html[data-th=dark] #ialc .amw2 .amr{background:#1d1e22!important}
 #vin{margin-left:-4px!important;margin-right:-4px!important;width:auto!important}
 html body #vin #ialc,html body #vin #ihom{padding-left:0!important;padding-right:0!important}
 #ialc em.zes.sr{background:#fff!important;color:#111!important}
+.ixa:has(> [data-fnav]),.ixa:has(> [data-nvt]),.ixa:has(> [data-dnv]){display:none!important}
+#ialc .ft1,#ialc .ft2 .fy,#ialc .ft2 .fr{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#ialc .fa{display:none!important}
+#ialc .atc,#ialc .zdt,#ialc .zhd{padding-left:0!important;margin-left:0!important}
+#ialc .zst button:first-child{margin-left:0!important}
+#ialc .amw2 .amr{background:transparent!important;border-radius:0!important;border-bottom:1px solid #eceef1!important;padding:6px 0!important;margin:0!important}
+html[data-th=dark] #ialc .amw2 .amr{background:transparent!important;border-bottom-color:#2a2b30!important}
 </style>
 </head>
 <body><script>try{localStorage.setItem("igok","1");localStorage.setItem("igperf","1");localStorage.removeItem("igwho")}catch(e){}window.PERF="1";</script>
@@ -6815,7 +6822,7 @@ v.innerHTML='<div id="rsl" class="rsl"></div><div id="rdyn"></div>';
   else if(q.x=='lim'){if(W=='b'){TB={sel:'r',nav:false,s:'r'}}else{T=defS(S.sel);T.dnav=false}}
   else if(q.x=='ap'){if(W=='b'){S.sel=TB.sel;NV=TB.nav}else{DNV=!!T.dnav;delete T.dnav;S=cp(T);DS=[]}W=false}
   update()}
- v.addEventListener('click',clk);wb.addEventListener('click',clk)}
+ v.addEventListener('click',clk);wb.addEventListener('click',clk);window.__stepR=function(d){try{stepR(d);update()}catch(e){}};window.__stepSel=function(d){try{var sq=SEQ,ix=sq.indexOf(S.sel);ix=(ix+d+sq.length)%sq.length;S.sel=sq[ix];update()}catch(e){}};try{NV=false;DNV=false}catch(e){}}
 window.addEventListener('resize',function(){var v=document.getElementById('ires');var vi=document.getElementById('vin');if(v&&vi&&vi.getAttribute('data-v')=='9'||vi.getAttribute('data-v')=='10'||vi.getAttribute('data-v')=='11')update()});
 window.__lastSun=function(){var d=new Date();d.setDate(d.getDate()-d.getDay());var k=kOf(d);S.mode='d';S.dk=k;S.y=d.getFullYear();S.m=d.getMonth();S.ag='mes'};window.__curMonth=function(){var d=new Date();S.mode='m';S.y=d.getFullYear();S.m=d.getMonth();S.dk=0;S.ag='mes'};window.RSrender=function(){prepF();if(!MAX){var v=document.getElementById('ires');if(v&&!built)v.innerHTML='';return}
  if(!S.y){S=defS('r')}else{var d=dOf(MAX);if(S.mode=='d'&&S.dk>MAX)S.dk=MAX}
@@ -7294,4 +7301,15 @@ window.__alRep=make;
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#ialc [data-arp]');if(!b)return;e.preventDefault();share(+b.dataset.arp,b)});
 })();</script>
 
+<script>(function(){var sx=0,sy=0,tg=null;
+function el(t){return t.closest&&(t.closest('#ialc .ft1')||t.closest('#ialc .ft2 .fy')||t.closest('#ialc .ft2 .fr'))}
+function nudge(e,d){if(e&&e.animate)e.animate([{transform:'translateX(0)',opacity:1},{transform:'translateX('+(d*14)+'px)',opacity:.3},{transform:'translateX(0)',opacity:1}],{duration:260,easing:'ease-out'})}
+function act(t,dx){var d=dx<0?1:-1;
+ if(t.classList.contains('ft1')){var al=document.body.classList.contains('alm'),b=document.querySelector('#ichips button[data-i="'+(al?'10':'12')+'"]');if(b)b.click();return}
+ if(t.classList.contains('fy')){window.__stepR&&window.__stepR(dx>0?-1:1);return}
+ if(t.classList.contains('fr')){window.__stepSel&&window.__stepSel(dx>0?1:-1)}}
+document.addEventListener('touchstart',function(e){tg=el(e.target);if(!tg)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',function(e){if(!tg)return;var t=tg;tg=null;var c=e.changedTouches[0],dx=c.clientX-sx,dy=c.clientY-sy;if(Math.abs(dx)>30&&Math.abs(dx)>Math.abs(dy)*1.2){nudge(t,dx<0?-1:1);setTimeout(function(){act(t,dx)},120)}},{passive:true});
+var mx=null,mt=null;document.addEventListener('mousedown',function(e){mt=el(e.target);mx=e.clientX});document.addEventListener('mouseup',function(e){if(!mt)return;var t=mt;mt=null;var dx=e.clientX-mx;if(Math.abs(dx)>30){nudge(t,dx<0?-1:1);setTimeout(function(){act(t,dx)},120)}});
+})();</script>
 </body></html>
