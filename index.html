@@ -4359,7 +4359,7 @@ html[data-th=dark] #ihom .hvc b,html[data-th=dark] #ihom .hpt2 b{color:#fff}
 html[data-th=dark] #ihom .hk3 b{color:#fff}
 #ihom .hcd.hmc{background:var(--rb,#f5f6f8)!important;border-radius:14px;padding:14px 12px;margin:0 0 10px;box-sizing:border-box}
 #ihom .hmc .hct2{margin:0 0 10px}
-#ihom .hmb{display:flex;align-items:stretch;justify-content:center;gap:18px;height:156px;font-family:'Plus Jakarta Sans',sans-serif}
+#ihom .hmb{display:flex;align-items:stretch;justify-content:center;gap:18px;height:124px;font-family:'Plus Jakarta Sans',sans-serif}
 #ihom .hmx{flex:0 1 44px;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
 #ihom .hmt{flex:1;width:100%;max-width:28px;display:flex;align-items:flex-end}
 #ihom .hmt i{display:flex;justify-content:center;width:100%;background:#7c3aed;border-radius:5px 5px 2px 2px}
@@ -4544,6 +4544,9 @@ html[data-th=dark] #ihom .hsv{fill:#fff}
 #ihom .hcmb .hct2 b,#ihom .hcmb .hhd b{cursor:pointer}
 #ihom .hcmb>.hab{display:flex!important;flex-direction:column!important;align-items:stretch!important}
 #ihom .hcmb>.hab>:nth-child(2){margin-top:auto!important}
+#ihom .hrq .hdn{padding:6px 0 4px}
+#ihom .hrq .hrg b{font-size:16px!important}
+#ihom .hrq .hrg{width:76px!important;height:76px!important}
 </style>
 </head>
 <body><script>try{localStorage.setItem("igok","1");localStorage.setItem("igperf","1");localStorage.removeItem("igwho")}catch(e){}window.PERF="1";</script>
@@ -6774,7 +6777,7 @@ function homUI0(){
  (function(){var YM=Math.floor(L/10000);function mcOf(pred){var mc=[0,0,0,0,0,0,0,0,0,0,0,0];F.forEach(function(f){if(f.y==YM&&pred(f.r)){var m=Math.floor(f.dk/100)%100;if(m>=1&&m<=12)mc[m-1]++}});return mc}
   var ma=mcOf(function(){return true}),m0=ma.findIndex(function(v){return v>0}),m1=11-ma.slice().reverse().findIndex(function(v){return v>0});if(m0<0){m0=0;m1=0}
   var VS=SL.map(function(x){return mcOf(x[1]).slice(m0,m1+1)});var T4m=['8AM','10AM','12PM','6PM'],TV=T4m.map(function(t){return mcOf(function(r){return r.tl==t}).slice(m0,m1+1)}),TT=TV[0].map(function(_,i){return TV.reduce(function(a,v){return a+v[i]},0)});VS.push(TT);
-  HA.m={kind:'bar',tn:1,sel:'.hmt i',k:86,mn:10,names:SL.map(function(x){return x[0]}).concat(['Servicios']),vals:VS};
+  HA.m={kind:'bar',tn:1,sel:'.hmt i',k:84,mn:10,names:SL.map(function(x){return x[0]}).concat(['Servicios']),vals:VS};
   h+='<div class="hcd hmc hab" data-a="m"><div class="hct2"><b>Alcance mensual</b><span class="han">'+esc2(HA.m.names[0])+'</span></div><div class="hmb">'+VS[0].map(function(v,i){return '<div class="hmx"><div class="hmt"><i><b></b><s class="hsg">'+TV.map(function(v,j){var tt=TT[i]||0,p=tt?Math.round((v[i]||0)/tt*100):0;return '<u class="t'+j+'" style="flex:'+(v[i]||0)+' 1 0">'+(v[i]?'<em>'+p+'%</em>':'')+'</u>'}).join('')+'</s></i></div><span>'+M3[m0+i].toLowerCase()+'</span></div>'}).join('')+'</div>'+LGD+'</div>'})();
  // por turno (Red/Mujeres/Hombres, última semana) y % de reporte por mes
  (function(){var T4=['8AM','10AM','12PM','6PM'],dlw=F.filter(function(f){return f.dk==L}),YA=Math.floor(L/10000),fya=F.filter(function(f){return f.y==YA});
@@ -7424,8 +7427,8 @@ window.addEventListener('scroll',f,{passive:true});window.addEventListener('resi
 window.__rqH=function(){var D=window.__RQD,S=window.__RQ;if(!D||!S)return '';var TU=['8AM','10AM','12PM','6PM'];
  if(!D.seq){D.seq=[];D.ms.forEach(function(m){D.ks.forEach(function(k){if(Math.floor(k/100)==m)D.seq.push({w:k})});D.seq.push({m:m})})}
  var Q=D.seq;if(!Q.length)return '';if(S.i==null||S.i<0||S.i>=Q.length){S.i=0;for(var q=Q.length-1;q>=0;q--)if(Q[q].w){S.i=q;break}}
- var it=Q[S.i],set,lab;if(it.m){set=D.F.filter(function(f){return Math.floor(f.dk/100)==it.m});lab=D.M[(it.m%100)-1]+' '+Math.floor(it.m/100)}else{set=D.F.filter(function(f){return f.dk==it.w});lab=D.fd(it.w)}
- return '<div class="hhd"><b>Reportes por turno</b><span class="hrl">'+lab+'</span></div><div class="hdn">'+TU.map(function(t){var a=set.filter(function(f){return f.r.tl==t}),n=a.length,r=a.filter(function(f){return f.r.est!='Sin reportar'}).length,p=n?r/n:0;return '<div class="hdi"><div class="hrg">'+D.ring(p,62,7)+'<b>'+(n?Math.round(p*100)+'%':'—')+'</b></div><span class="ht">'+t+'</span><span class="hs">'+r+'/'+n+'</span></div>'}).join('')+'</div>'};
+ var it=Q[S.i],set,lab;if(it.m){set=D.F.filter(function(f){return Math.floor(f.dk/100)==it.m});lab=D.M[(it.m%100)-1]}else{set=D.F.filter(function(f){return f.dk==it.w});lab=D.fd(it.w)}
+ return '<div class="hhd"><b>Reportes por turno</b><span class="hrl">'+lab+'</span></div><div class="hdn">'+TU.map(function(t){var a=set.filter(function(f){return f.r.tl==t}),n=a.length,r=a.filter(function(f){return f.r.est!='Sin reportar'}).length,p=n?r/n:0;return '<div class="hdi"><div class="hrg">'+D.ring(p,76,8)+'<b>'+(n?Math.round(p*100)+'%':'—')+'</b></div><span class="ht">'+t+'</span><span class="hs">'+r+'/'+n+'</span></div>'}).join('')+'</div>'};
 function re(c,anim){c.innerHTML=window.__rqH();if(anim&&c.animate){var d=c.querySelector('.hdn');if(d)d.animate([{opacity:.3},{opacity:1}],{duration:260})}}
 var sx=null,sy=null,tg=null;
 function st(e,x,y){var c=e.target.closest&&e.target.closest('#ihom .hrq');if(!c)return;tg=c;sx=x;sy=y}
