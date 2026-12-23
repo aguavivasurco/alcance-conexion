@@ -4359,7 +4359,7 @@ html[data-th=dark] #ihom .hvc b,html[data-th=dark] #ihom .hpt2 b{color:#fff}
 html[data-th=dark] #ihom .hk3 b{color:#fff}
 #ihom .hcd.hmc{background:var(--rb,#f5f6f8)!important;border-radius:14px;padding:14px 12px;margin:0 0 10px;box-sizing:border-box}
 #ihom .hmc .hct2{margin:0 0 10px}
-#ihom .hmb{display:flex;align-items:stretch;justify-content:center;gap:18px;height:116px;font-family:'Plus Jakarta Sans',sans-serif}
+#ihom .hmb{display:flex;align-items:stretch;justify-content:center;gap:18px;height:156px;font-family:'Plus Jakarta Sans',sans-serif}
 #ihom .hmx{flex:0 1 44px;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
 #ihom .hmt{flex:1;width:100%;max-width:28px;display:flex;align-items:flex-end}
 #ihom .hmt i{display:flex;justify-content:center;width:100%;background:#7c3aed;border-radius:5px 5px 2px 2px}
@@ -4525,6 +4525,9 @@ html[data-th=dark] #ihom .hsv{fill:#fff}
 #ihom .hsg u.t2 em,#ihom .hsg u.t3 em{color:#fff}
 #ihom .hsg u.sm em{display:none}
 #ihom .hab[data-a="w"] .hlgd{display:none}
+#ihom .hsg u em{visibility:hidden}
+#ihom .hpc .hsg u em{visibility:visible}
+#ihom .htn .hmb{cursor:pointer}
 </style>
 </head>
 <body><script>try{localStorage.setItem("igok","1");localStorage.setItem("igperf","1");localStorage.removeItem("igwho")}catch(e){}window.PERF="1";</script>
@@ -6742,20 +6745,20 @@ function homUI0(){
    g+='<line x1="'+XB(0).toFixed(1)+'" x2="'+lx.toFixed(1)+'" y1="'+yb.toFixed(1)+'" y2="'+yb.toFixed(1)+'" stroke="#e3e5e9" stroke-width="1"/><text x="2" y="'+(yb-3).toFixed(1)+'" class="hsy">'+t+'</text>'
     +'<path d="'+d+' L'+lx.toFixed(1)+','+yb.toFixed(1)+' L'+XB(0).toFixed(1)+','+yb.toFixed(1)+' Z" fill="'+CL[j]+'" fill-opacity=".16"/><path d="'+d+'" fill="none" stroke="'+CL[j]+'" stroke-width="1.8" stroke-linecap="round"/>'
     +'<circle cx="'+lx.toFixed(1)+'" cy="'+ly.toFixed(1)+'" r="3" fill="'+CL[j]+'" stroke="#f5f6f8" stroke-width="1.2"/><text x="'+(lx+6).toFixed(1)+'" y="'+(ly+4).toFixed(1)+'" class="hsv">'+v[ln]+'</text>'});
-  window.__HWT=tt;return g+'</g>'})()
+  window.__HWT=tt;return ''})()
   +'<g class="htp"></g></svg>';
  return sv}
  var vl=window.__HFlab||(typeof LBLD!='undefined'&&LBLD.r)||'Red',YY=Math.floor(L/10000);
  var SL=[[vl,function(){return true}],['Mujeres',function(r){return r.red=='Mujeres'}],['Hombres',function(r){return r.red=='Hombres'}]].concat(['8AM','10AM','12PM','6PM'].map(function(t){return [t,function(r){return r.tl==t}]}));
  var YK=Math.floor(L/10000),fk=F.filter(function(f){return f.y==YK}),ka=fk.length,kc=fk.filter(function(f){return f.r.est=='Conectado'}).length;
  var LGW='<div class="hlgd">'+['8AM','10AM','12PM','6PM'].map(function(t,j){return '<span><i class="t'+j+'"></i>'+t+'</span>'}).join('')+'</div>';var h='<div class="hkh">'+esc2(vl)+' · '+YK+'</div><div class="hk3"><div class="hcd"><span>Alcanzados</span><b>'+ka+'</b></div><div class="hcd"><span>Conectados</span><b>'+kc+'</b></div><div class="hcd"><span>Efectividad</span><b>'+(ka?Math.round(kc/ka*100):0)+'%</b></div></div>'+'<div class="hcd hc1 hc1s hc1c hab" data-a="w"><div class="hct2"><b>Alcance semanal</b><span class="han">'+esc2(SL[0][0])+' · '+YY+'</span></div><div class="hsc"><div class="hsw">'+mkW(SL[0][1],0)+'</div></div>'+LGW+'</div>';
- var HA=window.__HA={};HA.w={kind:'line',tn:1,names:SL.map(function(x){return x[0]+' · '+YY}).concat(['Turnos · '+YY]),lab:ks.map(function(k){return (k%100)+' '+M3[Math.floor(k/100)%100-1].toLowerCase()}),vals:SL.map(function(x){var o={};ks.forEach(function(k){o[k]=0});F.forEach(function(f){if(x[1](f.r))o[f.dk]++});return ks.map(function(k){return o[k]})}).concat([window.__HWT||ks.map(function(){return 0})])};
+ var HA=window.__HA={};HA.w={kind:'line',names:SL.map(function(x){return x[0]+' · '+YY}),lab:ks.map(function(k){return (k%100)+' '+M3[Math.floor(k/100)%100-1].toLowerCase()}),vals:SL.map(function(x){var o={};ks.forEach(function(k){o[k]=0});F.forEach(function(f){if(x[1](f.r))o[f.dk]++});return ks.map(function(k){return o[k]})})};
  // alcance mensual (tarjeta fija; deslizar cambia barras)
  var LGD='<div class="hlgd">'+['8AM','10AM','12PM','6PM'].map(function(t,j){return '<span><i class="t'+j+'"></i>'+t+'</span>'}).join('')+'</div>';
  (function(){var YM=Math.floor(L/10000);function mcOf(pred){var mc=[0,0,0,0,0,0,0,0,0,0,0,0];F.forEach(function(f){if(f.y==YM&&pred(f.r)){var m=Math.floor(f.dk/100)%100;if(m>=1&&m<=12)mc[m-1]++}});return mc}
   var ma=mcOf(function(){return true}),m0=ma.findIndex(function(v){return v>0}),m1=11-ma.slice().reverse().findIndex(function(v){return v>0});if(m0<0){m0=0;m1=0}
   var VS=SL.map(function(x){return mcOf(x[1]).slice(m0,m1+1)});var T4m=['8AM','10AM','12PM','6PM'],TV=T4m.map(function(t){return mcOf(function(r){return r.tl==t}).slice(m0,m1+1)}),TT=TV[0].map(function(_,i){return TV.reduce(function(a,v){return a+v[i]},0)});VS.push(TT);
-  HA.m={kind:'bar',tn:1,sel:'.hmt i',k:78,mn:12,names:SL.map(function(x){return x[0]+' · '+YM}).concat(['Turnos · '+YM]),vals:VS};
+  HA.m={kind:'bar',tn:1,sel:'.hmt i',k:86,mn:10,names:SL.map(function(x){return x[0]+' · '+YM}).concat(['Turnos · '+YM]),vals:VS};
   h+='<div class="hcd hmc hab" data-a="m"><div class="hct2"><b>Alcance mensual</b><span class="han">'+esc2(HA.m.names[0])+'</span></div><div class="hmb">'+VS[0].map(function(v,i){return '<div class="hmx"><div class="hmt"><i><b></b><s class="hsg">'+TV.map(function(v,j){var tt=TT[i]||0,p=tt?Math.round((v[i]||0)/tt*100):0;return '<u class="t'+j+'" style="flex:'+(v[i]||0)+' 1 0">'+(v[i]?'<em>'+p+'%</em>':'')+'</u>'}).join('')+'</s></i></div><span>'+M3[m0+i].toLowerCase()+'</span></div>'}).join('')+'</div>'+LGD+'</div>'})();
  // por turno (Red/Mujeres/Hombres, última semana) y % de reporte por mes
  (function(){var T4=['8AM','10AM','12PM','6PM'],dlw=F.filter(function(f){return f.dk==L}),YA=Math.floor(L/10000),fya=F.filter(function(f){return f.y==YA});
@@ -7304,7 +7307,7 @@ g.innerHTML='<text x="'+x+'" y="'+Math.max(11,y-9)+'" text-anchor="'+ax+'">'+t+'
 <script>(function(){var P={};
 function ease(t){return 1-Math.pow(1-t,3)}
 function pth(p){var d='M'+p[0][0].toFixed(1)+','+p[0][1].toFixed(1);for(var q=1;q<p.length;q++){var a0=p[q-1],a1=p[q],m=((a0[0]+a1[0])/2).toFixed(1);d+=' C'+m+','+a0[1].toFixed(1)+' '+m+','+a1[1].toFixed(1)+' '+a1[0].toFixed(1)+','+a1[1].toFixed(1)}return d}
-function ap(c,n,an){var A=(window.__HA||{})[c.dataset.a];if(!A)return;n=Math.max(0,Math.min(A.vals.length-1,n));c._n=n;P[c.dataset.a]=n;c.classList.toggle('htn',!!A.tn&&n==A.vals.length-1);clearTimeout(c._tl);c._tl=setTimeout(function(){c.querySelectorAll('.hsg u').forEach(function(u){u.classList.toggle('sm',u.offsetHeight<13)})},450);var nm=c.querySelector('.han');if(nm)nm.textContent=A.names[n];var V=A.vals[n];
+function ap(c,n,an){var A=(window.__HA||{})[c.dataset.a];if(!A)return;n=Math.max(0,Math.min(A.vals.length-1,n));c._n=n;P[c.dataset.a]=n;c.classList.toggle('htn',!!A.tn&&n==A.vals.length-1);c.classList.remove('hpc');clearTimeout(c._tl);c._tl=setTimeout(function(){c.querySelectorAll('.hsg u').forEach(function(u){u.classList.toggle('sm',u.offsetHeight<13)})},450);var nm=c.querySelector('.han');if(nm)nm.textContent=A.names[n];var V=A.vals[n];
  if(A.kind=='line'){var sv=c.querySelector('svg.hln');if(!sv)return;var H=+sv.getAttribute('height'),pt=26,pb=28,mx=Math.max(1,Math.max.apply(null,V));
   var cs=[].slice.call(sv.querySelectorAll('.hpt')).concat([sv.querySelector('.hpl2')]),xs=cs.map(function(e){return +e.getAttribute('cx')});
   var ty=V.map(function(v){return pt+(H-pt-pb)*(1-v/mx)}),fy=c._ys||cs.map(function(e){return +e.getAttribute('cy')});
@@ -7396,4 +7399,5 @@ document.addEventListener('scroll',q,true);window.addEventListener('resize',q);
 new MutationObserver(q).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style','data-v']});setInterval(q,800);q()})();</script>
 <script>(function(){function f(){var v=document.getElementById('vin'),hd=document.getElementById('hd');if(hd)document.documentElement.style.setProperty('--hdh',hd.offsetHeight+'px');document.body.classList.toggle('hscr',!!v&&v.getAttribute('data-v')=='11'&&(window.scrollY||document.documentElement.scrollTop)>4)}
 window.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',f);setInterval(f,600);f()})();</script>
+<script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#ihom .hab.htn .hmb');if(!b)return;var c=b.closest('.hab');c.classList.toggle('hpc')});</script>
 </body></html>
