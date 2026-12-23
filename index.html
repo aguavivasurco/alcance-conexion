@@ -4534,6 +4534,8 @@ html[data-th=dark] #ihom .hsv{fill:#fff}
 #ihom .hpb{height:9px!important}
 #ihom .hrq .hhd span{touch-action:none;cursor:pointer}
 #ihom .hrq{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#ihom .hhd b,#ihom .hct2 b{font-weight:500!important}
+#ihom .hab[data-a="w"] .han{touch-action:none;padding:6px 0 6px 12px;margin:-6px 0 -6px -12px;cursor:pointer}
 </style>
 </head>
 <body><script>try{localStorage.setItem("igok","1");localStorage.setItem("igperf","1");localStorage.removeItem("igwho")}catch(e){}window.PERF="1";</script>
@@ -6758,7 +6760,7 @@ function homUI0(){
  var SL=[[vl,function(){return true}],['Mujeres',function(r){return r.red=='Mujeres'}],['Hombres',function(r){return r.red=='Hombres'}]].concat(['8AM','10AM','12PM','6PM'].map(function(t){return [t,function(r){return r.tl==t}]}));
  var YK=Math.floor(L/10000),fk=F.filter(function(f){return f.y==YK}),ka=fk.length,kc=fk.filter(function(f){return f.r.est=='Conectado'}).length;
  var LGW='<div class="hlgd">'+['8AM','10AM','12PM','6PM'].map(function(t,j){return '<span><i class="t'+j+'"></i>'+t+'</span>'}).join('')+'</div>';var h='<div class="hkh">'+esc2(vl)+' · '+YK+'</div><div class="hk3"><div class="hcd"><span>Alcanzados</span><b>'+ka+'</b></div><div class="hcd"><span>Conectados</span><b>'+kc+'</b></div><div class="hcd"><span>Efectividad</span><b>'+(ka?Math.round(kc/ka*100):0)+'%</b></div></div>'+'<div class="hcd hc1 hc1s hc1c hab" data-a="w"><div class="hct2"><b>Alcance semanal</b><span class="han">'+esc2(SL[0][0])+' · '+YY+'</span></div><div class="hsc"><div class="hsw">'+mkW(SL[0][1],0)+'</div></div>'+LGW+'</div>';
- var HA=window.__HA={};HA.w={kind:'line',names:SL.map(function(x){return x[0]+' · '+YY}),lab:ks.map(function(k){return (k%100)+' '+M3[Math.floor(k/100)%100-1].toLowerCase()}),vals:SL.map(function(x){var o={};ks.forEach(function(k){o[k]=0});F.forEach(function(f){if(x[1](f.r))o[f.dk]++});return ks.map(function(k){return o[k]})})};
+ var HA=window.__HA={};HA.w={kind:'line',names:SL.map(function(x){return x[0]}),lab:ks.map(function(k){return (k%100)+' '+M3[Math.floor(k/100)%100-1].toLowerCase()}),vals:SL.map(function(x){var o={};ks.forEach(function(k){o[k]=0});F.forEach(function(f){if(x[1](f.r))o[f.dk]++});return ks.map(function(k){return o[k]})})};
  // alcance mensual (tarjeta fija; deslizar cambia barras)
  var LGD='<div class="hlgd">'+['8AM','10AM','12PM','6PM'].map(function(t,j){return '<span><i class="t'+j+'"></i>'+t+'</span>'}).join('')+'</div>';
  (function(){var YM=Math.floor(L/10000);function mcOf(pred){var mc=[0,0,0,0,0,0,0,0,0,0,0,0];F.forEach(function(f){if(f.y==YM&&pred(f.r)){var m=Math.floor(f.dk/100)%100;if(m>=1&&m<=12)mc[m-1]++}});return mc}
@@ -7340,7 +7342,7 @@ function go(){var hm=document.getElementById('ihom');if(!hm)return setTimeout(go
  var f=function(){hm.querySelectorAll('.hab').forEach(function(c){if(c._ok)return;c._ok=1;var n=P[c.dataset.a];ap(c,n==null?def(c):n,false)})};
  new MutationObserver(f).observe(hm,{childList:true,subtree:true});f();
  var sx=0,sy=0,sc=null,lt=0,la=null;
- hm.addEventListener('touchstart',function(e){sc=e.target.closest&&e.target.closest('.hab');if(!sc)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+ hm.addEventListener('touchstart',function(e){sc=e.target.closest&&e.target.closest('.hab');if(sc&&sc.dataset.a=='w'&&!e.target.closest('.han'))sc=null;if(!sc)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
  hm.addEventListener('touchend',function(e){if(!sc)return;var c=sc;sc=null;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
   if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3){flip(c,(c._n||0)+(dx<0?1:-1));lt=0;return}
   if(Math.abs(dx)<10&&Math.abs(dy)<10){var n=Date.now();if(c==la&&n-lt<320){flip(c,def(c));lt=0;e.preventDefault()}else{lt=n;la=c}}},{passive:false});
