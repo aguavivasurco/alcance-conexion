@@ -4678,6 +4678,10 @@ html[data-th=dark] #ialc .acp{background:#17181b;border-color:#2a2b30}
 html[data-th=dark] #ialc .acp button{color:#fff!important}
 html body #ialc em.zes{display:inline-flex!important;align-items:center;justify-content:center;width:92px!important;padding:3px 0!important;box-sizing:border-box!important;text-align:center}
 html body #rsb .fsw[data-on1]{display:none!important}
+html body #ialc em.zes.ok{background:#bff0d3!important;color:#06733b!important}
+html body #ialc em.zes.no{background:#ffe89a!important;color:#6e5200!important}
+html body #ialc em.zes.nc{background:#ffd2b3!important;color:#a8400a!important}
+html body #ialc em.zes.sr{background:#fccaca!important;color:#b11616!important}
 </style>
 </head>
 <body><script>try{localStorage.setItem("igok","1");localStorage.setItem("igperf","1");localStorage.removeItem("igwho")}catch(e){}window.PERF="1";</script>
@@ -6844,7 +6848,13 @@ function almUI(){var rows=alcBase();
  h+=L.map(function(x){return '<div class="amr"><span class="amcd">'+esc2(x.c&&x.c!='—'?x.c:'—')+'</span><b class="aml">'+esc2(x.l)+'</b><em>'+x.n+'</em></div>'}).join('');
  if(!L.length)h+='<div class="zte">Sin nuevos para esta selección.</div>';
  return h+'</div>'}
-function alcUI(){if(document.body.classList.contains('alm'))return almUI();var qq=nrm(AQ),rows=alcBase().filter(function(f){if(AST&&f.r.est!=AST)return false;if(ASEL){if(ASEL[1]=='Invitado'?f.r.inv!==ASEL[0]:lname(f.r)!==ASEL[0])return false}if(qq&&(nrm(f.r.inv)+' '+nrm(lname(f.r))+' '+nrm(f.r.lid)).indexOf(qq)<0)return false;return true});
+function alcUI(){if(document.body.classList.contains('alm'))return almUI();var qq=nrm(AQ),BASE=alcBase(),TC=[];
+ var UC=function(v){return String(v||'').trim().toUpperCase()},LN=function(r){return window.__lidA?window.__lidA(r):(r.lid||'')};
+ var addT=function(c){c=UC(c);if(c&&c!='—'&&TC.indexOf(c)<0)TC.push(c)};
+ var lq=qq||(ASEL&&ASEL[1]!='Invitado'?nrm(ASEL[0]):'');
+ if(lq)BASE.forEach(function(f){var r=f.r;if(nrm(LN(r)).indexOf(lq)>=0||nrm(r.lid).indexOf(lq)>=0)addT(r.cod);if(nrm(r.l12).indexOf(lq)>=0)addT(r.c12);if(nrm(lname(r)).indexOf(lq)>=0){addT(r.cod)}});
+ var inT=function(r){var c=UC(r.cod),d=UC(r.c12);return TC.some(function(t){return c.indexOf(t)==0||d.indexOf(t)==0})};
+ var rows=BASE.filter(function(f){if(AST&&f.r.est!=AST)return false;if(ASEL){if(ASEL[1]=='Invitado'?f.r.inv!==ASEL[0]:(lname(f.r)!==ASEL[0]&&!inT(f.r)))return false}if(qq&&(nrm(f.r.inv)+' '+nrm(lname(f.r))+' '+nrm(f.r.lid)).indexOf(qq)<0&&!inT(f.r))return false;return true});
  rows.sort(function(a,b){return a.dk!=b.dk?b.dk-a.dk:String(a.r.inv).localeCompare(String(b.r.inv))});
  var ES=[['','Todos'],['Conectado','Conectado'],['No conectado','No conectado'],['No contesta','No contesta'],['Sin reportar','Sin reportar']];
  var h='<div class="zst">'+ES.map(function(e){return '<button data-zs="'+e[0]+'" class="'+(AST==e[0]?'on':'')+'">'+e[1]+'</button>'}).join('')+'</div>';
@@ -7417,7 +7427,7 @@ document.getElementById('lgf').addEventListener('submit',function(e){e.preventDe
 
 <div id="lgg" hidden><div class="ggm"></div><div id="lggzs"></div><div class="ggc" id="lggc"></div><button type="button" class="ggv" id="lggv" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span>Escuchar</span></button><button type="button" class="ggx" id="lggx">Salir de la guía</button>
 <div class="ggi" id="lggi"><div><h3>Estás en modo guía</h3><p>Presiona cada recuadro para ver para qué sirve.</p><button type="button" id="lggok">Iniciar modo guía</button><button type="button" class="ggno" id="lggno">Salir</button></div></div></div>
-<script>(function(){var G=document.getElementById('lgg'),M=G.querySelector('.ggm'),ZS=document.getElementById('lggzs'),C=document.getElementById('lggc'),I=document.getElementById('lggi'),T=[["Fecha y vista", "Muestra la <b>fecha</b> del reporte y <b>qué estás viendo</b>: toda la <b>Red</b> (Red García Montoya) o un servicio en específico."], ["Opciones", "Toca los <b>tres puntos</b>. En <b>Filtrar</b> cambias la <b>fecha</b> (un día, un mes o un año) y eliges <b>qué ver</b>: toda la red, solo hombres, solo mujeres o un servicio. En <b>Compartir</b> envías el reporte por WhatsApp."], ["Buscador", "Escribe <b>tu nombre</b> para ver solo a tus nuevos, o el <b>nombre de un nuevo</b> para encontrarlo."], ["Estados", "Filtra la lista según el <b>estado</b> del nuevo: Conectado, No conectado, No contesta o Sin reportar."], ["Lista de nuevos", "Muestra el <b>total</b> y una tarjeta por cada nuevo con su <b>nombre</b>, el <b>código y nombre de su líder</b>, y su <b>estado</b>. Tócala para ver sus datos."]],cur=1,R=[];
+<script>(function(){var G=document.getElementById('lgg'),M=G.querySelector('.ggm'),ZS=document.getElementById('lggzs'),C=document.getElementById('lggc'),I=document.getElementById('lggi'),T=[["Fecha y vista", "Muestra la <b>fecha</b> del reporte y <b>qué estás viendo</b>: toda la <b>Red</b> (Red García Montoya) o un servicio en específico."], ["Opciones", "Toca los <b>tres puntos</b>. En <b>Filtrar</b> cambias la <b>fecha</b> (un día, un mes o un año) y eliges <b>qué ver</b>: toda la red, solo hombres, solo mujeres o un servicio. En <b>Compartir</b> envías el reporte por WhatsApp."], ["Buscador", "Escribe <b>tu nombre</b> para ver tus nuevos y los de <b>tu equipo</b> (los códigos que empiezan con el tuyo), o el <b>nombre de un nuevo</b> para encontrarlo."], ["Estados", "Filtra la lista según el <b>estado</b> del nuevo: Conectado, No conectado, No contesta o Sin reportar."], ["Lista de nuevos", "Muestra el <b>total</b> y una tarjeta por cada nuevo con su <b>nombre</b>, el <b>código y nombre de su líder</b>, y su <b>estado</b>. Tócala para ver sus datos."]],cur=1,R=[];
 function q(x){return document.querySelector(x)}
 function t1(){var d=(q('#ialc .fy')||{}).textContent||'',y='',v=((q('#ialc .fr')||{}).textContent||'').trim();d=d.trim();var de=/^\d/.test(d)?'del '+d:'de '+d.toLowerCase();var w=(v=='Red'||!v)?'la <b>Red García Montoya</b>':'<b>'+v+'</b>';return 'Muestra la <b>fecha</b> del reporte y <b>qué estás viendo</b>: toda la red o un servicio en específico. En este caso, se ven los alcanzados de '+w+' '+de+(y?' de '+y.trim():'')+'.'}
 function listBox(){var a=q('#ialc .atc'),c=q('#ialc .zqc');if(!a||!c)return null;var p=c.parentElement;while(p&&p!==document.body){var st=getComputedStyle(p);if(/auto|scroll/.test(st.overflowY)&&p.scrollHeight>p.clientHeight+2)break;p=p.parentElement}var ra=a.getBoundingClientRect(),rc=c.getBoundingClientRect();return {l:Math.min(ra.left,rc.left),t:ra.top,r:Math.max(rc.right,ra.right),b:rc.bottom}}
@@ -7510,7 +7520,7 @@ function make(v,SC){
  var dks={};rows.forEach(function(f){dks[f.dk]=1});var FC=Object.keys(dks).length>1;
  function L2(r){var v=String(r.l12||'').trim();return v&&v!='—'?v:lid(r)}function C2(r){var v=String(r.c12||'').trim();return v&&v!='—'?v:r.cod}
  var lids={};rows.forEach(function(f){lids[L2(f.r)]=1});var LK=Object.keys(lids),ONE=LK.length==1&&rows.length>0;
- var G=ONE?[[LK[0],rows]]:FC?LK.map(function(k){return [k,rows.filter(function(f){return L2(f.r)==k})]}).sort(function(a,b){return b[1].length-a[1].length||String(a[0]).localeCompare(String(b[0]))}):[['Mujeres',rows.filter(function(f){return f.r.red=='Mujeres'})],['Hombres',rows.filter(function(f){return f.r.red=='Hombres'})],['Otros',rows.filter(function(f){return f.r.red!='Mujeres'&&f.r.red!='Hombres'})]].filter(function(g){return g[1].length});
+ var G=ONE?[[LK[0],rows]]:FC?LK.map(function(k){return [k,rows.filter(function(f){return L2(f.r)==k})]}).sort(function(a,b){var ca=String(C2(a[1][0].r)||'').toUpperCase(),cb=String(C2(b[1][0].r)||'').toUpperCase(),ga=/^C2/.test(ca)?0:/^C1/.test(ca)?1:2,gb=/^C2/.test(cb)?0:/^C1/.test(cb)?1:2;return ga-gb||cmp(ca,cb)||String(a[0]).localeCompare(String(b[0]))}):[['Mujeres',rows.filter(function(f){return f.r.red=='Mujeres'})],['Hombres',rows.filter(function(f){return f.r.red=='Hombres'})],['Otros',rows.filter(function(f){return f.r.red!='Mujeres'&&f.r.red!='Hombres'})]].filter(function(g){return g[1].length});
  G.forEach(function(g){g[1].sort(function(a,b){return (FC?b.dk-a.dk:0)||cmp(C2(a.r),C2(b.r))||String(a.r.inv).localeCompare(String(b.r.inv))})});
  var EC={'Conectado':['#bff0d3','#06733b'],'No conectado':['#ffe89a','#6e5200'],'No contesta':['#ffd2b3','#a8400a'],'Sin reportar':['#fccaca','#b11616']};
  var W=1600,P=56,RH=44,TW=W-2*P,BG='#ece7fd';
