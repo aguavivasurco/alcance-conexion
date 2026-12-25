@@ -7521,7 +7521,7 @@ function make(v,SC){
  function L2(r){var v=String(r.l12||'').trim();return v&&v!='—'?v:lid(r)}function C2(r){var v=String(r.c12||'').trim();return v&&v!='—'?v:r.cod}
  var lids={};rows.forEach(function(f){lids[L2(f.r)]=1});var LK=Object.keys(lids),ONE=LK.length==1&&rows.length>0;
  var G=ONE?[[LK[0],rows]]:FC?LK.map(function(k){return [k,rows.filter(function(f){return L2(f.r)==k})]}).sort(function(a,b){var ca=String(C2(a[1][0].r)||'').toUpperCase(),cb=String(C2(b[1][0].r)||'').toUpperCase(),ga=/^C2/.test(ca)?0:/^C1/.test(ca)?1:2,gb=/^C2/.test(cb)?0:/^C1/.test(cb)?1:2;return ga-gb||cmp(ca,cb)||String(a[0]).localeCompare(String(b[0]))}):[['Mujeres',rows.filter(function(f){return f.r.red=='Mujeres'})],['Hombres',rows.filter(function(f){return f.r.red=='Hombres'})],['Otros',rows.filter(function(f){return f.r.red!='Mujeres'&&f.r.red!='Hombres'})]].filter(function(g){return g[1].length});
- G.forEach(function(g){g[1].sort(function(a,b){return (FC?b.dk-a.dk:0)||cmp(C2(a.r),C2(b.r))||String(a.r.inv).localeCompare(String(b.r.inv))})});
+ G.forEach(function(g){g[1].sort(function(a,b){return (FC?b.dk-a.dk:0)||cmp(a.r.cod||C2(a.r),b.r.cod||C2(b.r))||String(a.r.inv).localeCompare(String(b.r.inv))})});
  var EC={'Conectado':['#bff0d3','#06733b'],'No conectado':['#ffe89a','#6e5200'],'No contesta':['#ffd2b3','#a8400a'],'Sin reportar':['#fccaca','#b11616']};
  var W=1600,P=56,RH=44,TW=W-2*P,BG='#ece7fd';
  var cols=[['cod',110,1],['lid',240,1],['tp',70,0],['inv',FC?300:340,0],['dist',200,0],['tur',110,0]];if(FC)cols.push(['fec',110,0]);cols.push(['est',170,2]);
@@ -7535,7 +7535,7 @@ function make(v,SC){
   g[1].forEach(function(f){var r=f.r,by=yy+RH/2+7,cx=P+14;
    cols.forEach(function(cl,k){var w=cl[1]+(k<cols.length-1?extra:0),t;
     if(cl[0]=='est'){var e=String(r.est||'Sin reportar').trim(),cc=EC[e]||EC['Sin reportar'];x.fillStyle=cc[0];rr(x,cx,yy+8,cl[1],RH-16,[8,8,8,8]);x.fill();x.fillStyle=cc[1];x.font='600 16px '+FF;x.fillText(fit(x,e,cl[1]-24),cx+14,by-1);cx+=w;return}
-    if(cl[0]=='lid')t=L2(r);else if(cl[0]=='cod')t=C2(r);else if(cl[0]=='tur')t=srv(r.tur);else if(cl[0]=='fec'){var d=dOf2(f.dk),p2=function(n){return (n<10?'0':'')+n};t=d?p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+String(d.getFullYear()).slice(2):''}else t=r[cl[0]];
+    if(cl[0]=='lid')t=lid(r);else if(cl[0]=='cod')t=r.cod||C2(r);else if(cl[0]=='tur')t=srv(r.tur);else if(cl[0]=='fec'){var d=dOf2(f.dk),p2=function(n){return (n<10?'0':'')+n};t=d?p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+String(d.getFullYear()).slice(2):''}else t=r[cl[0]];
     x.fillStyle='#111';x.font=(cl[2]==1?'700 ':'300 ')+'19px '+FF;x.fillText(fit(x,t||'—',w-14),cx,by);cx+=w});yy+=RH});
   y+=ch});
  x.fillStyle='#b0b3ba';x.font='500 14px '+FF;x.fillText('Conexión · Red García Montoya',P,y+42);
