@@ -7521,7 +7521,7 @@ function make(v,SC){
  function L2(r){var v=String(r.l12||'').trim();return v&&v!='—'?v:lid(r)}function C2(r){var v=String(r.c12||'').trim();return v&&v!='—'?v:r.cod}
  var lids={};rows.forEach(function(f){lids[L2(f.r)]=1});var LK=Object.keys(lids),ONE=LK.length==1&&rows.length>0;
  var G=ONE?[[LK[0],rows]]:FC?LK.map(function(k){return [k,rows.filter(function(f){return L2(f.r)==k})]}).sort(function(a,b){var ca=String(C2(a[1][0].r)||'').toUpperCase(),cb=String(C2(b[1][0].r)||'').toUpperCase(),ga=/^C2/.test(ca)?0:/^C1/.test(ca)?1:2,gb=/^C2/.test(cb)?0:/^C1/.test(cb)?1:2;return ga-gb||cmp(ca,cb)||String(a[0]).localeCompare(String(b[0]))}):[['Mujeres',rows.filter(function(f){return f.r.red=='Mujeres'})],['Hombres',rows.filter(function(f){return f.r.red=='Hombres'})],['Otros',rows.filter(function(f){return f.r.red!='Mujeres'&&f.r.red!='Hombres'})]].filter(function(g){return g[1].length});
- G.forEach(function(g){g[1].sort(function(a,b){return (FC?b.dk-a.dk:0)||cmp(a.r.cod||C2(a.r),b.r.cod||C2(b.r))||String(a.r.inv).localeCompare(String(b.r.inv))})});
+ G.forEach(function(g){g[1].sort(function(a,b){return cmp(a.r.cod||C2(a.r),b.r.cod||C2(b.r))||(b.dk-a.dk)||String(a.r.inv).localeCompare(String(b.r.inv))})});
  var EC={'Conectado':['#bff0d3','#06733b'],'No conectado':['#ffe89a','#6e5200'],'No contesta':['#ffd2b3','#a8400a'],'Sin reportar':['#fccaca','#b11616']};
  var W=1600,P=56,RH=44,TW=W-2*P,BG='#ece7fd';
  var cols=[['cod',110,1],['lid',240,1],['tp',70,0],['inv',FC?300:340,0],['dist',200,0],['tur',110,0]];if(FC)cols.push(['fec',110,0]);cols.push(['est',170,2]);
