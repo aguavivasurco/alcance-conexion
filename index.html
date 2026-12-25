@@ -4612,6 +4612,14 @@ html[data-th=dark] #zmb{background:#17181b;color:#fff;border-color:#2a2b30}
 #mgb{border:1px solid #e3e5e9;background:#fff;color:#111;border-radius:9px;height:30px;min-width:46px;padding:0 8px;font:600 12px 'Plus Jakarta Sans',sans-serif;margin-right:6px;align-self:center;display:inline-flex;align-items:center;gap:3px}
 #mgb span{font-size:13px}
 html[data-th=dark] #mgb{background:#17181b;color:#fff;border-color:#2a2b30}
+#mgp{position:fixed;top:64px;right:12px;z-index:70;width:240px;background:#fff;border:1px solid #e3e5e9;border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.14);display:none;font-family:'Plus Jakarta Sans',sans-serif;color:#111}
+#mgp.on{display:block}
+#mgp .mgh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+#mgp .mgh b{font-size:13.5px;font-weight:700}#mgp .mgh span{font-size:12.5px;color:#8a8d96}
+#mgp input{width:100%;accent-color:#111}
+#mgp .mgf{display:flex;gap:5px;margin-top:8px}
+#mgp .mgf button{flex:1;border:1px solid #e3e5e9;background:#f5f6f8;border-radius:8px;padding:5px 0;font:600 12px 'Plus Jakarta Sans',sans-serif;color:#111}
+html[data-th=dark] #mgp{background:#17181b;border-color:#2a2b30;color:#fff}
 </style>
 </head>
 <body><script>try{localStorage.setItem("igok","1");localStorage.setItem("igperf","1");localStorage.removeItem("igwho")}catch(e){}window.PERF="1";</script>
@@ -7525,9 +7533,16 @@ go()})();</script>
 function ap(){document.documentElement.style.zoom=Z[i];window.scrollTo(0,0);setTimeout(function(){window.dispatchEvent(new Event('resize'))},50);var b=document.getElementById('zmb');if(b)b.textContent=Math.round(Z[i]*100)+'%';try{localStorage.setItem('igzm',i)}catch(e){}}
 function mk(){var hb=document.getElementById('hb');if(!hb)return setTimeout(mk,300);if(document.getElementById('zmb'))return;var b=document.createElement('button');b.id='zmb';b.type='button';b.setAttribute('aria-label','Tamaño');hb.parentNode.insertBefore(b,hb);b.onclick=function(){i=(i+1)%3;ap()};ap()}
 mk()})();</script>
-<script>(function(){var M=[14,18,22,26,10],i=0;try{i=+localStorage.getItem('igmg')||0}catch(e){}if(!(i>=0&&i<M.length))i=0;
+<script>(function(){var m=14;try{var v=localStorage.getItem('igmg2');if(v!==null&&!isNaN(+v))m=+v}catch(e){}
 var st=document.createElement('style');document.head.appendChild(st);
-function ap(){var m=M[i],d=m-14;st.textContent=d?('html body #vin #ialc,html body #vin #ihom{margin-left:'+d+'px!important;margin-right:'+d+'px!important}html body #hd .hr{padding-left:'+m+'px!important;padding-right:'+m+'px!important}'):'';var b=document.getElementById('mgb');if(b)b.innerHTML='<span>↔</span>'+m;try{localStorage.setItem('igmg',i)}catch(e){}setTimeout(function(){window.dispatchEvent(new Event('resize'))},50)}
-function mk(){var z=document.getElementById('zmb'),hb=document.getElementById('hb');if(!hb)return setTimeout(mk,300);if(document.getElementById('mgb'))return;var b=document.createElement('button');b.id='mgb';b.type='button';b.setAttribute('aria-label','Márgenes');hb.parentNode.insertBefore(b,z||hb);b.onclick=function(){i=(i+1)%M.length;ap()};ap()}
+function ap(){var d=m-14;st.textContent=m!=14?('html body #vin #ialc,html body #vin #ihom{margin-left:'+d+'px!important;margin-right:'+d+'px!important}html body #hd .hr{padding-left:'+Math.max(m,4)+'px!important;padding-right:'+Math.max(m,4)+'px!important}'):'';var b=document.getElementById('mgb');if(b)b.innerHTML='<span>↔</span>'+m;var o=document.getElementById('mgo');if(o)o.textContent=m+' px';try{localStorage.setItem('igmg2',m)}catch(e){}}
+function mk(){var z=document.getElementById('zmb'),hb=document.getElementById('hb');if(!hb)return setTimeout(mk,300);if(document.getElementById('mgb'))return;
+ var b=document.createElement('button');b.id='mgb';b.type='button';b.setAttribute('aria-label','Márgenes');hb.parentNode.insertBefore(b,z||hb);
+ var p=document.createElement('div');p.id='mgp';p.innerHTML='<div class="mgh"><b>Márgenes</b><span id="mgo"></span></div><input type="range" min="0" max="32" step="1" id="mgr" aria-label="Margen en píxeles"><div class="mgf"><button type="button" data-v="0">0</button><button type="button" data-v="8">8</button><button type="button" data-v="14">14</button><button type="button" data-v="20">20</button><button type="button" data-v="26">26</button></div>';document.body.appendChild(p);
+ var r=document.getElementById('mgr');r.value=m;r.oninput=function(){m=+r.value;ap()};
+ p.querySelectorAll('[data-v]').forEach(function(x){x.onclick=function(){m=+x.dataset.v;r.value=m;ap()}});
+ b.onclick=function(e){e.stopPropagation();p.classList.toggle('on')};
+ document.addEventListener('click',function(e){if(p.classList.contains('on')&&!p.contains(e.target)&&e.target!==b)p.classList.remove('on')});
+ ap()}
 setTimeout(mk,400)})();</script>
 </body></html>
