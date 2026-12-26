@@ -3146,6 +3146,23 @@ html[data-pal=p] body #ialc .rk3 .rka{background:#7c3aed;border-color:#7c3aed;co
 html[data-pal=p] body #ialc .rk3 .rkn{color:#7c3aed}
 html[data-pal=p] body #ialc .rkm i{background:#d9d0fa}
 html[data-pal=p] body #ialc .rkm s{background:#7c3aed}
+
+html body #ialc .rkr{padding:8px 14px 8px 10px;border-radius:14px;box-sizing:border-box;min-height:50.5px}
+html body #ialc .rka{width:34px;height:34px;border-radius:9px;font-size:12.5px}
+html body #ialc .rkm i{margin-top:6px}
+
+/* barra flotante */
+html body #fnav{display:none!important}
+#fbar{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));height:62px;border-radius:31px;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(0,0,0,.14),0 0 0 1px rgba(0,0,0,.04);display:none;align-items:center;padding:0 6px;z-index:25;box-sizing:border-box}
+body.fbon #fbar{display:flex}
+#fbar button{flex:1;height:50px;margin:0 3px;border:0;border-radius:25px;background:none;color:#111;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#fbar button.on{background:#eceef1}
+body.fbon main,body.fbon #vin{padding-bottom:96px!important}
+html[data-th=dark] #fbar{background:rgba(26,26,26,.96);box-shadow:0 6px 24px rgba(0,0,0,.5),0 0 0 1px #2a2a2a}
+html[data-th=dark] #fbar button{color:#fff}
+html[data-th=dark] #fbar button.on{background:#2e2e2e}
+html[data-pal=p] #fbar button{color:#7c3aed}
+html[data-pal=p] #fbar button.on{background:#ece7fd}
 </style><style id="skinx">#cn-m .sg-cd{display:flex;align-items:center;gap:14px;border:1px solid #dfe1e7;border-radius:16px;padding:16px 14px;margin:0 0 12px;background:#fff}
 #cn-m .sg-ci{flex:none;width:44px;display:flex;justify-content:center;color:#111}
 #cn-m .sg-ci svg{width:30px;height:30px}
@@ -7740,5 +7757,20 @@ function hide(){var nv=document.querySelector('#pn .pnv');if(nv){var A=null,C=nu
 document.querySelectorAll('#fnav button,#fnav a').forEach(function(x){if(x.textContent.trim()=='Alcance')x.classList.add('xalc')})}
 try{new MutationObserver(hide).observe(document.body,{childList:true,subtree:true})}catch(e){}hide();
 })();
+</script>
+<script>
+(function(){var I={
+h:'<path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>',
+c:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2 .8 3.5 2.8 3.5 5.7"/>',
+r:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/>',
+e:'<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',
+m:'<path d="M4 7h16M4 12h16M4 17h16"/>'},L={h:'Inicio',c:'Conexión',r:'Ranking',e:'Estado',m:'Menú'},V={h:'11',c:'10',r:'12',e:'5'};
+var b=document.createElement('nav');b.id='fbar';b.setAttribute('aria-label','Navegación');
+b.innerHTML=['h','c','r','e','m'].map(function(k){return '<button type="button" data-fb="'+k+'" aria-label="'+L[k]+'"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+I[k]+'</svg></button>'}).join('');
+document.body.appendChild(b);
+b.addEventListener('click',function(e){var t=e.target.closest('[data-fb]');if(!t)return;var k=t.dataset.fb;if(k=='m'){var h=document.getElementById('hb');if(h)h.click();return}var c=document.querySelector('#ichips button[data-i="'+V[k]+'"]');if(c)c.click();setTimeout(up,60)});
+function up(){var v=document.getElementById('vin'),g=document.getElementById('lgg');var on=v&&v.classList.contains('on')&&!(g&&!g.hidden);document.body.classList.toggle('fbon',!!on);if(!on)return;var d=v.getAttribute('data-v'),a=document.body.classList.contains('alm');var k=d=='11'?'h':d=='10'?(a?'r':'c'):d=='5'?'e':'';[].forEach.call(b.children,function(x){x.classList.toggle('on',x.dataset.fb==k)})}
+try{var mo=new MutationObserver(up);mo.observe(document.body,{attributes:true,attributeFilter:['class']});var v=document.getElementById('vin');if(v)mo.observe(v,{attributes:true});var g=document.getElementById('lgg');if(g)mo.observe(g,{attributes:true,attributeFilter:['hidden']})}catch(e){}
+up();setInterval(up,1000)})();
 </script>
 </body></html>
