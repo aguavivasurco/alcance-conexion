@@ -3387,6 +3387,9 @@ html[data-k="2"][data-k][data-k] body #ialc .rkr.rkr .rkm s{border-radius:9px!im
 
 html[data-k="2"][data-k][data-k] body #ialc .rkr.rkr .rkm i{height:12px!important;border-radius:6px!important}
 html[data-k="2"][data-k][data-k] body #ialc .rkr.rkr .rkm s{border-radius:6px!important}
+
+html[data-k="2"][data-k][data-k] body #ialc .rkr.rkr .rkm{grid-template-columns:var(--rkw,118px) minmax(40px,1fr)!important}
+html[data-k="2"][data-k][data-k] body #ialc .rkr.rkr .rkm b,html[data-k="2"][data-k][data-k] body #ialc .rkr.rkr .rkm .rks{overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important}
 </style><style id="skinx">#cn-m .sg-cd{display:flex;align-items:center;gap:14px;border:1px solid #dfe1e7;border-radius:16px;padding:16px 14px;margin:0 0 12px;background:#fff}
 #cn-m .sg-ci{flex:none;width:44px;display:flex;justify-content:center;color:#111}
 #cn-m .sg-ci svg{width:30px;height:30px}
@@ -7161,7 +7164,7 @@ function almUI(){var rows=alcBase();
  var L=Object.keys(m).map(function(k){return m[k]}).sort(function(a,b){return b.n-a.n||a.l.localeCompare(b.l)});
  window.__ALR=rows;h+='<div class="zhd"><div class="atc">'+L.length+' líder'+(L.length==1?'':'es')+'</div></div><div class="atw zcl rkw">';
  function ini(n){var p=String(n).replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ ]/g,'').trim().split(/\s+/);return (((p[0]||'')[0]||'')+((p[1]||'')[0]||'')).toUpperCase()}
- function svc(c){c=String(c||'').trim().toUpperCase();if(!c)return '';try{var T=(typeof LD!='undefined'&&LD)?LD:[];var h=T.find(function(x){return String(x[1]).trim().toUpperCase()==c});return h&&h[4]?String(h[4]).trim():''}catch(e){return ''}}
+ function svc(c){c=String(c||'').trim().toUpperCase();if(!c)return '';try{var T=(typeof LD!='undefined'&&LD)?LD:[];var h=T.find(function(x){return String(x[1]).trim().toUpperCase()==c});return h&&h[3]?String(h[3]).trim():''}catch(e){return ''}}
  var MX=L.length?L[0].n:1;h+=L.map(function(x,i){return '<div class="rkr'+(i<3?' rk3':'')+'"><span class="rkn">'+(i+1)+'</span><span class="rka">'+esc2(ini(x.l)||'—')+'</span><span class="rkm"><b>'+esc2(x.l)+'</b><small class="rks" data-c="'+esc2(x.c&&x.c!='—'?x.c:'')+'">'+esc2([x.c&&x.c!='—'?x.c:'',svc(x.c)].filter(Boolean).join(' · '))+'</small><i><s style="width:'+Math.max(3,Math.round(x.n/MX*100))+'%"></s></i></span><em>'+x.n+'</em></div>'}).join('');
  if(!L.length)h+='<div class="zte">Sin nuevos para esta selección.</div>';
  return h+'</div>'}
@@ -8092,6 +8095,11 @@ try{new MutationObserver(put).observe(document.body,{childList:true,subtree:true
 </script>
 <script>
 (function(){var n=-1;setInterval(function(){try{if(typeof LD=='undefined'||!LD)return;if(LD.length===n)return;n=LD.length;
-document.querySelectorAll('#ialc .rks[data-c]').forEach(function(e){var c=String(e.dataset.c||'').toUpperCase();var h=LD.find(function(x){return String(x[1]).trim().toUpperCase()==c});var sv=h&&h[4]?String(h[4]).trim():'';e.textContent=[e.dataset.c,sv].filter(Boolean).join(' · ')})}catch(e){}},1000)})();
+document.querySelectorAll('#ialc .rks[data-c]').forEach(function(e){var c=String(e.dataset.c||'').toUpperCase();var h=LD.find(function(x){return String(x[1]).trim().toUpperCase()==c});var sv=h&&h[3]?String(h[3]).trim():'';e.textContent=[e.dataset.c,sv].filter(Boolean).join(' · ')})}catch(e){}},1000)})();
+</script>
+<script>
+(function(){var last='';function fit(){var a=document.getElementById('ialc');if(!a)return;var E=a.querySelectorAll('.rkr .rkm b,.rkr .rkm .rks');if(!E.length)return;var sig=E.length+'|'+E[0].textContent+'|'+(document.documentElement.getAttribute('data-k')||'');
+var w=0;E.forEach(function(e){if(e.offsetParent===null)return;var r=document.createRange();r.selectNodeContents(e);var x=r.getBoundingClientRect().width;if(x>w)w=x});if(!w)return;var v=Math.ceil(w)+2+'px';if(a.style.getPropertyValue('--rkw')!==v)a.style.setProperty('--rkw',v)}
+setInterval(fit,500);try{new MutationObserver(function(){requestAnimationFrame(fit)}).observe(document.body,{childList:true,subtree:true})}catch(e){}})();
 </script>
 </body></html>
